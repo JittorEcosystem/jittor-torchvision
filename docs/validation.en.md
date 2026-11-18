@@ -21,8 +21,7 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 **Official suites / Ascend**
 
-- `smoke`: 2 collected, 2 passed, 0 failed, 0 skipped; hardware Ascend 910B3; commit `4260301135e3`
-  runtime: `2.0.2 wheel + torch.ops.load_library ImportError + torch.library.custom_op CustomOpDef + DispatchKeySet/_custom_ops/onnx symbolic stubs + jit decorators + InstanceNorm classes + torch.testing._comparison + cuda RNG CPU fallback; upstream torchvision imported before the shim stub` (the pinned 2.0.2 build plus the listed compatibility fixes)
+- `smoke`: 2 collected, 2 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `4260301135e3`
 
 <a id="classification"></a>
 

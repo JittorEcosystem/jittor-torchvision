@@ -12,6 +12,11 @@
       "backend": "jittor",
       "device": "ascend",
       "hardware": "Ascend 910B3",
+      "hardware_source": "probe",
+      "hardware_probe": "+------------------------------------------------------------------------------------------------+\n| npu-smi 25.5.1                   Version: 25.5.1                                               |\n+---------------------------+---------------+----------------------------------------------------+\n| NPU   Name                | Health        | Power(W)    Temp(C)           Hugepages-Usage(page)|\n| Chip                      | Bus-Id        | AICore(%)   Memory-Usage(MB)  HBM-Usage(MB)        |\n+===========================+===============+====================================================+\n| 0     910B3               | OK            | 97.8        37                0    / 0             |\n| 0                         | 0000:C1:00.0  | 0           0    / 0          3465 / 65536         |\n+===========================+===============+====================================================+\n| 1     910B3               | OK            | 88.8        35                0    / 0             |\n| 0                         | 0000:C2:00.0  | 0           0    / 0          57279/ 65536         |\n+===========================+===============+====================================================+\n| 2     910B3               | OK            | 87.8        37                0    / 0             |\n| 0                         | 0000:81:00.0  | 0           0    / 0          3907 / 65536         |\n+===========================+===============+====================================================+\n| 3     910B3               | OK            | 95.4        37                0    / 0             |\n| 0                         | 0000:82:00.0  | 0           0    / 0          3463 / 65536         |\n+===========================+===============+====================================================+\n| 4     910B3               | OK            | 94.6        43                0    / 0             |\n| 0                         | 0000:01:00.0  | 0           0    / 0          60594/ 65536         |\n+===========================+===============+====================================================+\n| 5     910B3               | OK            | 95.5        41                0    / 0             |\n| 0                         | 0000:02:00.0  | 0           0    / 0          3755 / 65536         |\n+===========================+===============+====================================================+\n| 6     910B3               | OK            | 103.4       44                0    / 0             |\n| 0                         | 0000:41:00.0  | 3           0    / 0          6345 / 65536         |\n+===========================+===============+====================================================+\n| 7     910B3               | OK            | 92.6        43                0    / 0             |\n| 0                         | 0000:42:00.0  | 0           0    / 0          60585/ 65536         |\n+===========================+===============+====================================================+\n+---------------------------+---------------+----------------------------------------------------+\n| NPU     Chip              | Process id    | Process name             | Process memory(MB)      |\n+===========================+===============+====================================================+\n| No running processes found in NPU 0                                                            |\n+===========================+===============+====================================================+\n| 1       0                 | 177980        | VLLMEngineCor            | 53761                   |\n+===========================+===============+====================================================+\n| 2       0                 | 2743263       | python                   | 484                     |\n+===========================+===============+====================================================+\n| No running processes found in NPU 3                                                            |\n+===========================+===========",
+      "framework_commit": "c5af1af9581669669cc2dce5965cd7367d486274",
+      "framework_repository": "https://github.com/uyzhang/jittor",
+      "integration_branch": "task/compat-ascend-2.0.2",
       "suite": "smoke",
       "suites": {
         "smoke": [
@@ -26,7 +31,7 @@
         "-p",
         "no:cacheprovider",
         "--junitxml",
-        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/torchvision-smoke.json.junit.xml",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/jittor-torchvision-smoke.json.junit.xml",
         "-p",
         "real_torchvision",
         "test/test_architecture_ops.py"
@@ -45,15 +50,12 @@
         "jittor-compat": "2.0.2",
         "torchvision": "0.29.2+cpu"
       },
-      "recorded_at": "2026-11-18T20:46:41.213326+00:00",
+      "recorded_at": "2026-11-18T21:15:28.375411+00:00",
       "collected": 2,
       "passed": 2,
       "failed": 0,
       "skipped": 0,
-      "errors": 0,
-      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
-      "runtime_patch": "2.0.2 wheel + torch.ops.load_library ImportError + torch.library.custom_op CustomOpDef + DispatchKeySet/_custom_ops/onnx symbolic stubs + jit decorators + InstanceNorm classes + torch.testing._comparison + cuda RNG CPU fallback; upstream torchvision imported before the shim stub",
-      "upstream_install": "torchvision 0.29.2 from PyPI, imported with a pytest plugin that loads it before the shim's stub"
+      "errors": 0
     }
   }
 }

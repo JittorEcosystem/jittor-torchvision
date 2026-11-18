@@ -21,8 +21,7 @@
 
 **官方套件 / Ascend**
 
-- `smoke`：采集 2、通过 2、失败 0、跳过 0；硬件 Ascend 910B3；commit `4260301135e3`
-  运行时：`2.0.2 wheel + torch.ops.load_library ImportError + torch.library.custom_op CustomOpDef + DispatchKeySet/_custom_ops/onnx symbolic stubs + jit decorators + InstanceNorm classes + torch.testing._comparison + cuda RNG CPU fallback; upstream torchvision imported before the shim stub`（固定的 2.0.2 构建加上所列提交的兼容修复）
+- `smoke`：采集 2、通过 2、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `4260301135e3`
 
 <a id="classification"></a>
 
