@@ -28,7 +28,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -41,7 +41,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -54,7 +54,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -67,7 +67,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -80,7 +80,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -93,7 +93,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -106,6 +106,6 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |

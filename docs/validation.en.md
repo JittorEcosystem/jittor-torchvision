@@ -28,7 +28,7 @@ Upstream example: [`references/classification`](https://github.com/pytorch/visio
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -41,7 +41,7 @@ Upstream example: [`references/depth`](https://github.com/pytorch/vision/tree/42
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -54,7 +54,7 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -67,7 +67,7 @@ Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -80,7 +80,7 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -93,7 +93,7 @@ Upstream example: [`references/similarity`](https://github.com/pytorch/vision/tr
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 
@@ -106,6 +106,6 @@ Upstream example: [`references/video_classification`](https://github.com/pytorch
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | All configurations unverified |
+| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |

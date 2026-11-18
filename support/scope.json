@@ -26,7 +26,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。",
+            "en": "Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -53,7 +57,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。",
+            "en": "Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -80,7 +88,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。",
+            "en": "Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -107,7 +119,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。",
+            "en": "Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -134,7 +150,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。",
+            "en": "Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -161,7 +181,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。",
+            "en": "Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -188,7 +212,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "RTX 4090 实测：shim 下 import torchvision 在 torchvision/extension.py 调用 torch.ops.load_library 加载 _C_stable，当前 pin 报 TypeError: '_OpNamespace' object is not callable；jittor-compat 另以自带 torchvision 子集替代上游实现，references 脚本所需的数据集与编译算子不在其中。修复提案 Jittor/jittor#18190。",
+            "en": "Measured on an RTX 4090: under the shim, import torchvision calls torch.ops.load_library for _C_stable from torchvision/extension.py and the current pin raises TypeError: '_OpNamespace' object is not callable; jittor-compat substitutes its own torchvision subset, which lacks the datasets and compiled ops the reference scripts use. Proposed fix: Jittor/jittor#18190."
+          }
         },
         "rocm": {
           "status": "not_applicable",
