@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "package": "torchvision",
+  "repository": "https://github.com/pytorch/vision",
+  "version": "v0.29.2",
+  "commit": "4260301135e34180d865426765487113f84e7707",
+  "snapshot": false,
+  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+}
