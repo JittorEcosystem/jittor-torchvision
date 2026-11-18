@@ -17,8 +17,8 @@
       "id": "classification",
       "example": "references/classification",
       "title": {
-        "zh": "图像分类训练与推理",
-        "en": "Classification training and inference"
+        "zh": "图像分类",
+        "en": "Classification"
       },
       "official_paths": [],
       "backends": {
@@ -38,15 +38,41 @@
         "ascend": {
           "status": "unverified"
         }
+      }
+    },
+    {
+      "id": "depth",
+      "example": "references/depth",
+      "title": {
+        "zh": "深度估计",
+        "en": "Depth estimation"
       },
-      "entry": "train.py"
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
     },
     {
       "id": "detection",
       "example": "references/detection",
       "title": {
-        "zh": "目标检测训练与推理",
-        "en": "Detection training and inference"
+        "zh": "目标检测",
+        "en": "Detection"
       },
       "official_paths": [],
       "backends": {
@@ -66,15 +92,41 @@
         "ascend": {
           "status": "unverified"
         }
+      }
+    },
+    {
+      "id": "optical-flow",
+      "example": "references/optical_flow",
+      "title": {
+        "zh": "光流",
+        "en": "Optical flow"
       },
-      "entry": "train.py"
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
     },
     {
       "id": "segmentation",
       "example": "references/segmentation",
       "title": {
-        "zh": "语义分割训练与推理",
-        "en": "Segmentation training and inference"
+        "zh": "语义分割",
+        "en": "Segmentation"
       },
       "official_paths": [],
       "backends": {
@@ -94,8 +146,61 @@
         "ascend": {
           "status": "unverified"
         }
+      }
+    },
+    {
+      "id": "similarity",
+      "example": "references/similarity",
+      "title": {
+        "zh": "相似度学习",
+        "en": "Similarity"
       },
-      "entry": "train.py"
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "video-classification",
+      "example": "references/video_classification",
+      "title": {
+        "zh": "视频分类",
+        "en": "Video classification"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
     }
   ],
   "upstream_features": []

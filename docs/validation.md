@@ -21,11 +21,22 @@
 
 <a id="classification"></a>
 
-## 图像分类训练与推理
+## 图像分类
 
 上游示例: [`references/classification`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification)
 
-入口: `train.py`
+| 设备 | 结果 | 未覆盖范围 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+<a id="depth"></a>
+
+## 深度估计
+
+上游示例: [`references/depth`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/depth)
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
@@ -36,11 +47,22 @@
 
 <a id="detection"></a>
 
-## 目标检测训练与推理
+## 目标检测
 
 上游示例: [`references/detection`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection)
 
-入口: `train.py`
+| 设备 | 结果 | 未覆盖范围 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+<a id="optical-flow"></a>
+
+## 光流
+
+上游示例: [`references/optical_flow`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow)
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
@@ -51,11 +73,35 @@
 
 <a id="segmentation"></a>
 
-## 语义分割训练与推理
+## 语义分割
 
 上游示例: [`references/segmentation`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation)
 
-入口: `train.py`
+| 设备 | 结果 | 未覆盖范围 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+<a id="similarity"></a>
+
+## 相似度学习
+
+上游示例: [`references/similarity`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity)
+
+| 设备 | 结果 | 未覆盖范围 |
+| --- | --- | --- |
+| CPU | 未验证 | 全部配置未验证 |
+| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
+| Ascend | 未验证 | 全部配置未验证 |
+
+<a id="video-classification"></a>
+
+## 视频分类
+
+上游示例: [`references/video_classification`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/video_classification)
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
