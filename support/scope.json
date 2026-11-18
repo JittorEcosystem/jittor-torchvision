@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "torchvision through Jittor and jittor-compat",
+  "in_scope": [
+    "the pinned torchvision checkout (4260301135e34180d865426765487113f84e7707)",
+    "Transforms (resize, interpolate) and operators (NMS, roi_align) are the implicit surface everything above depends on",
+    "the declared support boundary and validation state"
+  ],
+  "out_of_scope": [
+    "modifying the upstream checkout",
+    "device support claims without a recorded run",
+    "ROCm"
+  ]
+}

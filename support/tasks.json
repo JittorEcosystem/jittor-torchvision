@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "unit-tests",
+      "zh": {
+        "id": "unit-tests",
+        "name": "主机契约（pin / 文档生成 / 打包）",
+        "state": "已验证"
+      },
+      "en": {
+        "id": "unit-tests",
+        "name": "Host contracts (pin / documentation generation / packaging)",
+        "state": "verified"
+      }
+    },
+    {
+      "id": "transforms",
+      "zh": {
+        "id": "transforms",
+        "name": "图像变换",
+        "state": "未验证"
+      },
+      "en": {
+        "id": "transforms",
+        "name": "Image transforms",
+        "state": "unverified"
+      }
+    },
+    {
+      "id": "ops",
+      "zh": {
+        "id": "ops",
+        "name": "检测/分割算子",
+        "state": "未验证"
+      },
+      "en": {
+        "id": "ops",
+        "name": "Detection and segmentation operators",
+        "state": "unverified"
+      }
+    }
+  ]
+}
