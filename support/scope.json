@@ -4,19 +4,21 @@
   "in_scope": [
     "the pinned torchvision checkout (4260301135e34180d865426765487113f84e7707)",
     "Transforms (resize, interpolate) and operators (NMS, roi_align) are the implicit surface everything above depends on",
+    "the official upstream examples at that commit",
     "the declared support boundary and validation state"
   ],
   "out_of_scope": [
-    "modifying the upstream checkout",
+    "modifying or copying the upstream checkout",
     "device support claims without a recorded run",
     "ROCm"
   ],
   "cases": [
     {
-      "id": "transforms",
+      "id": "classification",
+      "example": "references/classification",
       "title": {
-        "zh": "图像变换",
-        "en": "Image transforms"
+        "zh": "图像分类训练与推理",
+        "en": "Classification training and inference"
       },
       "official_paths": [],
       "backends": {
@@ -36,13 +38,15 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "entry": "train.py"
     },
     {
-      "id": "ops",
+      "id": "detection",
+      "example": "references/detection",
       "title": {
-        "zh": "检测/分割算子",
-        "en": "Detection and segmentation operators"
+        "zh": "目标检测训练与推理",
+        "en": "Detection training and inference"
       },
       "official_paths": [],
       "backends": {
@@ -62,7 +66,36 @@
         "ascend": {
           "status": "unverified"
         }
-      }
+      },
+      "entry": "train.py"
+    },
+    {
+      "id": "segmentation",
+      "example": "references/segmentation",
+      "title": {
+        "zh": "语义分割训练与推理",
+        "en": "Segmentation training and inference"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "not_applicable",
+          "scope": {
+            "zh": "ROCm 不在本仓范围内",
+            "en": "ROCm is out of scope for this repository"
+          }
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "entry": "train.py"
     }
   ],
   "upstream_features": []

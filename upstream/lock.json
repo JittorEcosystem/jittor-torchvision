@@ -5,5 +5,10 @@
   "version": "v0.29.2",
   "commit": "4260301135e34180d865426765487113f84e7707",
   "snapshot": false,
-  "interpretation": "The official source, tests and weights are fetched from upstream at this commit; no snapshot is vendored."
+  "examples": {
+    "references/classification": "dir",
+    "references/detection": "dir",
+    "references/segmentation": "dir"
+  },
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
 }

@@ -7,5 +7,6 @@ Unit tests first, then the common core tasks. A state is the declared support bo
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
 | [Unit tests](testing.md) | Verified | Unverified | Unverified | Unverified |
-| [Image transforms](../examples/transforms.py) | Unverified | Unverified | Not applicable | Unverified |
-| [Detection and segmentation operators](../examples/ops.py) | Unverified | Unverified | Not applicable | Unverified |
+| [Classification training and inference](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification) | Unverified | Unverified | Not applicable | Unverified |
+| [Detection training and inference](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection) | Unverified | Unverified | Not applicable | Unverified |
+| [Segmentation training and inference](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation) | Unverified | Unverified | Not applicable | Unverified |

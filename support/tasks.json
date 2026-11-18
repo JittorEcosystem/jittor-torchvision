@@ -1,10 +1,14 @@
 {
-  "examples/transforms.py": {
-    "zh": "图像变换",
-    "en": "Image transforms"
+  "references/classification": {
+    "zh": "图像分类训练与推理",
+    "en": "Classification training and inference"
   },
-  "examples/ops.py": {
-    "zh": "检测/分割算子",
-    "en": "Detection and segmentation operators"
+  "references/detection": {
+    "zh": "目标检测训练与推理",
+    "en": "Detection training and inference"
+  },
+  "references/segmentation": {
+    "zh": "语义分割训练与推理",
+    "en": "Segmentation training and inference"
   }
 }
