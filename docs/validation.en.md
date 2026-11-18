@@ -27,10 +27,10 @@ Upstream example: [`references/classification`](https://github.com/pytorch/visio
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
-| NVIDIA / CUDA | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| CPU | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
+| NVIDIA / CUDA | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| Ascend | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 
 <a id="depth"></a>
 
@@ -40,10 +40,10 @@ Upstream example: [`references/depth`](https://github.com/pytorch/vision/tree/42
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
-| NVIDIA / CUDA | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| CPU | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
+| NVIDIA / CUDA | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| Ascend | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 
 <a id="detection"></a>
 
@@ -53,10 +53,10 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
-| NVIDIA / CUDA | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| CPU | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
+| NVIDIA / CUDA | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| Ascend | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 
 <a id="optical-flow"></a>
 
@@ -66,10 +66,10 @@ Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
-| NVIDIA / CUDA | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| CPU | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
+| NVIDIA / CUDA | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| Ascend | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 
 <a id="segmentation"></a>
 
@@ -79,10 +79,10 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
-| NVIDIA / CUDA | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| CPU | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
+| NVIDIA / CUDA | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| Ascend | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 
 <a id="similarity"></a>
 
@@ -92,10 +92,10 @@ Upstream example: [`references/similarity`](https://github.com/pytorch/vision/tr
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
-| NVIDIA / CUDA | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| CPU | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
+| NVIDIA / CUDA | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| Ascend | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 
 <a id="video-classification"></a>
 
@@ -105,7 +105,7 @@ Upstream example: [`references/video_classification`](https://github.com/pytorch
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
-| NVIDIA / CUDA | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| CPU | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
+| NVIDIA / CUDA | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet |
+| Ascend | Blocked | torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet |
