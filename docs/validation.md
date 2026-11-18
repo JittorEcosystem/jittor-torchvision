@@ -27,10 +27,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 
 <a id="depth"></a>
 
@@ -40,10 +40,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 
 <a id="detection"></a>
 
@@ -53,10 +53,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 
 <a id="optical-flow"></a>
 
@@ -66,10 +66,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 
 <a id="segmentation"></a>
 
@@ -79,10 +79,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 
 <a id="similarity"></a>
 
@@ -92,10 +92,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 
 <a id="video-classification"></a>
 
@@ -105,7 +105,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 全部配置未验证 |
+| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
