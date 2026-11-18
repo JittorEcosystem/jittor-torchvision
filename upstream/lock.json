@@ -7,8 +7,12 @@
   "snapshot": "selected-tests",
   "examples": {
     "references/classification": "dir",
+    "references/depth": "dir",
     "references/detection": "dir",
-    "references/segmentation": "dir"
+    "references/optical_flow": "dir",
+    "references/segmentation": "dir",
+    "references/similarity": "dir",
+    "references/video_classification": "dir"
   },
   "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit. This repository vendors no package code and no examples; upstream/snapshot/ keeps only the selected official tests and the licence, each with its SHA-256 in files.",
   "files": {
