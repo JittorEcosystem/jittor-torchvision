@@ -4,11 +4,31 @@
   "repository": "https://github.com/pytorch/vision",
   "version": "v0.29.2",
   "commit": "4260301135e34180d865426765487113f84e7707",
-  "snapshot": false,
+  "snapshot": "selected-tests",
   "examples": {
     "references/classification": "dir",
     "references/detection": "dir",
     "references/segmentation": "dir"
   },
-  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit; no snapshot and no example code is vendored. Each entry under examples is an upstream path and its kind (dir or file), recorded from the GitHub contents API at this commit."
+  "interpretation": "The official source, examples, tests and weights are fetched from upstream at this commit. This repository vendors no package code and no examples; upstream/snapshot/ keeps only the selected official tests and the licence, each with its SHA-256 in files.",
+  "files": {
+    "test/conftest.py": "a6a6c3979411da76f1e415423a0b9b4282bdc0350f8e0b10061d7a785e83f7d0",
+    "test/common_utils.py": "b93410b1f8406d327574c6865a02ebb69422126f2abbcc2aa39313d4f41f9e4a",
+    "test/test_models.py": "0ff0c57bdbf53f5a1ceb28d9127831876a1cd86fb017427e62083922f3063a78",
+    "test/test_architecture_ops.py": "631fc6d0c8e997f62ffe868ee9bc0f6660812aba6ecaf70a3bea6a19831cfcf6"
+  },
+  "snapshot_root": "upstream/snapshot",
+  "license": {
+    "path": "LICENSE",
+    "source": "LICENSE",
+    "sha256": "6502f676851cfe25f8af75531dfb32375b7325b73c37e7b43741fa422893e71d"
+  },
+  "test_suites": {
+    "smoke": [
+      "test/test_architecture_ops.py"
+    ],
+    "models": [
+      "test/test_models.py"
+    ]
+  }
 }
