@@ -23,11 +23,7 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         },
         "cuda": {
           "status": "blocked",
@@ -44,11 +40,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -62,11 +54,7 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         },
         "cuda": {
           "status": "blocked",
@@ -83,11 +71,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -101,11 +85,7 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         },
         "cuda": {
           "status": "blocked",
@@ -122,11 +102,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -140,11 +116,7 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         },
         "cuda": {
           "status": "blocked",
@@ -161,11 +133,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -179,11 +147,7 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         },
         "cuda": {
           "status": "blocked",
@@ -200,11 +164,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -218,11 +178,7 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         },
         "cuda": {
           "status": "blocked",
@@ -239,11 +195,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         }
       }
     },
@@ -257,11 +209,7 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         },
         "cuda": {
           "status": "blocked",
@@ -278,11 +226,7 @@
           }
         },
         "ascend": {
-          "status": "blocked",
-          "scope": {
-            "zh": "torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet`",
-            "en": "torchvision v0.29.2 registers custom ops at import and needs torch._C.DispatchKeySet plus the full dispatcher; torch.ops.load_library now raises ImportError as in #18190, but the import still stops at torch._C.DispatchKeySet"
-          }
+          "status": "unverified"
         }
       }
     }

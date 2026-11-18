@@ -6,5 +6,54 @@
     "command": "python tools/run_host_tests.py"
   },
   "official_runs": {},
-  "suites": {}
+  "suites": {
+    "smoke:ascend": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "ascend",
+      "hardware": "Ascend 910B3",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "test/test_architecture_ops.py"
+        ]
+      },
+      "command": [
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml",
+        "/beegfs/home/yizhang/projects/jittor-lab/_state/minimax-h3/eco-evidence/torchvision-smoke.json.junit.xml",
+        "-p",
+        "real_torchvision",
+        "test/test_architecture_ops.py"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "upstream.snapshot.test.test_architecture_ops.MaxvitTester::test_maxvit_grid_partition",
+        "upstream.snapshot.test.test_architecture_ops.MaxvitTester::test_maxvit_window_partition"
+      ],
+      "failed_nodes": [],
+      "skipped_nodes": [],
+      "upstream_commit": "4260301135e34180d865426765487113f84e7707",
+      "upstream_version": "v0.29.2",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "torchvision": "0.29.2+cpu"
+      },
+      "recorded_at": "2026-11-18T20:46:41.213326+00:00",
+      "collected": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "runtime_patch": "2.0.2 wheel + torch.ops.load_library ImportError + torch.library.custom_op CustomOpDef + DispatchKeySet/_custom_ops/onnx symbolic stubs + jit decorators + InstanceNorm classes + torch.testing._comparison + cuda RNG CPU fallback; upstream torchvision imported before the shim stub",
+      "upstream_install": "torchvision 0.29.2 from PyPI, imported with a pytest plugin that loads it before the shim's stub"
+    }
+  }
 }
