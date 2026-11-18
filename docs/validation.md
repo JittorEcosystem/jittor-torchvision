@@ -27,10 +27,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
-| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| CPU | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| Ascend | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 
 <a id="depth"></a>
 
@@ -40,10 +40,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
-| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| CPU | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| Ascend | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 
 <a id="detection"></a>
 
@@ -53,10 +53,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
-| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| CPU | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| Ascend | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 
 <a id="optical-flow"></a>
 
@@ -66,10 +66,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
-| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| CPU | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| Ascend | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 
 <a id="segmentation"></a>
 
@@ -79,10 +79,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
-| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| CPU | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| Ascend | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 
 <a id="similarity"></a>
 
@@ -92,10 +92,10 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
-| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| CPU | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| Ascend | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 
 <a id="video-classification"></a>
 
@@ -105,7 +105,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
-| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| CPU | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
+| NVIDIA / CUDA | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层 |
+| Ascend | 阻塞 | torchvision v0.29.2 导入时注册 custom ops，需要 `torch._C.DispatchKeySet` 与完整 dispatcher；`torch.ops.load_library` 已按上游 #18190 改为抛 ImportError，但导入仍止于 `torch._C.DispatchKeySet` |
