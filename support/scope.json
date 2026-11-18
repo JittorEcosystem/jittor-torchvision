@@ -23,10 +23,18 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -36,7 +44,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         }
       }
     },
@@ -50,10 +62,18 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -63,7 +83,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         }
       }
     },
@@ -77,10 +101,18 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -90,7 +122,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         }
       }
     },
@@ -104,10 +140,18 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -117,7 +161,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         }
       }
     },
@@ -131,10 +179,18 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -144,7 +200,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         }
       }
     },
@@ -158,10 +218,18 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -171,7 +239,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         }
       }
     },
@@ -185,10 +257,18 @@
       "official_paths": [],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -198,7 +278,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "torchvision v0.29.2 在导入时加载其编译扩展（`torch.ops.load_library`），当前 compat 无对应实现；本仓尚无 torchvision 适配层",
+            "en": "torchvision v0.29.2 loads its compiled extension (torch.ops.load_library) at import; the compat layer has no equivalent and this repository has no torchvision adapter yet"
+          }
         }
       }
     }
