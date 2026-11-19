@@ -75,8 +75,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：references/depth/stereo/train.py 导入 torchvision.models.optical_flow，而 jittor.models 只提供分类骨干（无 RAFT/光流模型），训练还需要 KITTI/ETH3D 立体数据集。",
-            "en": "Measured on Ascend 910B3: references/depth/stereo/train.py imports torchvision.models.optical_flow; jittor.models exposes classification backbones only (no RAFT/optical-flow models) and training needs the KITTI/ETH3D stereo datasets."
+            "zh": "在 Ascend 候选环境运行固定上游的 references/depth/stereo/train.py --help，在导入 torchvision.prototype.models.depth.stereo 时触发 ModuleNotFoundError。安装的 torchvision 0.29.2 缺少该包，脚本在加载立体数据前停止。",
+            "en": "On the Ascend candidate runtime, the pinned references/depth/stereo/train.py --help raises ModuleNotFoundError while importing torchvision.prototype.models.depth.stereo. The installed torchvision 0.29.2 lacks that package, so the script stops before loading stereo data."
           }
         }
       }
