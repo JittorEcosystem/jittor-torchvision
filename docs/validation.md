@@ -79,7 +79,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite references/optical_flow/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。特征图切分与 randint 的修复已通过 CPU 和 Ascend 定向验证。拼接分配修复通过了显式 ACL 上下文中的 CPU 坐标网格复现。官方 RAFT-Small 重试推进至相关查找的 grid_sample 路径，零回退模式拒绝了用于增加轴的 ACL reindex/void，首批训练尚未完成。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。特征图切分与 randint 的修复已通过 CPU 和 Ascend 定向验证。拼接分配修复通过了显式 ACL 上下文中的 CPU 坐标网格复现。进一步接入 ACL 二维网格采样及双线性上采样，两者的前向和反向均与原生 torch_npu 对拍通过。候选工作树上的官方 RAFT-Small 用两份合成 KITTI 样本完成一轮训练，启用 backend_fallback=error，退出码为 0。固定版本仍待验收。 |
 
 证据：`support/results.json` 的 `optical-flow:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
