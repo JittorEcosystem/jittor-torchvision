@@ -79,7 +79,7 @@ Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/optical_flow/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: references/optical_flow/train.py imports torchvision.models.optical_flow (RAFT and friends are not in jittor.models), and training needs FlyingChairs/FlyingThings3D/Sintel/KITTI data. |
+| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate loaded two synthetic samples through real torchvision KittiFlow and handled torch.mean with tuple dimensions and keepdim. The official RAFT-Small training script stopped before its first batch completed when torch.chunk on feature encoder output reached ACL getitem with mixed-device inputs. |
 
 Evidence: `optical-flow:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 

@@ -79,7 +79,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite references/optical_flow/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：references/optical_flow/train.py 导入 torchvision.models.optical_flow（RAFT 等不在 jittor.models 中），训练需要 FlyingChairs/FlyingThings3D/Sintel/KITTI 数据。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。官方 RAFT-Small 训练在特征编码器输出的 torch.chunk 处触发 ACL getitem 的混合设备输入错误，首批训练尚未完成。 |
 
 证据：`support/results.json` 的 `optical-flow:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
