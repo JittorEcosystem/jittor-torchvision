@@ -64,7 +64,7 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/detection/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and evaluation epoch with real torchvision, Faster R-CNN ResNet-50 FPN v2, and synthetic COCO data with exit code 0. ACL recorded three reindex/void fallbacks to CPU on that run. A later strict-mode retry completed the first training batch, then hit SIGSEGV during the second batch before evaluation. |
+| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and evaluation epoch with real torchvision, Faster R-CNN ResNet-50 FPN v2, and synthetic COCO data with exit code 0. ACL recorded three reindex/void fallbacks to CPU on that run. A later strict-mode retry hit SIGSEGV during the second batch. With asynchronous execution disabled, one training and evaluation epoch completed with exit status 0. The candidate NMS uses NumPy on CPU. Full device acceptance is pending. |
 
 Evidence: `detection:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
