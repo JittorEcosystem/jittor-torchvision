@@ -36,7 +36,9 @@
 
 证据：`support/results.json` 的 `classification:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 已验证 | official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0) |
+
+证据：`support/results.json` 的 `example:classification:ascend`（`python tools/run_upstream_tests.py` 生成）。
 
 <a id="depth"></a>
 
@@ -49,7 +51,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/depth/stereo/train.py 在建模处执行 torchvision.prototype.models.depth.stereo.__dict__[args.model]，而 torchvision 0.29.2 已移除 prototype 模块（安装包里没有 torchvision/prototype），该 reference 无法在本 pin 上运行；数据集（CREStereo/Sintel stereo）也需手动准备。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：references/depth/stereo/train.py 导入 torchvision.models.optical_flow，而 jittor.models 只提供分类骨干（无 RAFT/光流模型），训练还需要 KITTI/ETH3D 立体数据集。 |
 
 <a id="detection"></a>
 
@@ -64,7 +66,7 @@
 
 证据：`support/results.json` 的 `detection:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：references/detection/train.py 导入 torchvision.models.detection 并依赖 pycocotools；检测架构不在 jittor.models 中，COCO 数据也未随仓库提供。 |
 
 <a id="optical-flow"></a>
 
@@ -79,7 +81,7 @@
 
 证据：`support/results.json` 的 `optical-flow:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：references/optical_flow/train.py 导入 torchvision.models.optical_flow（RAFT 等不在 jittor.models 中），训练需要 FlyingChairs/FlyingThings3D/Sintel/KITTI 数据。 |
 
 <a id="segmentation"></a>
 
@@ -94,7 +96,7 @@
 
 证据：`support/results.json` 的 `segmentation:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：references/segmentation 需要 pycocotools、torchvision.models.segmentation（不在 jittor.models 中）以及 COCO 数据。 |
 
 <a id="similarity"></a>
 
@@ -109,7 +111,7 @@
 
 证据：`support/results.json` 的 `similarity:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：训练一个 epoch 正常执行，但官方 evaluate() 对 10000×10000×128 嵌入做全量两两距离，ACL 申请 102.4 GB workspace 超过 64 GiB 显存（ACL status 207001）。 |
 
 <a id="video-classification"></a>
 
@@ -122,4 +124,4 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/video_classification/train.py 依赖 torchvision 的视频解码面（torchvision.io.read_video / VideoReader），而 torchvision 0.29.2 的 torchvision.io 已不再导出这两个 API（只剩 image 相关），且数据集 Kinetics 需要另行下载；该 reference 无法在本 pin 上运行。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 未验证 | 全部配置未验证 |
+| Ascend | 阻塞 | Ascend 910B3 实测：references/video_classification 需要 torchvision.models.video（不在 jittor.models 中）、Kinetics 视频数据与 torchvision.datasets.Kinetics/samplers；且该脚本在 import torch 之前 import torchvision，shim 的 torchvision 只有在 torch 初始化后才可见。 |

@@ -39,7 +39,10 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "example:classification:ascend",
+          "hardware": "Ascend 910B3",
+          "scope": "official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0)"
         }
       }
     },
@@ -70,7 +73,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "Ascend 910B3 实测：references/depth/stereo/train.py 导入 torchvision.models.optical_flow，而 jittor.models 只提供分类骨干（无 RAFT/光流模型），训练还需要 KITTI/ETH3D 立体数据集。",
+            "en": "Measured on Ascend 910B3: references/depth/stereo/train.py imports torchvision.models.optical_flow; jittor.models exposes classification backbones only (no RAFT/optical-flow models) and training needs the KITTI/ETH3D stereo datasets."
+          }
         }
       }
     },
@@ -100,7 +107,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "Ascend 910B3 实测：references/detection/train.py 导入 torchvision.models.detection 并依赖 pycocotools；检测架构不在 jittor.models 中，COCO 数据也未随仓库提供。",
+            "en": "Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided."
+          }
         }
       }
     },
@@ -130,7 +141,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "Ascend 910B3 实测：references/optical_flow/train.py 导入 torchvision.models.optical_flow（RAFT 等不在 jittor.models 中），训练需要 FlyingChairs/FlyingThings3D/Sintel/KITTI 数据。",
+            "en": "Measured on Ascend 910B3: references/optical_flow/train.py imports torchvision.models.optical_flow (RAFT and friends are not in jittor.models), and training needs FlyingChairs/FlyingThings3D/Sintel/KITTI data."
+          }
         }
       }
     },
@@ -160,7 +175,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "Ascend 910B3 实测：references/segmentation 需要 pycocotools、torchvision.models.segmentation（不在 jittor.models 中）以及 COCO 数据。",
+            "en": "Measured on Ascend 910B3: references/segmentation needs pycocotools, torchvision.models.segmentation (not in jittor.models), and COCO data."
+          }
         }
       }
     },
@@ -190,7 +209,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "Ascend 910B3 实测：训练一个 epoch 正常执行，但官方 evaluate() 对 10000×10000×128 嵌入做全量两两距离，ACL 申请 102.4 GB workspace 超过 64 GiB 显存（ACL status 207001）。",
+            "en": "Measured on Ascend 910B3: one training epoch runs, but the official evaluate() materialises all 10000x10000x128 pairwise embedding distances; ACL requested a 102.4 GB workspace, beyond the 64 GiB device (ACL status 207001)."
+          }
         }
       }
     },
@@ -221,7 +244,11 @@
           }
         },
         "ascend": {
-          "status": "unverified"
+          "status": "blocked",
+          "scope": {
+            "zh": "Ascend 910B3 实测：references/video_classification 需要 torchvision.models.video（不在 jittor.models 中）、Kinetics 视频数据与 torchvision.datasets.Kinetics/samplers；且该脚本在 import torch 之前 import torchvision，shim 的 torchvision 只有在 torch 初始化后才可见。",
+            "en": "Measured on Ascend 910B3: references/video_classification needs torchvision.models.video (not in jittor.models), Kinetics video data plus torchvision.datasets.Kinetics/samplers; the script also imports torchvision before torch, while the shim exposes torchvision only after torch initialises."
+          }
         }
       }
     }
