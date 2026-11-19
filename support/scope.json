@@ -143,8 +143,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。官方 RAFT-Small 训练在特征编码器输出的 torch.chunk 处触发 ACL getitem 的混合设备输入错误，首批训练尚未完成。",
-            "en": "Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate loaded two synthetic samples through real torchvision KittiFlow and handled torch.mean with tuple dimensions and keepdim. The official RAFT-Small training script stopped before its first batch completed when torch.chunk on feature encoder output reached ACL getitem with mixed-device inputs."
+            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。特征图切分与 randint 的修复已通过 CPU 和 Ascend 定向验证。官方 RAFT-Small 继续运行至坐标网格构造，torch.stack 在写入拼接结果时混用了 CPU 与 ACL 张量，首批训练尚未完成。",
+            "en": "Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate loaded two synthetic samples through real torchvision KittiFlow and handled torch.mean with tuple dimensions and keepdim. Targeted CPU and Ascend checks passed for feature slicing and randint fixes. The official RAFT-Small script advanced to coordinate-grid construction, where torch.stack mixed CPU and ACL tensors when writing the concatenated output. The first batch did not complete."
           }
         }
       }

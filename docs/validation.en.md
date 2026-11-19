@@ -79,7 +79,7 @@ Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/optical_flow/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate loaded two synthetic samples through real torchvision KittiFlow and handled torch.mean with tuple dimensions and keepdim. The official RAFT-Small training script stopped before its first batch completed when torch.chunk on feature encoder output reached ACL getitem with mixed-device inputs. |
+| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate loaded two synthetic samples through real torchvision KittiFlow and handled torch.mean with tuple dimensions and keepdim. Targeted CPU and Ascend checks passed for feature slicing and randint fixes. The official RAFT-Small script advanced to coordinate-grid construction, where torch.stack mixed CPU and ACL tensors when writing the concatenated output. The first batch did not complete. |
 
 Evidence: `optical-flow:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
