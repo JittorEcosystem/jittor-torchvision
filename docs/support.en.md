@@ -12,5 +12,5 @@ Unit tests first, then the common core tasks. A state is upgraded only after a r
 | [Detection](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection) | Unverified | Blocked | Not applicable | Blocked |
 | [Optical flow](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow) | Unverified | Blocked | Not applicable | Blocked |
 | [Segmentation](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation) | Unverified | Blocked | Not applicable | Blocked |
-| [Similarity](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity) | Unverified | Unverified | Not applicable | Blocked |
+| [Similarity](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity) | Unverified | Blocked | Not applicable | Blocked |
 | [Video classification](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/video_classification) | Unverified | Blocked | Not applicable | Blocked |

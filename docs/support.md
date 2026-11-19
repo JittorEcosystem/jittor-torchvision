@@ -12,5 +12,5 @@
 | [目标检测](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [光流](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [语义分割](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation) | 未验证 | 阻塞 | 不适用 | 阻塞 |
-| [相似度学习](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity) | 未验证 | 未验证 | 不适用 | 阻塞 |
+| [相似度学习](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity) | 未验证 | 阻塞 | 不适用 | 阻塞 |
 | [视频分类](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/video_classification) | 未验证 | 阻塞 | 不适用 | 阻塞 |

@@ -99,7 +99,7 @@ Upstream example: [`references/similarity`](https://github.com/pytorch/vision/tr
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution. |
+| NVIDIA / CUDA | Blocked | On an RTX 4090 with Jittor `0ab80932e`, the FashionMNIST run reached evaluation after one epoch, with NaN training loss and a missing output directory at save time. A reduced CUDA run reproduced NaN torch.cdist gradients for coincident vectors. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: one training epoch runs, but the official evaluate() materialises all 10000x10000x128 pairwise embedding distances; ACL requested a 102.4 GB workspace, beyond the 64 GiB device (ACL status 207001). |
 

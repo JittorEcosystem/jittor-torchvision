@@ -99,7 +99,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。 |
+| NVIDIA / CUDA | 阻塞 | 在 RTX 4090 上以 Jittor `0ab80932e` 跑完一轮 FashionMNIST 训练与评估。训练 loss 出现 NaN，保存时输出目录缺失。定向 CUDA 复现确认重合向量对的 torch.cdist 梯度为 NaN。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：训练一个 epoch 正常执行，但官方 evaluate() 对 10000×10000×128 嵌入做全量两两距离，ACL 申请 102.4 GB workspace 超过 64 GiB 显存（ACL status 207001）。 |
 
