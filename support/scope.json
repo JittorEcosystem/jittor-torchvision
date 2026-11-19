@@ -180,11 +180,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "blocked",
-          "scope": {
-            "zh": "RTX 4090 实测（依赖 Jittor/jittor#18190）：修复后真实 torchvision 0.29.2 的导入推进经过 torch.ops.load_library、torch._C.DispatchKeySet、torch.utils.data.Dataset 泛型、torch.onnx.symbolic_opset11 与自定义 symbolic 注册、torch.jit._script_if_tracing/_overload_method，现停在 torch.nn.modules.instancenorm.InstanceNorm2d（compat 的 torch.nn 子模块尚未镜像类名）。references 脚本仍需完整模型与数据集。",
-            "en": "Measured on an RTX 4090 with Jittor/jittor#18190: importing real torchvision 0.29.2 now gets through torch.ops.load_library, torch._C.DispatchKeySet, the generic torch.utils.data.Dataset, torch.onnx.symbolic_opset11 plus custom-symbolic registration, and torch.jit._script_if_tracing/_overload_method; it stops at torch.nn.modules.instancenorm.InstanceNorm2d (the compat torch.nn submodules do not mirror their class names yet). The reference scripts additionally need the full models and datasets."
-          }
+          "status": "bounded_pass",
+          "run_id": "similarity:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "scope": "official suite references/similarity/train.py"
         },
         "rocm": {
           "status": "not_applicable",
