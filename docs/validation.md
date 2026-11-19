@@ -64,7 +64,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite references/detection/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和合成 COCO 跑完一轮训练及评估，退出码为 0。该次 ACL 记录了 3 次 reindex/void 回退到 CPU。随后严格模式重试在第二批次触发 SIGSEGV。关闭异步执行后，一轮训练和评估以状态 0 退出。后续候选改用设备端 NMS 和 CANN ROI Align，再次完成一轮训练和 COCO 评估，启用 backend_fallback=error，退出码为 0。CPU torchvision 对照验证了 NMS 以及 ROI Align 的前向和输入梯度。固定版本验收待完成。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和合成 COCO 跑完一轮训练及评估，退出码为 0。该次 ACL 记录了 3 次 reindex/void 回退到 CPU。随后严格模式重试在第二批次触发 SIGSEGV。关闭异步执行后，一轮训练和评估以状态 0 退出。后续候选改用设备端 NMS 和 CANN ROI Align，再次完成一轮训练和 COCO 评估，启用 backend_fallback=error，退出码为 0。CPU torchvision 对照验证了 NMS 以及 ROI Align 的前向和输入梯度。从本地提交 4a164588060f50aac58de67d94fa006a259228cf 构建并隔离安装的 wheel 上也完成零回退复跑。固定版本的验收仍待完成。 |
 
 证据：`support/results.json` 的 `detection:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -79,7 +79,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite references/optical_flow/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。特征图切分与 randint 的修复已通过 CPU 和 Ascend 定向验证。拼接分配修复通过了显式 ACL 上下文中的 CPU 坐标网格复现。进一步接入 ACL 二维网格采样及双线性上采样，两者的前向和反向均与原生 torch_npu 对拍通过。候选工作树上的官方 RAFT-Small 用两份经过原生 torchvision 解码对拍的 RGB 顺序合成 KITTI 样本完成一轮训练，启用 backend_fallback=error，退出码为 0。固定版本仍待验收。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。特征图切分与 randint 的修复已通过 CPU 和 Ascend 定向验证。拼接分配修复通过了显式 ACL 上下文中的 CPU 坐标网格复现。进一步接入 ACL 二维网格采样及双线性上采样，两者的前向和反向均与原生 torch_npu 对拍通过。候选工作树上的官方 RAFT-Small 用两份经过原生 torchvision 解码对拍的 RGB 顺序合成 KITTI 样本完成一轮训练，启用 backend_fallback=error，退出码为 0。从本地提交 4a164588060f50aac58de67d94fa006a259228cf 构建并隔离安装的 wheel 上，官方脚本同样完成零回退复跑。固定版本的验收仍待完成。 |
 
 证据：`support/results.json` 的 `optical-flow:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -94,7 +94,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite references/segmentation/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。候选工作树用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证。ACL 对角线提取改用设备端 gather 后，以 backend_fallback=error 运行并以状态 0 退出。合成验证集缺少多个类别，平均 IoU 为 NaN。验收仍需固定版本上的设备执行证据。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。候选工作树用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证。ACL 对角线提取改用设备端 gather 后，以 backend_fallback=error 运行并以状态 0 退出。合成验证集缺少多个类别，平均 IoU 为 NaN。隔离安装本地候选 4a164588060f50aac58de67d94fa006a259228cf 的 wheel 后，仍以零回退完成训练和验证。固定版本的验收仍待完成。 |
 
 证据：`support/results.json` 的 `segmentation:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
