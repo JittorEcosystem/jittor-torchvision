@@ -99,7 +99,7 @@ Upstream example: [`references/similarity`](https://github.com/pytorch/vision/tr
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | On an RTX 4090 with Jittor `0ab80932e`, the FashionMNIST run reached evaluation after one epoch, with NaN training loss and a missing output directory at save time. A reduced CUDA run reproduced NaN torch.cdist gradients for coincident vectors. |
+| NVIDIA / CUDA | Blocked | On an RTX 4090 with Jittor `0ab80932e`, the FashionMNIST run reached evaluation after one epoch, with NaN training loss and a missing output directory at save time. A reduced CUDA run reproduced NaN torch.cdist gradients for coincident vectors. With the cdist coincident-gradient candidate and the output directory created, ResNet-50 completed one epoch, evaluation, and checkpoint saving on the same FashionMNIST data. The RTX 4090 run recorded finite training loss, 93.825% evaluation accuracy, and zero backend fallback. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: one training epoch runs, but the official evaluate() materialises all 10000x10000x128 pairwise embedding distances; ACL requested a 102.4 GB workspace, beyond the 64 GiB device (ACL status 207001). |
 
