@@ -246,8 +246,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：references/video_classification 需要 torchvision.models.video（不在 jittor.models 中）、Kinetics 视频数据与 torchvision.datasets.Kinetics/samplers；且该脚本在 import torch 之前 import torchvision，shim 的 torchvision 只有在 torch 初始化后才可见。",
-            "en": "Measured on Ascend 910B3: references/video_classification needs torchvision.models.video (not in jittor.models), Kinetics video data plus torchvision.datasets.Kinetics/samplers; the script also imports torchvision before torch, while the shim exposes torchvision only after torch initialises."
+            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。候选提交 a4251b50119f7766535d0554450b19cf2f0f07f3 提供设备端 Conv3d，已验证前向和两项梯度。固定上游脚本加载 Kinetics 时需要本机缺少的 TorchCodec。使用 PyAV 解码五类合成片段、配置五类分类头并补齐单进程归约辅助函数后，R(2+1)D-18 在零回退模式下完成一轮训练和验证，退出码为 0。原始 TorchCodec 和 Kinetics 流程仍待验证。",
+            "en": "Ascend validation on the pinned Jittor version remains blocked. Candidate commit a4251b50119f7766535d0554450b19cf2f0f07f3 runs Conv3d on device, with forward and both gradients verified. The pinned upstream script requires TorchCodec when loading Kinetics, and TorchCodec is absent locally. With PyAV decoding five classes of synthetic clips, a matching five-class head and a single-process reduction helper, R(2+1)D-18 completed one training and validation epoch with backend fallback forbidden and exit code 0. The original TorchCodec and Kinetics workflow remains unverified."
           }
         }
       }
