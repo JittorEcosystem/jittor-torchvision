@@ -4,7 +4,7 @@
 
 Rendered from the same scope and evidence as the support table; every task has a fixed section.
 
-[支持范围](support.md) · [测试说明](testing.md)
+[Feature and hardware support](support.en.md) · [Acceptance and reproduction](testing.en.md)
 
 <a id="unit-tests"></a>
 
@@ -29,14 +29,14 @@ Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, th
 
 Upstream example: [`references/classification`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/classification/train.py |
-
-Evidence: `classification:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0) |
+
+Evidence: `classification:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 Evidence: `example:classification:ascend` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
@@ -46,7 +46,7 @@ Evidence: `example:classification:ascend` in `support/results.json` (written by 
 
 Upstream example: [`references/depth`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/depth)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: references/depth/stereo/train.py builds the model from torchvision.prototype.models.depth.stereo.__dict__[args.model], but torchvision 0.29.2 no longer ships the prototype module (there is no torchvision/prototype in the installed package), so the reference cannot run at this pin; its datasets (CREStereo/Sintel stereo) also need manual provisioning. |
@@ -59,14 +59,14 @@ Upstream example: [`references/depth`](https://github.com/pytorch/vision/tree/42
 
 Upstream example: [`references/detection`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/detection/train.py |
-
-Evidence: `detection:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided. |
+
+Evidence: `detection:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="optical-flow"></a>
 
@@ -74,14 +74,14 @@ Evidence: `detection:cuda` in `support/results.json` (written by `python tools/r
 
 Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/optical_flow/train.py |
-
-Evidence: `optical-flow:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/optical_flow/train.py imports torchvision.models.optical_flow (RAFT and friends are not in jittor.models), and training needs FlyingChairs/FlyingThings3D/Sintel/KITTI data. |
+
+Evidence: `optical-flow:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="segmentation"></a>
 
@@ -89,14 +89,14 @@ Evidence: `optical-flow:cuda` in `support/results.json` (written by `python tool
 
 Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/segmentation/train.py |
-
-Evidence: `segmentation:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/segmentation needs pycocotools, torchvision.models.segmentation (not in jittor.models), and COCO data. |
+
+Evidence: `segmentation:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="similarity"></a>
 
@@ -104,14 +104,14 @@ Evidence: `segmentation:cuda` in `support/results.json` (written by `python tool
 
 Upstream example: [`references/similarity`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/similarity/train.py |
-
-Evidence: `similarity:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: one training epoch runs, but the official evaluate() materialises all 10000x10000x128 pairwise embedding distances; ACL requested a 102.4 GB workspace, beyond the 64 GiB device (ACL status 207001). |
+
+Evidence: `similarity:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
 <a id="video-classification"></a>
 
@@ -119,7 +119,7 @@ Evidence: `similarity:cuda` in `support/results.json` (written by `python tools/
 
 Upstream example: [`references/video_classification`](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/video_classification)
 
-| Device | Result | Uncovered |
+| Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: references/video_classification/train.py relies on torchvision's video decoding surface (torchvision.io.read_video / VideoReader), but torchvision.io in 0.29.2 no longer exports either (only the image helpers remain), and the Kinetics dataset needs a separate download; the reference cannot run at this pin. |
