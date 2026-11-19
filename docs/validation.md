@@ -64,7 +64,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite references/detection/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和合成 COCO 跑完一轮训练及评估，退出码为 0。该次 ACL 记录了 3 次 reindex/void 回退到 CPU。随后严格模式重试在第二批次触发 SIGSEGV。关闭异步执行后，一轮训练和评估以状态 0 退出。候选 NMS 仍通过 NumPy 在 CPU 上执行，完整设备验收待完成。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和合成 COCO 跑完一轮训练及评估，退出码为 0。该次 ACL 记录了 3 次 reindex/void 回退到 CPU。随后严格模式重试在第二批次触发 SIGSEGV。关闭异步执行后，一轮训练和评估以状态 0 退出。后续候选改用设备端 NMS 和 CANN ROI Align，再次完成一轮训练和 COCO 评估，启用 backend_fallback=error，退出码为 0。CPU torchvision 对照验证了 NMS 以及 ROI Align 的前向和输入梯度。固定版本验收待完成。 |
 
 证据：`support/results.json` 的 `detection:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -79,7 +79,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite references/optical_flow/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。特征图切分与 randint 的修复已通过 CPU 和 Ascend 定向验证。拼接分配修复通过了显式 ACL 上下文中的 CPU 坐标网格复现。进一步接入 ACL 二维网格采样及双线性上采样，两者的前向和反向均与原生 torch_npu 对拍通过。候选工作树上的官方 RAFT-Small 用两份合成 KITTI 样本完成一轮训练，启用 backend_fallback=error，退出码为 0。固定版本仍待验收。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。特征图切分与 randint 的修复已通过 CPU 和 Ascend 定向验证。拼接分配修复通过了显式 ACL 上下文中的 CPU 坐标网格复现。进一步接入 ACL 二维网格采样及双线性上采样，两者的前向和反向均与原生 torch_npu 对拍通过。候选工作树上的官方 RAFT-Small 用两份经过原生 torchvision 解码对拍的 RGB 顺序合成 KITTI 样本完成一轮训练，启用 backend_fallback=error，退出码为 0。固定版本仍待验收。 |
 
 证据：`support/results.json` 的 `optical-flow:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
