@@ -47,7 +47,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测（依赖 Jittor/jittor#18190）：修复后真实 torchvision 0.29.2 的导入推进经过 torch.ops.load_library、torch._C.DispatchKeySet、torch.utils.data.Dataset 泛型、torch.onnx.symbolic_opset11 与自定义 symbolic 注册、torch.jit._script_if_tracing/_overload_method，现停在 torch.nn.modules.instancenorm.InstanceNorm2d（compat 的 torch.nn 子模块尚未镜像类名）。references 脚本仍需完整模型与数据集。 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/depth/stereo/train.py 在建模处执行 torchvision.prototype.models.depth.stereo.__dict__[args.model]，而 torchvision 0.29.2 已移除 prototype 模块（安装包里没有 torchvision/prototype），该 reference 无法在本 pin 上运行；数据集（CREStereo/Sintel stereo）也需手动准备。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 
@@ -120,6 +120,6 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测（依赖 Jittor/jittor#18190）：修复后真实 torchvision 0.29.2 的导入推进经过 torch.ops.load_library、torch._C.DispatchKeySet、torch.utils.data.Dataset 泛型、torch.onnx.symbolic_opset11 与自定义 symbolic 注册、torch.jit._script_if_tracing/_overload_method，现停在 torch.nn.modules.instancenorm.InstanceNorm2d（compat 的 torch.nn 子模块尚未镜像类名）。references 脚本仍需完整模型与数据集。 |
+| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/video_classification/train.py 依赖 torchvision 的视频解码面（torchvision.io.read_video / VideoReader），而 torchvision 0.29.2 的 torchvision.io 已不再导出这两个 API（只剩 image 相关），且数据集 Kinetics 需要另行下载；该 reference 无法在本 pin 上运行。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
