@@ -197,6 +197,54 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes; official COCO 2017 annotations and val2017 images, with a 500-image train/val subset (the full train2017 download is 18GB)"
+    },
+    "optical-flow:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "references/optical_flow/train.py",
+      "suites": {
+        "references/optical_flow/train.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "references/optical_flow/train.py",
+        "--train-dataset",
+        "kitti",
+        "--val-dataset",
+        "kitti",
+        "--dataset-root",
+        "/home/yizhang/work/eco/datasets/flow",
+        "--epochs",
+        "1",
+        "--batch-size",
+        "2",
+        "--workers",
+        "0",
+        "--val-freq",
+        "1",
+        "--output-dir",
+        "/tmp/eco-flow-out"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "references/optical_flow/train.py::run"
+      ],
+      "upstream_commit": "4260301135e34180d865426765487113f84e7707",
+      "upstream_version": "v0.29.2",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "torchvision": "0.29.2+cu132"
+      },
+      "recorded_at": "2026-11-19T11:42:19.226309+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes; single-process mode (the reference hung in the NCCL watchdog otherwise); synthetic KITTI-format 384x512 image pairs and flow fields because the official KITTI flow package downloads at ~130KB/s here"
     }
   },
   "suites": {
