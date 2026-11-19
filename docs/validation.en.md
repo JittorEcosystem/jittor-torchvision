@@ -86,7 +86,9 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090 with Jittor/jittor#18190: importing real torchvision 0.29.2 now gets through torch.ops.load_library, torch._C.DispatchKeySet, the generic torch.utils.data.Dataset, torch.onnx.symbolic_opset11 plus custom-symbolic registration, and torch.jit._script_if_tracing/_overload_method; it stops at torch.nn.modules.instancenorm.InstanceNorm2d (the compat torch.nn submodules do not mirror their class names yet). The reference scripts additionally need the full models and datasets. |
+| NVIDIA / CUDA | Verified | official suite references/segmentation/train.py |
+
+Evidence: `segmentation:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Unverified | All configurations unverified |
 

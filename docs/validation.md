@@ -86,7 +86,9 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测（依赖 Jittor/jittor#18190）：修复后真实 torchvision 0.29.2 的导入推进经过 torch.ops.load_library、torch._C.DispatchKeySet、torch.utils.data.Dataset 泛型、torch.onnx.symbolic_opset11 与自定义 symbolic 注册、torch.jit._script_if_tracing/_overload_method，现停在 torch.nn.modules.instancenorm.InstanceNorm2d（compat 的 torch.nn 子模块尚未镜像类名）。references 脚本仍需完整模型与数据集。 |
+| NVIDIA / CUDA | 已验证 | official suite references/segmentation/train.py |
+
+证据：`support/results.json` 的 `segmentation:cuda`（`python tools/run_upstream_tests.py` 生成）。
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 未验证 | 全部配置未验证 |
 

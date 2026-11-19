@@ -97,6 +97,56 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes and the runtime torchvision stub directories moved aside"
+    },
+    "segmentation:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "references/segmentation/train.py",
+      "suites": {
+        "references/segmentation/train.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "references/segmentation/train.py",
+        "--dataset",
+        "voc",
+        "--data-path",
+        "/home/yizhang/work/eco/datasets/voc",
+        "--model",
+        "fcn_resnet50",
+        "--device",
+        "cuda",
+        "--epochs",
+        "1",
+        "--batch-size",
+        "4",
+        "--workers",
+        "0",
+        "--print-freq",
+        "50",
+        "--output-dir",
+        "/tmp/eco-voc-out"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "references/segmentation/train.py::run"
+      ],
+      "upstream_commit": "4260301135e34180d865426765487113f84e7707",
+      "upstream_version": "v0.29.2",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "torchvision": "0.29.2+cu132"
+      },
+      "recorded_at": "2026-11-19T08:20:36.619396+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes, real torchvision visible to the shim, and VOC2012 downloaded from the official mirror"
     }
   },
   "suites": {
