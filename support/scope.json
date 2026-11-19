@@ -58,8 +58,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测（依赖 Jittor/jittor#18190）：修复后真实 torchvision 0.29.2 的导入推进经过 torch.ops.load_library、torch._C.DispatchKeySet、torch.utils.data.Dataset 泛型、torch.onnx.symbolic_opset11 与自定义 symbolic 注册、torch.jit._script_if_tracing/_overload_method，现停在 torch.nn.modules.instancenorm.InstanceNorm2d（compat 的 torch.nn 子模块尚未镜像类名）。references 脚本仍需完整模型与数据集。",
-            "en": "Measured on an RTX 4090 with Jittor/jittor#18190: importing real torchvision 0.29.2 now gets through torch.ops.load_library, torch._C.DispatchKeySet, the generic torch.utils.data.Dataset, torch.onnx.symbolic_opset11 plus custom-symbolic registration, and torch.jit._script_if_tracing/_overload_method; it stops at torch.nn.modules.instancenorm.InstanceNorm2d (the compat torch.nn submodules do not mirror their class names yet). The reference scripts additionally need the full models and datasets."
+            "zh": "RTX 4090 实测：references/depth/stereo/train.py 在建模处执行 torchvision.prototype.models.depth.stereo.__dict__[args.model]，而 torchvision 0.29.2 已移除 prototype 模块（安装包里没有 torchvision/prototype），该 reference 无法在本 pin 上运行；数据集（CREStereo/Sintel stereo）也需手动准备。",
+            "en": "Measured on an RTX 4090: references/depth/stereo/train.py builds the model from torchvision.prototype.models.depth.stereo.__dict__[args.model], but torchvision 0.29.2 no longer ships the prototype module (there is no torchvision/prototype in the installed package), so the reference cannot run at this pin; its datasets (CREStereo/Sintel stereo) also need manual provisioning."
           }
         },
         "rocm": {
@@ -209,8 +209,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测（依赖 Jittor/jittor#18190）：修复后真实 torchvision 0.29.2 的导入推进经过 torch.ops.load_library、torch._C.DispatchKeySet、torch.utils.data.Dataset 泛型、torch.onnx.symbolic_opset11 与自定义 symbolic 注册、torch.jit._script_if_tracing/_overload_method，现停在 torch.nn.modules.instancenorm.InstanceNorm2d（compat 的 torch.nn 子模块尚未镜像类名）。references 脚本仍需完整模型与数据集。",
-            "en": "Measured on an RTX 4090 with Jittor/jittor#18190: importing real torchvision 0.29.2 now gets through torch.ops.load_library, torch._C.DispatchKeySet, the generic torch.utils.data.Dataset, torch.onnx.symbolic_opset11 plus custom-symbolic registration, and torch.jit._script_if_tracing/_overload_method; it stops at torch.nn.modules.instancenorm.InstanceNorm2d (the compat torch.nn submodules do not mirror their class names yet). The reference scripts additionally need the full models and datasets."
+            "zh": "RTX 4090 实测：references/video_classification/train.py 依赖 torchvision 的视频解码面（torchvision.io.read_video / VideoReader），而 torchvision 0.29.2 的 torchvision.io 已不再导出这两个 API（只剩 image 相关），且数据集 Kinetics 需要另行下载；该 reference 无法在本 pin 上运行。",
+            "en": "Measured on an RTX 4090: references/video_classification/train.py relies on torchvision's video decoding surface (torchvision.io.read_video / VideoReader), but torchvision.io in 0.29.2 no longer exports either (only the image helpers remain), and the Kinetics dataset needs a separate download; the reference cannot run at this pin."
           }
         },
         "rocm": {
