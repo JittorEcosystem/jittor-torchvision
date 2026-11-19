@@ -109,7 +109,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite references/similarity/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | Ascend 910B3 实测：训练一个 epoch 正常执行，但官方 evaluate() 对 10000×10000×128 嵌入做全量两两距离，ACL 申请 102.4 GB workspace 超过 64 GiB 显存（ACL status 207001）。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的评估因 torch.cdist 申请 102.4 GB ACL workspace 失败。候选提交 262357055e282b03cb80570a8b74dc3a8b34b217 改用矩阵乘法计算欧氏距离，官方脚本在 Ascend 910B3 完成一轮 FashionMNIST 训练、全量测试集评估及 checkpoint 保存。运行使用 backend_fallback=error 和同步执行，退出码为 0，准确率 93.478%，阈值 0.33。固定版本验收待完成。 |
 
 证据：`support/results.json` 的 `similarity:cuda`（`python tools/run_upstream_tests.py` 生成）。
 

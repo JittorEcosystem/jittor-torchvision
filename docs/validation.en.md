@@ -109,7 +109,7 @@ Upstream example: [`references/similarity`](https://github.com/pytorch/vision/tr
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/similarity/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: one training epoch runs, but the official evaluate() materialises all 10000x10000x128 pairwise embedding distances; ACL requested a 102.4 GB workspace, beyond the 64 GiB device (ACL status 207001). |
+| Ascend | Blocked | Evaluation on the pinned Jittor build fails when torch.cdist requests 102.4 GB of ACL workspace. Candidate commit 262357055e282b03cb80570a8b74dc3a8b34b217 uses matrix multiplication for Euclidean distances. The official script completed one FashionMNIST epoch, full test-set evaluation and checkpoint save on Ascend 910B3. With synchronous execution and backend_fallback=error, it exited with status 0 and reported 93.478% accuracy at threshold 0.33. Validation on the pinned build is pending. |
 
 Evidence: `similarity:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
