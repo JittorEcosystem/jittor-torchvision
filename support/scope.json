@@ -109,8 +109,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：references/detection/train.py 导入 torchvision.models.detection 并依赖 pycocotools；检测架构不在 jittor.models 中，COCO 数据也未随仓库提供。",
-            "en": "Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided."
+            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和合成 COCO 跑完一轮训练及评估，退出码为 0。ACL 记录了 3 次 reindex/void 回退到 CPU。验收仍需固定版本上的设备执行证据。",
+            "en": "Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and evaluation epoch with real torchvision, Faster R-CNN ResNet-50 FPN v2, and synthetic COCO data with exit code 0. ACL recorded three reindex/void fallbacks to CPU. Acceptance still requires device execution evidence on the pinned version."
           }
         }
       }
@@ -177,8 +177,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：references/segmentation 需要 pycocotools、torchvision.models.segmentation（不在 jittor.models 中）以及 COCO 数据。",
-            "en": "Measured on Ascend 910B3: references/segmentation needs pycocotools, torchvision.models.segmentation (not in jittor.models), and COCO data."
+            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证，ACL 记录了 reindex/void 与 reindex_reduce/add 回退到 CPU。验收仍需固定版本上的设备执行证据。",
+            "en": "Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. ACL recorded reindex/void and reindex_reduce/add fallbacks to CPU. Acceptance still requires device execution evidence on the pinned version."
           }
         }
       }

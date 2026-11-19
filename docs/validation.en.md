@@ -64,7 +64,7 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/detection/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided. |
+| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and evaluation epoch with real torchvision, Faster R-CNN ResNet-50 FPN v2, and synthetic COCO data with exit code 0. ACL recorded three reindex/void fallbacks to CPU. Acceptance still requires device execution evidence on the pinned version. |
 
 Evidence: `detection:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
@@ -94,7 +94,7 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/segmentation/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Measured on Ascend 910B3: references/segmentation needs pycocotools, torchvision.models.segmentation (not in jittor.models), and COCO data. |
+| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. ACL recorded reindex/void and reindex_reduce/add fallbacks to CPU. Acceptance still requires device execution evidence on the pinned version. |
 
 Evidence: `segmentation:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
