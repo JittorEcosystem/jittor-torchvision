@@ -53,6 +53,50 @@
       "skipped": 0,
       "errors": 0,
       "compat_note": "measured with the Jittor/jittor#18190 compat changes, the runtime torchvision stub directories moved aside so the real package is imported, and Jittor's bundled cuDNN 8.9 on LD_LIBRARY_PATH"
+    },
+    "similarity:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "suite": "references/similarity/train.py",
+      "suites": {
+        "references/similarity/train.py": []
+      },
+      "command": [
+        "/home/yizhang/envs/eco-diffusers/bin/python",
+        "references/similarity/train.py",
+        "--dataset-dir",
+        "/tmp/fmnist",
+        "--epochs",
+        "1",
+        "--workers",
+        "0",
+        "--print-freq",
+        "100",
+        "--eval-batch-size",
+        "256",
+        "--save-dir",
+        "/tmp/fmnist-out"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "references/similarity/train.py::run"
+      ],
+      "upstream_commit": "4260301135e34180d865426765487113f84e7707",
+      "upstream_version": "v0.29.2",
+      "versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "torchvision": "0.29.2+cu132"
+      },
+      "recorded_at": "2026-11-19T07:21:28.699233+00:00",
+      "collected": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "compat_note": "measured with the Jittor/jittor#18190 compat changes and the runtime torchvision stub directories moved aside"
     }
   },
   "suites": {
