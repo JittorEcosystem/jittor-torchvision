@@ -28,8 +28,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "固定版本的 Jittor CUDA 复跑在读取训练图像时失败。RandomResizedCrop 中的 torch.empty(1).uniform_ 被兼容层判定为对需要梯度的叶张量执行原地更新。",
-            "en": "The pinned Jittor CUDA rerun failed while reading a training image. The compatibility layer rejected torch.empty(1).uniform_ in RandomResizedCrop as an in-place update on a grad-requiring leaf."
+            "zh": "固定版本的 Jittor CUDA 复跑在读取训练图像时失败。RandomResizedCrop 中的 torch.empty(1).uniform_ 被兼容层判定为对需要梯度的叶张量执行原地更新。 Jittor `0ab80932e` 加上 CrossEntropyLoss 候选修复后，ResNet 训练在配置权重衰减时发现缺少 torch.nn.LocalResponseNorm。",
+            "en": "The pinned Jittor CUDA rerun failed while reading a training image. The compatibility layer rejected torch.empty(1).uniform_ in RandomResizedCrop as an in-place update on a grad-requiring leaf. On Jittor `0ab80932e` with the CrossEntropyLoss candidate, ResNet training reaches weight-decay parameter grouping and stops at missing torch.nn.LocalResponseNorm."
           }
         },
         "rocm": {
@@ -95,10 +95,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "blocked",
           "scope": {
-            "zh": "旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。",
-            "en": "The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution."
+            "zh": "Jittor `0ab80932e` 在 RTX 4090 上复跑。Faster R-CNN 在创建 RPN 匹配器时调用 torch._assert，兼容层缺少该入口。",
+            "en": "Measured with Jittor `0ab80932e` on an RTX 4090. Faster R-CNN calls torch._assert when constructing the RPN matcher. The compatibility frontend lacks this entry point."
           }
         },
         "rocm": {
@@ -130,10 +130,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "blocked",
           "scope": {
-            "zh": "旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。",
-            "en": "The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution."
+            "zh": "Jittor `0ab80932e` 在 RTX 4090 上复跑。RAFT 训练读取 KITTI 图像时，torchvision.io.read_file 无法加载图像扩展。",
+            "en": "Measured with Jittor `0ab80932e` on an RTX 4090. RAFT training fails at torchvision.io.read_file while loading KITTI images. The Torchvision image extension is unavailable in this environment."
           }
         },
         "rocm": {
@@ -165,10 +165,10 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "unverified",
+          "status": "blocked",
           "scope": {
-            "zh": "旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。",
-            "en": "The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution."
+            "zh": "Jittor `0ab80932e` 在 RTX 4090 上复跑。FCN 训练在填充第一批次的图像张量时失败，切片返回的 Var 缺少 copy_。",
+            "en": "Measured with Jittor `0ab80932e` on an RTX 4090. FCN training fails while padding the first batch. The sliced Var lacks copy_."
           }
         },
         "rocm": {

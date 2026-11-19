@@ -32,7 +32,7 @@ Upstream example: [`references/classification`](https://github.com/pytorch/visio
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun failed while reading a training image. The compatibility layer rejected torch.empty(1).uniform_ in RandomResizedCrop as an in-place update on a grad-requiring leaf. |
+| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun failed while reading a training image. The compatibility layer rejected torch.empty(1).uniform_ in RandomResizedCrop as an in-place update on a grad-requiring leaf. On Jittor `0ab80932e` with the CrossEntropyLoss candidate, ResNet training reaches weight-decay parameter grouping and stops at missing torch.nn.LocalResponseNorm. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0) |
 
@@ -60,7 +60,7 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution. |
+| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. Faster R-CNN calls torch._assert when constructing the RPN matcher. The compatibility frontend lacks this entry point. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided. |
 
@@ -73,7 +73,7 @@ Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution. |
+| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. RAFT training fails at torchvision.io.read_file while loading KITTI images. The Torchvision image extension is unavailable in this environment. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/optical_flow/train.py imports torchvision.models.optical_flow (RAFT and friends are not in jittor.models), and training needs FlyingChairs/FlyingThings3D/Sintel/KITTI data. |
 
@@ -86,7 +86,7 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Unverified | The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution. |
+| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. FCN training fails while padding the first batch. The sliced Var lacks copy_. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/segmentation needs pycocotools, torchvision.models.segmentation (not in jittor.models), and COCO data. |
 

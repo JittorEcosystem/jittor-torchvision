@@ -32,7 +32,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在读取训练图像时失败。RandomResizedCrop 中的 torch.empty(1).uniform_ 被兼容层判定为对需要梯度的叶张量执行原地更新。 |
+| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在读取训练图像时失败。RandomResizedCrop 中的 torch.empty(1).uniform_ 被兼容层判定为对需要梯度的叶张量执行原地更新。 Jittor `0ab80932e` 加上 CrossEntropyLoss 候选修复后，ResNet 训练在配置权重衰减时发现缺少 torch.nn.LocalResponseNorm。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0) |
 
@@ -60,7 +60,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。 |
+| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。Faster R-CNN 在创建 RPN 匹配器时调用 torch._assert，兼容层缺少该入口。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/detection/train.py 导入 torchvision.models.detection 并依赖 pycocotools；检测架构不在 jittor.models 中，COCO 数据也未随仓库提供。 |
 
@@ -73,7 +73,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。 |
+| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。RAFT 训练读取 KITTI 图像时，torchvision.io.read_file 无法加载图像扩展。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/optical_flow/train.py 导入 torchvision.models.optical_flow（RAFT 等不在 jittor.models 中），训练需要 FlyingChairs/FlyingThings3D/Sintel/KITTI 数据。 |
 
@@ -86,7 +86,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 未验证 | 旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。 |
+| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。FCN 训练在填充第一批次的图像张量时失败，切片返回的 Var 缺少 copy_。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/segmentation 需要 pycocotools、torchvision.models.segmentation（不在 jittor.models 中）以及 COCO 数据。 |
 
