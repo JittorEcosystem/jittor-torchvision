@@ -109,8 +109,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和合成 COCO 跑完一轮训练及评估，退出码为 0。ACL 记录了 3 次 reindex/void 回退到 CPU。验收仍需固定版本上的设备执行证据。",
-            "en": "Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and evaluation epoch with real torchvision, Faster R-CNN ResNet-50 FPN v2, and synthetic COCO data with exit code 0. ACL recorded three reindex/void fallbacks to CPU. Acceptance still requires device execution evidence on the pinned version."
+            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和合成 COCO 跑完一轮训练及评估，退出码为 0。该次 ACL 记录了 3 次 reindex/void 回退到 CPU。随后严格模式重试完成第一个训练批次，在第二批次触发 SIGSEGV，尚未完成评估。",
+            "en": "Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and evaluation epoch with real torchvision, Faster R-CNN ResNet-50 FPN v2, and synthetic COCO data with exit code 0. ACL recorded three reindex/void fallbacks to CPU on that run. A later strict-mode retry completed the first training batch, then hit SIGSEGV during the second batch before evaluation."
           }
         }
       }
