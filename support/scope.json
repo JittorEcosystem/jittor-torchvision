@@ -26,10 +26,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "classification:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite references/classification/train.py"
+          "status": "blocked",
+          "scope": {
+            "zh": "固定版本的 Jittor CUDA 复跑在读取训练图像时失败。RandomResizedCrop 中的 torch.empty(1).uniform_ 被兼容层判定为对需要梯度的叶张量执行原地更新。",
+            "en": "The pinned Jittor CUDA rerun failed while reading a training image. The compatibility layer rejected torch.empty(1).uniform_ in RandomResizedCrop as an in-place update on a grad-requiring leaf."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -94,10 +95,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "detection:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite references/detection/train.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。",
+            "en": "The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -128,10 +130,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "optical-flow:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite references/optical_flow/train.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。",
+            "en": "The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -162,10 +165,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "segmentation:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite references/segmentation/train.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。",
+            "en": "The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",
@@ -196,10 +200,11 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
-          "run_id": "similarity:cuda",
-          "hardware": "NVIDIA GeForce RTX 4090",
-          "scope": "official suite references/similarity/train.py"
+          "status": "unverified",
+          "scope": {
+            "zh": "旧记录的启动方式会加载原生 PyTorch。待复跑并验证 Jittor 兼容前端归属及 CUDA 执行。",
+            "en": "The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution."
+          }
         },
         "rocm": {
           "status": "not_applicable",

@@ -32,9 +32,7 @@ Upstream example: [`references/classification`](https://github.com/pytorch/visio
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite references/classification/train.py |
-
-Evidence: `classification:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun failed while reading a training image. The compatibility layer rejected torch.empty(1).uniform_ in RandomResizedCrop as an in-place update on a grad-requiring leaf. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0) |
 
@@ -62,9 +60,7 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite references/detection/train.py |
-
-Evidence: `detection:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided. |
 
@@ -77,9 +73,7 @@ Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite references/optical_flow/train.py |
-
-Evidence: `optical-flow:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/optical_flow/train.py imports torchvision.models.optical_flow (RAFT and friends are not in jittor.models), and training needs FlyingChairs/FlyingThings3D/Sintel/KITTI data. |
 
@@ -92,9 +86,7 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite references/segmentation/train.py |
-
-Evidence: `segmentation:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/segmentation needs pycocotools, torchvision.models.segmentation (not in jittor.models), and COCO data. |
 
@@ -107,9 +99,7 @@ Upstream example: [`references/similarity`](https://github.com/pytorch/vision/tr
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Verified | official suite references/similarity/train.py |
-
-Evidence: `similarity:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
+| NVIDIA / CUDA | Unverified | The launch mode used for the historical receipt resolves to native PyTorch. A rerun must verify Jittor compatibility frontend ownership and CUDA execution. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: one training epoch runs, but the official evaluate() materialises all 10000x10000x128 pairwise embedding distances; ACL requested a 102.4 GB workspace, beyond the 64 GiB device (ACL status 207001). |
 
