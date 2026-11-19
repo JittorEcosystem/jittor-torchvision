@@ -1,6 +1,6 @@
 # 安装与使用
 
-1. 按 Jittor 的方式安装 `2.0.2`（`ed06923262e8e04f83401c501e06401f96c67b29`）并启用 `jittor.compat`（`JITTOR_TORCH_SHIM=1`）；
+1. 按 Jittor 的方式安装 `2.0.2`（`e172580fd985390d48e83df4458d2a8436240213`）并启用 `jittor.compat`（`JITTOR_TORCH_SHIM=1`）；
 2. 在 `https://github.com/pytorch/vision` 按固定提交 `4260301135e34180d865426765487113f84e7707` 取上游 checkout；
 3. 先用 `python examples/minimal.py` 确认接入；再在上游 checkout 内按示例自身文档
    运行官方示例（任务与入口见[功能与芯片支持](support.md)）；
