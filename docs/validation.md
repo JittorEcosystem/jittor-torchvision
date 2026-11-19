@@ -94,7 +94,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 已验证 | official suite references/segmentation/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证，ACL 记录了 reindex/void 与 reindex_reduce/add 回退到 CPU。验收仍需固定版本上的设备执行证据。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。候选工作树用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证。ACL 对角线提取改用设备端 gather 后，以 backend_fallback=error 运行并以状态 0 退出。合成验证集缺少多个类别，平均 IoU 为 NaN。验收仍需固定版本上的设备执行证据。 |
 
 证据：`support/results.json` 的 `segmentation:cuda`（`python tools/run_upstream_tests.py` 生成）。
 

@@ -177,8 +177,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证，ACL 记录了 reindex/void 与 reindex_reduce/add 回退到 CPU。验收仍需固定版本上的设备执行证据。",
-            "en": "Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. ACL recorded reindex/void and reindex_reduce/add fallbacks to CPU. Acceptance still requires device execution evidence on the pinned version."
+            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。候选工作树用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证。ACL 对角线提取改用设备端 gather 后，以 backend_fallback=error 运行并以状态 0 退出。合成验证集缺少多个类别，平均 IoU 为 NaN。验收仍需固定版本上的设备执行证据。",
+            "en": "Ascend validation on the pinned Jittor version remains blocked. The candidate worktree completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. After switching ACL diagonal extraction to device-side gather, the run used backend_fallback=error and exited with status 0. Mean IoU was NaN because several classes were absent from the synthetic validation set. Acceptance still requires device execution evidence on the pinned version."
           }
         }
       }

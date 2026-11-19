@@ -94,7 +94,7 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Verified | official suite references/segmentation/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. ACL recorded reindex/void and reindex_reduce/add fallbacks to CPU. Acceptance still requires device execution evidence on the pinned version. |
+| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. The candidate worktree completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. After switching ACL diagonal extraction to device-side gather, the run used backend_fallback=error and exited with status 0. Mean IoU was NaN because several classes were absent from the synthetic validation set. Acceptance still requires device execution evidence on the pinned version. |
 
 Evidence: `segmentation:cuda` in `support/results.json` (written by `python tools/run_upstream_tests.py`).
 
