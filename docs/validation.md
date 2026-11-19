@@ -60,7 +60,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。Faster R-CNN 在创建 RPN 匹配器时调用 torch._assert，兼容层缺少该入口。 |
+| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。Faster R-CNN 在创建 RPN 匹配器时调用 torch._assert，兼容层缺少该入口。 在 `0ab80932e` 加 eager 断言候选后，RTX 4090 上的训练已进入 RPN 候选框筛选，batched NMS 因 Torchvision C++ 扩展未加载而停止。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/detection/train.py 导入 torchvision.models.detection 并依赖 pycocotools；检测架构不在 jittor.models 中，COCO 数据也未随仓库提供。 |
 

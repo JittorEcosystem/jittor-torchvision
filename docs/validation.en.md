@@ -60,7 +60,7 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. Faster R-CNN calls torch._assert when constructing the RPN matcher. The compatibility frontend lacks this entry point. |
+| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. Faster R-CNN calls torch._assert when constructing the RPN matcher. The compatibility frontend lacks this entry point. With the eager assertion candidate on `0ab80932e`, the RTX 4090 training reached RPN proposal filtering. Batched NMS stopped because the Torchvision C++ extension was unavailable. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided. |
 
