@@ -72,7 +72,7 @@
 
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
-| CPU | 未验证 | 全部配置未验证 |
+| CPU | 未验证 | 从不完整的 KITTI 2015 本地归档中通过 CRC 校验提取 75 张真实光流标签。候选解码器在集成提交 10ba0dd8 的 CPU 上与原生 Torchvision 的光流值和有效掩码逐项一致。作业 195121。原版完整数据的 RAFT 训练仍待验证。 |
 | NVIDIA / CUDA | 阻塞 | 官方 RAFT 训练起初因 torchvision 图像扩展不可用而无法读取 KITTI 标签。保留原 16 位 RGB 位深的 PyPNG 读取候选与原生解码在 8 张标签上逐值一致。Jittor 0ab80932e 在 RTX 4090 用 8 个本地 KITTI 格式样本完成 RAFT-Large 一轮训练、4 次更新及全样本验证，EPE 6.5124，199 个模型张量及优化器张量均为有限值，后端回退 0 次。Slurm 194581。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/optical_flow/train.py 导入 torchvision.models.optical_flow（RAFT 等不在 jittor.models 中），训练需要 FlyingChairs/FlyingThings3D/Sintel/KITTI 数据。 |
@@ -99,7 +99,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 在 RTX 4090 上以 Jittor `0ab80932e` 跑完一轮 FashionMNIST 训练与评估。训练 loss 出现 NaN，保存时输出目录缺失。定向 CUDA 复现确认重合向量对的 torch.cdist 梯度为 NaN。 加入 cdist 重合点梯度修复并创建输出目录后，ResNet-50 在同一 FashionMNIST 数据上完成一轮训练、评估并保存检查点。RTX 4090 实测 loss 为有限值，评估准确率 93.825%，回退 0 次。 |
+| NVIDIA / CUDA | 阻塞 | Jittor 0ab80932e 在 CUDA 的重合向量上产生 torch.cdist NaN 梯度。集成提交 10ba0dd8 的原版 ResNet-50 相似度脚本在 RTX 4090 上完成 FashionMNIST 一轮训练、评估和保存。损失和检查点中 320 个张量均为有限值，相似度准确率 93.423%，阈值 0.32，后端回退 0 次。作业 195113。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：训练一个 epoch 正常执行，但官方 evaluate() 对 10000×10000×128 嵌入做全量两两距离，ACL 申请 102.4 GB workspace 超过 64 GiB 显存（ACL status 207001）。 |
 

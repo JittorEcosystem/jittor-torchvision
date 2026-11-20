@@ -72,7 +72,7 @@ Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/
 
 | Device | Result | Uncovered |
 | --- | --- | --- |
-| CPU | Unverified | All configurations unverified |
+| CPU | Unverified | CRC checks recovered 75 real KITTI 2015 flow labels from the incomplete local archive. On CPU, the decoder candidate with integrated Jittor 10ba0dd8 matched native Torchvision's flow values and masks exactly. Slurm job 195121. RAFT training with the complete official data remains unverified. |
 | NVIDIA / CUDA | Blocked | The official RAFT training initially stopped because the torchvision image extension could not read KITTI labels. A PyPNG reader preserving 16-bit RGB matched the native decoder on all eight labels. With that downstream candidate, Jittor 0ab80932e ran one RAFT-Large epoch with four updates and validation on all eight local KITTI-format pairs on RTX 4090. EPE was 6.5124, all 199 model tensors and the optimizer tensors were finite, and backend fallback was zero. Slurm 194581. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/optical_flow/train.py imports torchvision.models.optical_flow (RAFT and friends are not in jittor.models), and training needs FlyingChairs/FlyingThings3D/Sintel/KITTI data. |
@@ -99,7 +99,7 @@ Upstream example: [`references/similarity`](https://github.com/pytorch/vision/tr
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | On an RTX 4090 with Jittor `0ab80932e`, the FashionMNIST run reached evaluation after one epoch, with NaN training loss and a missing output directory at save time. A reduced CUDA run reproduced NaN torch.cdist gradients for coincident vectors. With the cdist coincident-gradient candidate and the output directory created, ResNet-50 completed one epoch, evaluation, and checkpoint saving on the same FashionMNIST data. The RTX 4090 run recorded finite training loss, 93.825% evaluation accuracy, and zero backend fallback. |
+| NVIDIA / CUDA | Blocked | On Jittor 0ab80932e, CUDA torch.cdist produced NaN gradients for coincident vectors. The unchanged ResNet-50 similarity reference on integrated Jittor 10ba0dd8 completed one FashionMNIST epoch, evaluation and checkpoint saving on an RTX 4090. Loss reports and all 320 checkpoint tensors were finite. Similarity accuracy was 93.423% at threshold 0.32 with zero backend fallback attempts. Slurm job 195113. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: one training epoch runs, but the official evaluate() materialises all 10000x10000x128 pairwise embedding distances; ACL requested a 102.4 GB workspace, beyond the 64 GiB device (ACL status 207001). |
 
