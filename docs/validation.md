@@ -66,7 +66,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite references/optical_flow/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。特征图切分与 randint 的修复已通过 CPU 和 Ascend 定向验证。拼接分配修复通过了显式 ACL 上下文中的 CPU 坐标网格复现。进一步接入 ACL 二维网格采样及双线性上采样，两者的前向和反向均与原生 torch_npu 对拍通过。候选工作树上的官方 RAFT-Small 用两份经过原生 torchvision 解码对拍的 RGB 顺序合成 KITTI 样本完成一轮训练，启用 backend_fallback=error，退出码为 0。从本地提交 4a164588060f50aac58de67d94fa006a259228cf 构建并隔离安装的 wheel 上，官方脚本同样完成零回退复跑。固定版本的验收仍待完成。 |
+| Ascend | 阻塞 | 固定 Jittor 版本运行官方 RAFT-Small 脚本时，在 KittiFlow 读取第一批 16 位光流 PNG 时因 torchvision 图像扩展不可用退出。候选 f22015a061489625fe551161326456745aac3baa 使用真实 torchvision 和同样两份合成 KITTI 样本，在单张 Ascend 910B3 上完成一轮训练，CPU 回退为零，退出码为 0。样本 RGB 通道顺序已与原生 torchvision 解码对拍。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `optical-flow:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
@@ -111,7 +111,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/depth/stereo/train.py 在建模处执行 torchvision.prototype.models.depth.stereo.__dict__[args.model]，而 torchvision 0.29.2 已移除 prototype 模块（安装包里没有 torchvision/prototype），该 reference 无法在本 pin 上运行；数据集（CREStereo/Sintel stereo）也需手动准备。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 在 Ascend 候选环境运行固定上游的 references/depth/stereo/train.py --help，在导入 torchvision.prototype.models.depth.stereo 时触发 ModuleNotFoundError。安装的 torchvision 0.29.2 缺少该包，脚本在加载立体数据前停止。 |
+| Ascend | 阻塞 | 在固定 Jittor 的 Ascend 环境运行固定上游的 references/depth/stereo/train.py --help，在导入 torchvision.prototype.models.depth.stereo 时触发 ModuleNotFoundError。安装的 torchvision 0.29.2 缺少该包，脚本在加载立体数据前停止。 |
 
 <a id="video-classification"></a>
 
@@ -124,4 +124,4 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/video_classification/train.py 依赖 torchvision 的视频解码面（torchvision.io.read_video / VideoReader），而 torchvision 0.29.2 的 torchvision.io 已不再导出这两个 API（只剩 image 相关），且数据集 Kinetics 需要另行下载；该 reference 无法在本 pin 上运行。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。候选提交 a4251b50119f7766535d0554450b19cf2f0f07f3 提供设备端 Conv3d，已验证前向和两项梯度。固定上游脚本加载 Kinetics 时需要本机缺少的 TorchCodec。使用 PyAV 解码五类合成片段、配置五类分类头并补齐单进程归约辅助函数后，R(2+1)D-18 在零回退模式下完成一轮训练和验证，退出码为 0。原始 TorchCodec 和 Kinetics 流程仍待验证。 |
+| Ascend | 阻塞 | 固定 Jittor 版本运行官方脚本的 --help 时，源码目录与 datasets 依赖均可访问，仍因固定上游目录缺少 utils 模块退出。候选提交 a4251b50119f7766535d0554450b19cf2f0f07f3 提供设备端 Conv3d，已验证前向和两项梯度。固定上游脚本加载 Kinetics 时需要本机缺少的 TorchCodec。使用 PyAV 解码五类合成片段、配置五类分类头并补齐单进程归约辅助函数后，R(2+1)D-18 在零回退模式下完成一轮训练和验证，退出码为 0。原始 TorchCodec 和 Kinetics 流程仍待验证。 |

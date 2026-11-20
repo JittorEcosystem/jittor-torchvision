@@ -75,8 +75,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "在 Ascend 候选环境运行固定上游的 references/depth/stereo/train.py --help，在导入 torchvision.prototype.models.depth.stereo 时触发 ModuleNotFoundError。安装的 torchvision 0.29.2 缺少该包，脚本在加载立体数据前停止。",
-            "en": "On the Ascend candidate runtime, the pinned references/depth/stereo/train.py --help raises ModuleNotFoundError while importing torchvision.prototype.models.depth.stereo. The installed torchvision 0.29.2 lacks that package, so the script stops before loading stereo data."
+            "zh": "在固定 Jittor 的 Ascend 环境运行固定上游的 references/depth/stereo/train.py --help，在导入 torchvision.prototype.models.depth.stereo 时触发 ModuleNotFoundError。安装的 torchvision 0.29.2 缺少该包，脚本在加载立体数据前停止。",
+            "en": "On the pinned Jittor Ascend runtime, the pinned references/depth/stereo/train.py --help raises ModuleNotFoundError while importing torchvision.prototype.models.depth.stereo. The installed torchvision 0.29.2 lacks that package, so the script stops before loading stereo data."
           }
         }
       }
@@ -143,8 +143,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选已通过真实 torchvision 的 KittiFlow 读取两份合成样本，并补齐 torch.mean(dim=元组, keepdim=True)。特征图切分与 randint 的修复已通过 CPU 和 Ascend 定向验证。拼接分配修复通过了显式 ACL 上下文中的 CPU 坐标网格复现。进一步接入 ACL 二维网格采样及双线性上采样，两者的前向和反向均与原生 torch_npu 对拍通过。候选工作树上的官方 RAFT-Small 用两份经过原生 torchvision 解码对拍的 RGB 顺序合成 KITTI 样本完成一轮训练，启用 backend_fallback=error，退出码为 0。从本地提交 4a164588060f50aac58de67d94fa006a259228cf 构建并隔离安装的 wheel 上，官方脚本同样完成零回退复跑。固定版本的验收仍待完成。",
-            "en": "Ascend validation on the pinned Jittor version remains blocked. A follow-up compatibility candidate loaded two synthetic samples through real torchvision KittiFlow and handled torch.mean with tuple dimensions and keepdim. Targeted CPU and Ascend checks passed for feature slicing and randint fixes. The concat allocation fix passed the CPU coordinate grid reproducer under explicit ACL placement. ACL 2-D grid sampling and bilinear upsampling passed forward and backward comparisons against native torch_npu. On the candidate worktree, official RAFT-Small completed one epoch over two synthetic KITTI samples with RGB channel order verified against native torchvision and with backend_fallback=error and exit status 0. The isolated wheel build from local commit 4a164588060f50aac58de67d94fa006a259228cf reproduced the zero-fallback run. Validation on the pinned version is pending."
+            "zh": "固定 Jittor 版本运行官方 RAFT-Small 脚本时，在 KittiFlow 读取第一批 16 位光流 PNG 时因 torchvision 图像扩展不可用退出。候选 f22015a061489625fe551161326456745aac3baa 使用真实 torchvision 和同样两份合成 KITTI 样本，在单张 Ascend 910B3 上完成一轮训练，CPU 回退为零，退出码为 0。样本 RGB 通道顺序已与原生 torchvision 解码对拍。",
+            "en": "The official RAFT-Small script on the pinned Jittor version stopped when KittiFlow read the first batch of 16-bit optical-flow PNGs because the torchvision image extension was unavailable. Candidate f22015a061489625fe551161326456745aac3baa completed one training epoch on one Ascend 910B3 with real torchvision and the same two synthetic KITTI samples. CPU fallback was zero and the exit status was 0. The sample RGB channel order was checked against native torchvision decoding."
           }
         }
       }
@@ -246,8 +246,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。候选提交 a4251b50119f7766535d0554450b19cf2f0f07f3 提供设备端 Conv3d，已验证前向和两项梯度。固定上游脚本加载 Kinetics 时需要本机缺少的 TorchCodec。使用 PyAV 解码五类合成片段、配置五类分类头并补齐单进程归约辅助函数后，R(2+1)D-18 在零回退模式下完成一轮训练和验证，退出码为 0。原始 TorchCodec 和 Kinetics 流程仍待验证。",
-            "en": "Ascend validation on the pinned Jittor version remains blocked. Candidate commit a4251b50119f7766535d0554450b19cf2f0f07f3 runs Conv3d on device, with forward and both gradients verified. The pinned upstream script requires TorchCodec when loading Kinetics, and TorchCodec is absent locally. With PyAV decoding five classes of synthetic clips, a matching five-class head and a single-process reduction helper, R(2+1)D-18 completed one training and validation epoch with backend fallback forbidden and exit code 0. The original TorchCodec and Kinetics workflow remains unverified."
+            "zh": "固定 Jittor 版本运行官方脚本的 --help 时，源码目录与 datasets 依赖均可访问，仍因固定上游目录缺少 utils 模块退出。候选提交 a4251b50119f7766535d0554450b19cf2f0f07f3 提供设备端 Conv3d，已验证前向和两项梯度。固定上游脚本加载 Kinetics 时需要本机缺少的 TorchCodec。使用 PyAV 解码五类合成片段、配置五类分类头并补齐单进程归约辅助函数后，R(2+1)D-18 在零回退模式下完成一轮训练和验证，退出码为 0。原始 TorchCodec 和 Kinetics 流程仍待验证。",
+            "en": "On the pinned Jittor version, the official script exited during --help because the pinned upstream directory lacked utils, with the reference directory and datasets dependency on the import path. Candidate commit a4251b50119f7766535d0554450b19cf2f0f07f3 runs Conv3d on device, with forward and both gradients verified. The pinned upstream script requires TorchCodec when loading Kinetics, and TorchCodec is absent locally. With PyAV decoding five classes of synthetic clips, a matching five-class head and a single-process reduction helper, R(2+1)D-18 completed one training and validation epoch with backend fallback forbidden and exit code 0. The original TorchCodec and Kinetics workflow remains unverified."
           }
         }
       }
