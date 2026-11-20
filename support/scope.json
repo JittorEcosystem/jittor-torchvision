@@ -177,8 +177,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。候选工作树用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证。ACL 对角线提取改用设备端 gather 后，以 backend_fallback=error 运行并以状态 0 退出。合成验证集缺少多个类别，平均 IoU 为 NaN。隔离安装本地候选 4a164588060f50aac58de67d94fa006a259228cf 的 wheel 后，仍以零回退完成训练和验证。固定版本的验收仍待完成。 候选 b9d550b0d 修复异步执行释放顺序后，官方脚本在 Ascend 910B3 上以零回退完成一轮训练和验证。",
-            "en": "Ascend validation on the pinned Jittor version remains blocked. The candidate worktree completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. After switching ACL diagonal extraction to device-side gather, the run used backend_fallback=error and exited with status 0. Mean IoU was NaN because several classes were absent from the synthetic validation set. The isolated wheel build from local candidate 4a164588060f50aac58de67d94fa006a259228cf also completed training and validation with zero fallback. Validation on the pinned framework is pending. With the async release ordering fix in candidate b9d550b0d, the official script completed one training epoch and validation on Ascend 910B3 with zero backend fallback."
+            "zh": "固定 Jittor 版本运行官方分割脚本时，数据增强调用 torch.randint(size=...) 失败，退出码为 1。候选 f22015a061489625fe551161326456745aac3baa 使用真实 torchvision、DeepLabV3 ResNet-50 和同一份合成 COCO 数据，在单张 Ascend 910B3 上完成一轮训练及验证，CPU 回退为零，退出码为 0。验证集缺少多个类别，报告的平均 IoU 为 NaN。",
+            "en": "The official segmentation script exited with status 1 on the pinned Jittor version because data augmentation called torch.randint with an unsupported size keyword. Candidate f22015a061489625fe551161326456745aac3baa completed one training and validation epoch on one Ascend 910B3 with real torchvision, DeepLabV3 ResNet-50, and the same synthetic COCO data. CPU fallback was zero and the exit status was 0. The reported mean IoU was NaN because several classes were absent from the validation set."
           }
         }
       }

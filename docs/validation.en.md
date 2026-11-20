@@ -81,7 +81,7 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite references/segmentation/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | Ascend validation on the pinned Jittor version remains blocked. The candidate worktree completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. After switching ACL diagonal extraction to device-side gather, the run used backend_fallback=error and exited with status 0. Mean IoU was NaN because several classes were absent from the synthetic validation set. The isolated wheel build from local candidate 4a164588060f50aac58de67d94fa006a259228cf also completed training and validation with zero fallback. Validation on the pinned framework is pending. With the async release ordering fix in candidate b9d550b0d, the official script completed one training epoch and validation on Ascend 910B3 with zero backend fallback. |
+| Ascend | Blocked | The official segmentation script exited with status 1 on the pinned Jittor version because data augmentation called torch.randint with an unsupported size keyword. Candidate f22015a061489625fe551161326456745aac3baa completed one training and validation epoch on one Ascend 910B3 with real torchvision, DeepLabV3 ResNet-50, and the same synthetic COCO data. CPU fallback was zero and the exit status was 0. The reported mean IoU was NaN because several classes were absent from the validation set. |
 
 See `segmentation:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
