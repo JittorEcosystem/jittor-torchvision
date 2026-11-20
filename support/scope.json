@@ -136,8 +136,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "官方 RAFT 训练起初因 torchvision 图像扩展不可用而无法读取 KITTI 标签。保留原 16 位 RGB 位深的 PyPNG 读取候选与原生解码在 8 张标签上逐值一致。Jittor 0ab80932e 在 RTX 4090 用 8 个本地 KITTI 格式样本完成 RAFT-Large 一轮训练、4 次更新及全样本验证，EPE 6.5124，199 个模型张量及优化器张量均为有限值，后端回退 0 次。Slurm 194581。",
-            "en": "The official RAFT training initially stopped because the torchvision image extension could not read KITTI labels. A PyPNG reader preserving 16-bit RGB matched the native decoder on all eight labels. With that downstream candidate, Jittor 0ab80932e ran one RAFT-Large epoch with four updates and validation on all eight local KITTI-format pairs on RTX 4090. EPE was 6.5124, all 199 model tensors and the optimizer tensors were finite, and backend fallback was zero. Slurm 194581."
+            "zh": "原版 RAFT-Large 使用官方权重 C_T_V2，在单张 RTX 4090 的原生 Torchvision 上评估 KITTI 2015 全部 200 个带标签场景。每场景执行 24 次 CUDA flow 更新，像素 EPE 为 4.8001，F1-all 为 16.0797%。PyPNG 候选与原生解码逐值匹配全部 200 张 16 位标签。集成 Jittor 10ba0dd82 的原版入口严检权重时因 InstanceNorm 默认创建仿射参数而停止。先前的小规模 RAFT 训练候选覆盖 8 个本地 KITTI 格式样本。作业 194581、196060、196068、196071。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051112915)",
+            "en": "Stock RAFT-Large with official C_T_V2 weights evaluated all 200 labeled KITTI 2015 scenes on one RTX 4090 with native Torchvision. Each scene ran 24 CUDA flow updates. Pixel EPE was 4.8001 and F1-all was 16.0797%. The PyPNG candidate matched native decoding pixel-for-pixel on all 200 16-bit labels. On integrated Jittor 10ba0dd82, strict checkpoint loading stopped because InstanceNorm created affine parameters by default. The earlier RAFT training candidate covered eight local KITTI-format examples. Jobs 194581, 196060, 196068, and 196071. [Validation record](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051112915)"
           }
         },
         "rocm": {
@@ -171,8 +171,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "原版 FCN-ResNet50 脚本在 Jittor 10ba0dd82 和单张 RTX 4090 上完成全部 Pascal VOC 训练图像（1,464 张、366 批次）及 1,449 张验证图像。同一检查点的原生 Torchvision 复验得到相同的 73.0% 像素准确率、3.5% mIoU 及 21 项类别 IoU。326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。仓库固定的框架版本仍待验证。作业 195146、195161。",
-            "en": "On clean Jittor 10ba0dd82, the stock FCN-ResNet50 reference completed all Pascal VOC training data (1,464 images, 366 batches) and 1,449 validation images on one RTX 4090. The same trained checkpoint reproduced 73.0% pixel accuracy, 3.5% mIoU and all 21 printed per-class IoUs with native Torchvision. All 326 model tensors and 164 optimizer momentum tensors were finite. Backend fallbacks were zero. The repository's locked framework still requires validation. Slurm 195146 and 195161."
+            "zh": "原版 FCN-ResNet50 脚本在 Jittor 10ba0dd82 和单张 RTX 4090 上完成全部 Pascal VOC 训练图像（1,464 张、366 批次）及 1,449 张验证图像。同一检查点的原生 Torchvision 复验得到相同的 73.0% 像素准确率、3.5% mIoU 及 21 项类别 IoU。326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。锁定框架 f0e862552 实测在首批训练前的 RandomCrop 中因 randint 的 size 关键字失败，独立 collate 诊断也缺少 copy_。 [锁定版验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051352321)作业 195146、195161。",
+            "en": "On clean Jittor 10ba0dd82, the stock FCN-ResNet50 reference completed all Pascal VOC training data (1,464 images, 366 batches) and 1,449 validation images on one RTX 4090. The same trained checkpoint reproduced 73.0% pixel accuracy, 3.5% mIoU and all 21 printed per-class IoUs with native Torchvision. All 326 model tensors and 164 optimizer momentum tensors were finite. Backend fallbacks were zero. Slurm 195146 and 195161. Locked Jittor f0e862552 failed at the randint size keyword in RandomCrop before its first training batch. The separate collate diagnostic also lacked copy_. [Locked replay](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051352321)"
           }
         },
         "rocm": {

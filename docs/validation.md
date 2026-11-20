@@ -73,7 +73,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 从不完整的 KITTI 2015 本地归档中通过 CRC 校验提取 75 张真实光流标签。候选解码器在集成提交 10ba0dd8 的 CPU 上与原生 Torchvision 的光流值和有效掩码逐项一致。作业 195121。原版完整数据的 RAFT 训练仍待验证。 |
-| NVIDIA / CUDA | 阻塞 | 官方 RAFT 训练起初因 torchvision 图像扩展不可用而无法读取 KITTI 标签。保留原 16 位 RGB 位深的 PyPNG 读取候选与原生解码在 8 张标签上逐值一致。Jittor 0ab80932e 在 RTX 4090 用 8 个本地 KITTI 格式样本完成 RAFT-Large 一轮训练、4 次更新及全样本验证，EPE 6.5124，199 个模型张量及优化器张量均为有限值，后端回退 0 次。Slurm 194581。 |
+| NVIDIA / CUDA | 阻塞 | 原版 RAFT-Large 使用官方权重 C_T_V2，在单张 RTX 4090 的原生 Torchvision 上评估 KITTI 2015 全部 200 个带标签场景。每场景执行 24 次 CUDA flow 更新，像素 EPE 为 4.8001，F1-all 为 16.0797%。PyPNG 候选与原生解码逐值匹配全部 200 张 16 位标签。集成 Jittor 10ba0dd82 的原版入口严检权重时因 InstanceNorm 默认创建仿射参数而停止。先前的小规模 RAFT 训练候选覆盖 8 个本地 KITTI 格式样本。作业 194581、196060、196068、196071。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051112915) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/optical_flow/train.py 导入 torchvision.models.optical_flow（RAFT 等不在 jittor.models 中），训练需要 FlyingChairs/FlyingThings3D/Sintel/KITTI 数据。 |
 
@@ -86,7 +86,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 FCN-ResNet50 脚本在 Jittor 10ba0dd82 和单张 RTX 4090 上完成全部 Pascal VOC 训练图像（1,464 张、366 批次）及 1,449 张验证图像。同一检查点的原生 Torchvision 复验得到相同的 73.0% 像素准确率、3.5% mIoU 及 21 项类别 IoU。326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。仓库固定的框架版本仍待验证。作业 195146、195161。 |
+| NVIDIA / CUDA | 阻塞 | 原版 FCN-ResNet50 脚本在 Jittor 10ba0dd82 和单张 RTX 4090 上完成全部 Pascal VOC 训练图像（1,464 张、366 批次）及 1,449 张验证图像。同一检查点的原生 Torchvision 复验得到相同的 73.0% 像素准确率、3.5% mIoU 及 21 项类别 IoU。326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。锁定框架 f0e862552 实测在首批训练前的 RandomCrop 中因 randint 的 size 关键字失败，独立 collate 诊断也缺少 copy_。 [锁定版验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051352321)作业 195146、195161。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/segmentation 需要 pycocotools、torchvision.models.segmentation（不在 jittor.models 中）以及 COCO 数据。 |
 
