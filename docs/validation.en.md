@@ -111,7 +111,7 @@ Upstream example: [`references/depth`](https://github.com/pytorch/vision/tree/42
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Blocked | Measured on an RTX 4090: references/depth/stereo/train.py builds the model from torchvision.prototype.models.depth.stereo.__dict__[args.model], but torchvision 0.29.2 no longer ships the prototype module (there is no torchvision/prototype in the installed package), so the reference cannot run at this pin; its datasets (CREStereo/Sintel stereo) also need manual provisioning. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | On the pinned Jittor Ascend runtime, the pinned references/depth/stereo/train.py --help raises ModuleNotFoundError while importing torchvision.prototype.models.depth.stereo. The installed torchvision 0.29.2 lacks that package, so the script stops before loading stereo data. |
+| Ascend | Blocked | On the pinned Jittor Ascend runtime, the pinned references/depth/stereo/train.py --help raises ModuleNotFoundError while importing torchvision.prototype.models.depth.stereo. The full upstream source tree at 4260301135e34180d865426765487113f84e7707 lacks torchvision/prototype, so the script stops before loading stereo data. The stereo README at that pin identifies 8b6ba92ce5c48d6db596f6d415a90c128bc5f77b as the last commit with prototype. Its module entry point exports RAFT-Stereo and CREStereo. The model implementations are absent from the pinned source. |
 
 <a id="video-classification"></a>
 

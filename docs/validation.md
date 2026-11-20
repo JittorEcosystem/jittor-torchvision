@@ -111,7 +111,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/depth/stereo/train.py 在建模处执行 torchvision.prototype.models.depth.stereo.__dict__[args.model]，而 torchvision 0.29.2 已移除 prototype 模块（安装包里没有 torchvision/prototype），该 reference 无法在本 pin 上运行；数据集（CREStereo/Sintel stereo）也需手动准备。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 在固定 Jittor 的 Ascend 环境运行固定上游的 references/depth/stereo/train.py --help，在导入 torchvision.prototype.models.depth.stereo 时触发 ModuleNotFoundError。安装的 torchvision 0.29.2 缺少该包，脚本在加载立体数据前停止。 |
+| Ascend | 阻塞 | 在固定 Jittor 的 Ascend 环境运行固定上游的 references/depth/stereo/train.py --help，在导入 torchvision.prototype.models.depth.stereo 时触发 ModuleNotFoundError。固定上游提交 4260301135e34180d865426765487113f84e7707 的完整源码树中没有 torchvision/prototype，脚本在加载立体数据前停止。该提交的立体深度 README 指向最后保留 prototype 的提交 8b6ba92ce5c48d6db596f6d415a90c128bc5f77b。核对该历史提交的模块入口，确认它导出了 RAFT-Stereo 和 CREStereo。这两个模型在固定提交中缺少上游实现。 |
 
 <a id="video-classification"></a>
 
