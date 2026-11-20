@@ -51,7 +51,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite references/detection/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。后续兼容层候选用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和合成 COCO 跑完一轮训练及评估，退出码为 0。该次 ACL 记录了 3 次 reindex/void 回退到 CPU。随后严格模式重试在第二批次触发 SIGSEGV。关闭异步执行后，一轮训练和评估以状态 0 退出。后续候选改用设备端 NMS 和 CANN ROI Align，再次完成一轮训练和 COCO 评估，启用 backend_fallback=error，退出码为 0。CPU torchvision 对照验证了 NMS 以及 ROI Align 的前向和输入梯度。从本地提交 4a164588060f50aac58de67d94fa006a259228cf 构建并隔离安装的 wheel 上也完成零回退复跑。固定版本的验收仍待完成。 |
+| Ascend | 阻塞 | 固定 Jittor 版本在单张 Ascend 910B3 上运行官方检测脚本时，Faster R-CNN 构建 RPN 匹配器因缺少 torch._assert 退出，退出码为 1。后续兼容层候选用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和合成 COCO 跑完一轮训练及评估，退出码为 0。该次 ACL 记录了 3 次 reindex/void 回退到 CPU。随后严格模式重试在第二批次触发 SIGSEGV。关闭异步执行后，一轮训练和评估以状态 0 退出。后续候选改用设备端 NMS 和 CANN ROI Align，再次完成一轮训练和 COCO 评估，启用 backend_fallback=error，退出码为 0。CPU torchvision 对照验证了 NMS 以及 ROI Align 的前向和输入梯度。从本地提交 4a164588060f50aac58de67d94fa006a259228cf 构建并隔离安装的 wheel 上也完成零回退复跑。固定版本的验收仍待完成。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `detection:cuda`（`python tools/run_upstream_tests.py` 生成）。
 
