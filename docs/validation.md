@@ -86,7 +86,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 原版 FCN-ResNet50 脚本在 Jittor 10ba0dd82 和单张 RTX 4090 上完成全部 Pascal VOC 训练图像（1,464 张、366 批次）及 1,449 张验证图像。同一检查点的原生 Torchvision 复验得到相同的 73.0% 像素准确率、3.5% mIoU 及 21 项类别 IoU。326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。锁定框架 f0e862552 实测在首批训练前的 RandomCrop 中因 randint 的 size 关键字失败，独立 collate 诊断也缺少 copy_。 [锁定版验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051352321)作业 195146、195161。 |
+| NVIDIA / CUDA | 阻塞 | 原版 FCN-ResNet50 在单张 RTX 4090 上用锁定框架 f0e862552 加入 randint 参数和 Tensor.new 视图的两处修复，完成 1,464 张 Pascal VOC 训练图像（366 批）及 1,449 张验证图像。原生 Torchvision 复验同一模型张量，两侧均为 73.3% 像素准确率、3.5% mIoU，21 项类别 IoU 一致，20 个前景类的 IoU 为 0.0%。326 个模型张量和 164 个优化器动量张量均有限，Jittor 回退 0 次。原锁定版在 randint 的 size 参数处停止。作业 196066、196081、196109。 [锁定版与候选验证](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051848375) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/segmentation 需要 pycocotools、torchvision.models.segmentation（不在 jittor.models 中）以及 COCO 数据。 |
 
