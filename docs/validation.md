@@ -32,7 +32,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | 固定版本的 Jittor CUDA 复跑在读取训练图像时失败。RandomResizedCrop 中的 torch.empty(1).uniform_ 被兼容层判定为对需要梯度的叶张量执行原地更新。 Jittor `0ab80932e` 加上 CrossEntropyLoss 候选修复后，ResNet 训练在配置权重衰减时发现缺少 torch.nn.LocalResponseNorm。 |
+| NVIDIA / CUDA | 阻塞 | 锁定框架在 RandomResizedCrop 的原地 uniform_ 处报叶张量错误。Jittor 10ba0dd82 加 LocalResponseNorm 候选在 RTX 4090 上运行原版 ResNet-18 分类脚本，训练覆盖全部 50,000 张 CIFAR-10 图像。Jittor 和原生 Torchvision 重载同一模型张量，在 10,000 张测试图上 Top-1 均为 44.60%，Top-5 均为 92.02%。严格 FP32 的 40 张对拍图预处理一致，logits 最大差 2.62e-6，Jittor 回退 0 次。作业 195635、195656、195665、195670。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7044911050) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 已验证 | official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0) |
 

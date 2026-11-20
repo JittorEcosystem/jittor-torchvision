@@ -32,7 +32,7 @@ Upstream example: [`references/classification`](https://github.com/pytorch/visio
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | The pinned Jittor CUDA rerun failed while reading a training image. The compatibility layer rejected torch.empty(1).uniform_ in RandomResizedCrop as an in-place update on a grad-requiring leaf. On Jittor `0ab80932e` with the CrossEntropyLoss candidate, ResNet training reaches weight-decay parameter grouping and stops at missing torch.nn.LocalResponseNorm. |
+| NVIDIA / CUDA | Blocked | The locked framework rejected the in-place uniform_ from RandomResizedCrop on a leaf tensor. Jittor 10ba0dd82 with LocalResponseNorm ran the stock ResNet-18 classification script on an RTX 4090 and trained on all 50,000 CIFAR-10 images. Jittor and native Torchvision reloaded the same model tensors and evaluated all 10,000 test images at Top-1 44.60% and Top-5 92.02%. Forty matched IEEE FP32 inputs gave identical preprocessing and a maximum logit difference of 2.62e-6. Jittor recorded zero backend fallbacks. Slurm 195635, 195656, 195665 and 195670. [Validation evidence](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7044911050) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Verified | official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0) |
 
