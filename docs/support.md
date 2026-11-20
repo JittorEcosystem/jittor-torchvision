@@ -2,17 +2,21 @@
 
 [中文](support.md) · [English](support.en.md)
 
-单测在前，上游示例按任务顺序列出。点击设备状态查看验证范围、运行记录或阻塞原因。
+先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。
+
+当前集成固定使用 [torchvision v0.29.2](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) 和 [Jittor 2.0.2](https://github.com/uyzhang/jittor/tree/f0e8625527aa39b62280ba936ada1c791ac2158d)。
 
 [验证记录](validation.md) · [验收与复现方法](testing.md)
 
-| 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+| 项目 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [已验证](validation.md#unit-tests)<br>2 个选定测试节点 |
-| [图像分类](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification) | [未验证](validation.md#classification) | [已验证](validation.md#classification)<br>1 条运行记录 | [不适用](validation.md#classification) | [已验证](validation.md#classification)<br>1 条运行记录 |
+| [上游单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [通过](validation.md#unit-tests)<br>2 个选定测试节点 |
+| [图像分类](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification) | [未验证](validation.md#classification) | [通过](validation.md#classification)<br>选定测试记录 | [不适用](validation.md#classification) | [通过](validation.md#classification)<br>官方示例记录 |
+| [目标检测](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection) | [未验证](validation.md#detection) | [通过](validation.md#detection)<br>选定测试记录 | [不适用](validation.md#detection) | [阻塞](validation.md#detection) |
+| [光流](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow) | [未验证](validation.md#optical-flow) | [通过](validation.md#optical-flow)<br>选定测试记录 | [不适用](validation.md#optical-flow) | [阻塞](validation.md#optical-flow) |
+| [语义分割](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation) | [未验证](validation.md#segmentation) | [通过](validation.md#segmentation)<br>选定测试记录 | [不适用](validation.md#segmentation) | [阻塞](validation.md#segmentation) |
+| [相似度学习](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity) | [未验证](validation.md#similarity) | [通过](validation.md#similarity)<br>选定测试记录 | [不适用](validation.md#similarity) | [阻塞](validation.md#similarity) |
 | [深度估计](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/depth) | [未验证](validation.md#depth) | [阻塞](validation.md#depth) | [不适用](validation.md#depth) | [阻塞](validation.md#depth) |
-| [目标检测](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection) | [未验证](validation.md#detection) | [已验证](validation.md#detection)<br>1 条运行记录 | [不适用](validation.md#detection) | [阻塞](validation.md#detection) |
-| [光流](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow) | [未验证](validation.md#optical-flow) | [已验证](validation.md#optical-flow)<br>1 条运行记录 | [不适用](validation.md#optical-flow) | [阻塞](validation.md#optical-flow) |
-| [语义分割](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation) | [未验证](validation.md#segmentation) | [已验证](validation.md#segmentation)<br>1 条运行记录 | [不适用](validation.md#segmentation) | [阻塞](validation.md#segmentation) |
-| [相似度学习](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity) | [未验证](validation.md#similarity) | [已验证](validation.md#similarity)<br>1 条运行记录 | [不适用](validation.md#similarity) | [阻塞](validation.md#similarity) |
 | [视频分类](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/video_classification) | [未验证](validation.md#video-classification) | [阻塞](validation.md#video-classification) | [不适用](validation.md#video-classification) | [阻塞](validation.md#video-classification) |
+
+通过指记录中的选定范围已通过。部分验证表示只覆盖了部分范围。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。
