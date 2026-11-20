@@ -81,7 +81,7 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 通过 | official suite references/segmentation/train.py |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。候选工作树用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证。ACL 对角线提取改用设备端 gather 后，以 backend_fallback=error 运行并以状态 0 退出。合成验证集缺少多个类别，平均 IoU 为 NaN。隔离安装本地候选 4a164588060f50aac58de67d94fa006a259228cf 的 wheel 后，仍以零回退完成训练和验证。固定版本的验收仍待完成。 |
+| Ascend | 阻塞 | 固定 Jittor 版本的 Ascend 验收仍阻塞。候选工作树用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证。ACL 对角线提取改用设备端 gather 后，以 backend_fallback=error 运行并以状态 0 退出。合成验证集缺少多个类别，平均 IoU 为 NaN。隔离安装本地候选 4a164588060f50aac58de67d94fa006a259228cf 的 wheel 后，仍以零回退完成训练和验证。固定版本的验收仍待完成。 候选 b9d550b0d 修复异步执行释放顺序后，官方脚本在 Ascend 910B3 上以零回退完成一轮训练和验证。 |
 
 运行记录见 [support/results.json](../support/results.json) 中的 `segmentation:cuda`（`python tools/run_upstream_tests.py` 生成）。
 

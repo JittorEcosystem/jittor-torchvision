@@ -177,8 +177,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。候选工作树用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证。ACL 对角线提取改用设备端 gather 后，以 backend_fallback=error 运行并以状态 0 退出。合成验证集缺少多个类别，平均 IoU 为 NaN。隔离安装本地候选 4a164588060f50aac58de67d94fa006a259228cf 的 wheel 后，仍以零回退完成训练和验证。固定版本的验收仍待完成。",
-            "en": "Ascend validation on the pinned Jittor version remains blocked. The candidate worktree completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. After switching ACL diagonal extraction to device-side gather, the run used backend_fallback=error and exited with status 0. Mean IoU was NaN because several classes were absent from the synthetic validation set. The isolated wheel build from local candidate 4a164588060f50aac58de67d94fa006a259228cf also completed training and validation with zero fallback. Validation on the pinned framework is pending."
+            "zh": "固定 Jittor 版本的 Ascend 验收仍阻塞。候选工作树用真实 torchvision、DeepLabV3 ResNet-50 和合成 COCO 跑完一轮训练及验证。ACL 对角线提取改用设备端 gather 后，以 backend_fallback=error 运行并以状态 0 退出。合成验证集缺少多个类别，平均 IoU 为 NaN。隔离安装本地候选 4a164588060f50aac58de67d94fa006a259228cf 的 wheel 后，仍以零回退完成训练和验证。固定版本的验收仍待完成。 候选 b9d550b0d 修复异步执行释放顺序后，官方脚本在 Ascend 910B3 上以零回退完成一轮训练和验证。",
+            "en": "Ascend validation on the pinned Jittor version remains blocked. The candidate worktree completed one training and validation epoch with real torchvision, DeepLabV3 ResNet-50, and synthetic COCO data. After switching ACL diagonal extraction to device-side gather, the run used backend_fallback=error and exited with status 0. Mean IoU was NaN because several classes were absent from the synthetic validation set. The isolated wheel build from local candidate 4a164588060f50aac58de67d94fa006a259228cf also completed training and validation with zero fallback. Validation on the pinned framework is pending. With the async release ordering fix in candidate b9d550b0d, the official script completed one training epoch and validation on Ascend 910B3 with zero backend fallback."
           }
         }
       }
