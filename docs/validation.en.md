@@ -60,7 +60,7 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | On Jittor 0ab80932e, Faster R-CNN required torch._assert and the Torchvision C++ NMS operator. With the eager assertion and Smooth L1 beta changes and a diagnostic Jittor NMS binding, the stock entry completed 250 training batches and saved its checkpoint on RTX 4090. The reloaded checkpoint evaluated 500 COCO images disjoint from training, with AP 0.000 matching the native Torchvision control and zero backend fallbacks. Slurm jobs 194607, 194997 and 195002. |
+| NVIDIA / CUDA | Blocked | On Jittor 0ab80932e, Faster R-CNN required torch._assert and the Torchvision C++ NMS operator. With the eager assertion and Smooth L1 beta changes and a diagnostic Jittor NMS binding, the stock entry completed 250 training batches and saved its checkpoint on RTX 4090. The reloaded checkpoint evaluated 500 COCO images disjoint from training, with AP 0.000 matching the native Torchvision control and zero backend fallbacks. Slurm jobs 194607, 194997 and 195002. The versioned state-dict candidate used the same published checkpoint as native Torchvision to evaluate the 500-image COCO holdout. Both runs reported AP 0.349 and AP50 0.552. The RTX 4090 replay used the audited NMS binding and recorded zero backend fallbacks. Slurm 195052. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided. |
 
@@ -86,7 +86,7 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | With the Tensor.new fix on Jittor 0ab80932e, the unchanged FCN-ResNet50 segmentation script completed one Pascal VOC epoch (1,464 images and 366 batches) and evaluated all 1,449 validation images on an RTX 4090. Global pixel accuracy was 72.6% and mean IoU was 3.5%. Both checkpoints matched, all 326 model tensors and 164 optimizer momentum tensors were finite, and backend fallback was zero. The pinned framework remains unverified. Slurm 194601. |
+| NVIDIA / CUDA | Blocked | On clean Jittor 10ba0dd82, the stock FCN-ResNet50 reference completed all Pascal VOC training data (1,464 images, 366 batches) and 1,449 validation images on one RTX 4090. The same trained checkpoint reproduced 73.0% pixel accuracy, 3.5% mIoU and all 21 printed per-class IoUs with native Torchvision. All 326 model tensors and 164 optimizer momentum tensors were finite. Backend fallbacks were zero. The repository's locked framework still requires validation. Slurm 195146 and 195161. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/segmentation needs pycocotools, torchvision.models.segmentation (not in jittor.models), and COCO data. |
 

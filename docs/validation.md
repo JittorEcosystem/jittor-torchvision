@@ -60,7 +60,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor 0ab80932e 复跑时，Faster R-CNN 缺少 RPN 所需的 torch._assert 和 Torchvision C++ NMS。加入 eager 断言、Smooth L1 beta 修复与实际执行的 Jittor NMS 诊断绑定后，原版入口在 RTX 4090 完成 250 个训练批并保存检查点。重载该检查点评估与训练零重合的 500 张 COCO 图像，AP 为 0.000，原生 Torchvision 对照相同，后端回退 0 次。作业 194607、194997、195002。 |
+| NVIDIA / CUDA | 阻塞 | Jittor 0ab80932e 复跑时，Faster R-CNN 缺少 RPN 所需的 torch._assert 和 Torchvision C++ NMS。加入 eager 断言、Smooth L1 beta 修复与实际执行的 Jittor NMS 诊断绑定后，原版入口在 RTX 4090 完成 250 个训练批并保存检查点。重载该检查点评估与训练零重合的 500 张 COCO 图像，AP 为 0.000，原生 Torchvision 对照相同，后端回退 0 次。作业 194607、194997、195002。 版本化权重加载候选用相同官方权重评估同一组 500 张 COCO 验证图像。Jittor 与原生 Torchvision 的 AP 均为 0.349、AP50 均为 0.552。RTX 4090 上使用诊断 NMS 绑定，后端回退为 0。作业 195052。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/detection/train.py 导入 torchvision.models.detection 并依赖 pycocotools；检测架构不在 jittor.models 中，COCO 数据也未随仓库提供。 |
 
@@ -86,7 +86,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor 0ab80932e 加 Tensor.new 修复后，原 FCN-ResNet50 分割脚本在 RTX 4090 跑完 Pascal VOC 一轮训练（1,464 张图像、366 批次）和全部 1,449 张验证图像。全局像素准确率为 72.6%，mIoU 为 3.5%。两个检查点一致，326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。固定框架版本仍待验证。Slurm 194601。 |
+| NVIDIA / CUDA | 阻塞 | 原版 FCN-ResNet50 脚本在 Jittor 10ba0dd82 和单张 RTX 4090 上完成全部 Pascal VOC 训练图像（1,464 张、366 批次）及 1,449 张验证图像。同一检查点的原生 Torchvision 复验得到相同的 73.0% 像素准确率、3.5% mIoU 及 21 项类别 IoU。326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。仓库固定的框架版本仍待验证。作业 195146、195161。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/segmentation 需要 pycocotools、torchvision.models.segmentation（不在 jittor.models 中）以及 COCO 数据。 |
 

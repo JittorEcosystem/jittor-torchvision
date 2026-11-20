@@ -97,8 +97,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "Jittor 0ab80932e 复跑时，Faster R-CNN 缺少 RPN 所需的 torch._assert 和 Torchvision C++ NMS。加入 eager 断言、Smooth L1 beta 修复与实际执行的 Jittor NMS 诊断绑定后，原版入口在 RTX 4090 完成 250 个训练批并保存检查点。重载该检查点评估与训练零重合的 500 张 COCO 图像，AP 为 0.000，原生 Torchvision 对照相同，后端回退 0 次。作业 194607、194997、195002。",
-            "en": "On Jittor 0ab80932e, Faster R-CNN required torch._assert and the Torchvision C++ NMS operator. With the eager assertion and Smooth L1 beta changes and a diagnostic Jittor NMS binding, the stock entry completed 250 training batches and saved its checkpoint on RTX 4090. The reloaded checkpoint evaluated 500 COCO images disjoint from training, with AP 0.000 matching the native Torchvision control and zero backend fallbacks. Slurm jobs 194607, 194997 and 195002."
+            "zh": "Jittor 0ab80932e 复跑时，Faster R-CNN 缺少 RPN 所需的 torch._assert 和 Torchvision C++ NMS。加入 eager 断言、Smooth L1 beta 修复与实际执行的 Jittor NMS 诊断绑定后，原版入口在 RTX 4090 完成 250 个训练批并保存检查点。重载该检查点评估与训练零重合的 500 张 COCO 图像，AP 为 0.000，原生 Torchvision 对照相同，后端回退 0 次。作业 194607、194997、195002。 版本化权重加载候选用相同官方权重评估同一组 500 张 COCO 验证图像。Jittor 与原生 Torchvision 的 AP 均为 0.349、AP50 均为 0.552。RTX 4090 上使用诊断 NMS 绑定，后端回退为 0。作业 195052。",
+            "en": "On Jittor 0ab80932e, Faster R-CNN required torch._assert and the Torchvision C++ NMS operator. With the eager assertion and Smooth L1 beta changes and a diagnostic Jittor NMS binding, the stock entry completed 250 training batches and saved its checkpoint on RTX 4090. The reloaded checkpoint evaluated 500 COCO images disjoint from training, with AP 0.000 matching the native Torchvision control and zero backend fallbacks. Slurm jobs 194607, 194997 and 195002. The versioned state-dict candidate used the same published checkpoint as native Torchvision to evaluate the 500-image COCO holdout. Both runs reported AP 0.349 and AP50 0.552. The RTX 4090 replay used the audited NMS binding and recorded zero backend fallbacks. Slurm 195052."
           }
         },
         "rocm": {
@@ -171,8 +171,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "Jittor 0ab80932e 加 Tensor.new 修复后，原 FCN-ResNet50 分割脚本在 RTX 4090 跑完 Pascal VOC 一轮训练（1,464 张图像、366 批次）和全部 1,449 张验证图像。全局像素准确率为 72.6%，mIoU 为 3.5%。两个检查点一致，326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。固定框架版本仍待验证。Slurm 194601。",
-            "en": "With the Tensor.new fix on Jittor 0ab80932e, the unchanged FCN-ResNet50 segmentation script completed one Pascal VOC epoch (1,464 images and 366 batches) and evaluated all 1,449 validation images on an RTX 4090. Global pixel accuracy was 72.6% and mean IoU was 3.5%. Both checkpoints matched, all 326 model tensors and 164 optimizer momentum tensors were finite, and backend fallback was zero. The pinned framework remains unverified. Slurm 194601."
+            "zh": "原版 FCN-ResNet50 脚本在 Jittor 10ba0dd82 和单张 RTX 4090 上完成全部 Pascal VOC 训练图像（1,464 张、366 批次）及 1,449 张验证图像。同一检查点的原生 Torchvision 复验得到相同的 73.0% 像素准确率、3.5% mIoU 及 21 项类别 IoU。326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。仓库固定的框架版本仍待验证。作业 195146、195161。",
+            "en": "On clean Jittor 10ba0dd82, the stock FCN-ResNet50 reference completed all Pascal VOC training data (1,464 images, 366 batches) and 1,449 validation images on one RTX 4090. The same trained checkpoint reproduced 73.0% pixel accuracy, 3.5% mIoU and all 21 printed per-class IoUs with native Torchvision. All 326 model tensors and 164 optimizer momentum tensors were finite. Backend fallbacks were zero. The repository's locked framework still requires validation. Slurm 195146 and 195161."
           }
         },
         "rocm": {
