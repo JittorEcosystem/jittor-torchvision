@@ -81,7 +81,7 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | CPU | Unverified | All configurations unverified |
 | NVIDIA / CUDA | Passed | official suite references/segmentation/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
-| Ascend | Blocked | The official segmentation script exited with status 1 on the pinned Jittor version because data augmentation called torch.randint with an unsupported size keyword. Candidate f22015a061489625fe551161326456745aac3baa completed one training and validation epoch on one Ascend 910B3 with real torchvision, DeepLabV3 ResNet-50, and the same synthetic COCO data. CPU fallback was zero and the exit status was 0. The reported mean IoU was NaN because several classes were absent from the validation set. |
+| Ascend | Blocked | The official segmentation script exited with status 1 on the pinned Jittor version because data augmentation called torch.randint with an unsupported size keyword. Candidate f22015a061489625fe551161326456745aac3baa completed one training and validation epoch on one Ascend 910B3 with real torchvision, DeepLabV3 ResNet-50, and the same synthetic COCO data. CPU fallback was zero and the exit status was 0. The isolated wheel installation from the same candidate also completed training and evaluation with a separate compilation cache and zero CPU fallback. The reported mean IoU was NaN because several classes were absent from the validation set. |
 
 See `segmentation:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
 
