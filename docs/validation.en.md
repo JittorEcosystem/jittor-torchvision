@@ -60,7 +60,7 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. Faster R-CNN calls torch._assert when constructing the RPN matcher. The compatibility frontend lacks this entry point. With the eager assertion candidate on `0ab80932e`, the RTX 4090 training reached RPN proposal filtering. Batched NMS stopped because the Torchvision C++ extension was unavailable. |
+| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. Faster R-CNN calls torch._assert when constructing the RPN matcher. The compatibility frontend lacks this entry point. With the eager assertion candidate on `0ab80932e`, the RTX 4090 training reached RPN proposal filtering. Batched NMS stopped because the Torchvision C++ extension was unavailable. With the Smooth L1 beta candidate, Faster R-CNN completed at least 21 training batches on the 500-image local COCO set with finite values for all four reported losses. The epoch hit the 3,600-second limit. A rerun reuses the compiled cache. Slurm 194531 and 194607. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided. |
 
@@ -73,7 +73,7 @@ Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. RAFT training fails at torchvision.io.read_file while loading KITTI images. The Torchvision image extension is unavailable in this environment. |
+| NVIDIA / CUDA | Blocked | The official RAFT training initially stopped because the torchvision image extension could not read KITTI labels. A PyPNG reader preserving 16-bit RGB matched the native decoder on all eight labels. With that downstream candidate, Jittor 0ab80932e ran one RAFT-Large epoch with four updates and validation on all eight local KITTI-format pairs on RTX 4090. EPE was 6.5124, all 199 model tensors and the optimizer tensors were finite, and backend fallback was zero. Slurm 194581. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/optical_flow/train.py imports torchvision.models.optical_flow (RAFT and friends are not in jittor.models), and training needs FlyingChairs/FlyingThings3D/Sintel/KITTI data. |
 

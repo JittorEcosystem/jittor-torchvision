@@ -60,7 +60,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。Faster R-CNN 在创建 RPN 匹配器时调用 torch._assert，兼容层缺少该入口。 在 `0ab80932e` 加 eager 断言候选后，RTX 4090 上的训练已进入 RPN 候选框筛选，batched NMS 因 Torchvision C++ 扩展未加载而停止。 |
+| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。Faster R-CNN 在创建 RPN 匹配器时调用 torch._assert，兼容层缺少该入口。 在 `0ab80932e` 加 eager 断言候选后，RTX 4090 上的训练已进入 RPN 候选框筛选，batched NMS 因 Torchvision C++ 扩展未加载而停止。 加入 Smooth L1 beta 候选后，Faster R-CNN 在 500 张本地 COCO 图像上至少完成 21 个训练批次，记录的四项损失均为有限值。整轮在 3600 秒时限处退出，使用已编译缓存复验。Slurm 194531、194607。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/detection/train.py 导入 torchvision.models.detection 并依赖 pycocotools；检测架构不在 jittor.models 中，COCO 数据也未随仓库提供。 |
 
@@ -73,7 +73,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。RAFT 训练读取 KITTI 图像时，torchvision.io.read_file 无法加载图像扩展。 |
+| NVIDIA / CUDA | 阻塞 | 官方 RAFT 训练起初因 torchvision 图像扩展不可用而无法读取 KITTI 标签。保留原 16 位 RGB 位深的 PyPNG 读取候选与原生解码在 8 张标签上逐值一致。Jittor 0ab80932e 在 RTX 4090 用 8 个本地 KITTI 格式样本完成 RAFT-Large 一轮训练、4 次更新及全样本验证，EPE 6.5124，199 个模型张量及优化器张量均为有限值，后端回退 0 次。Slurm 194581。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/optical_flow/train.py 导入 torchvision.models.optical_flow（RAFT 等不在 jittor.models 中），训练需要 FlyingChairs/FlyingThings3D/Sintel/KITTI 数据。 |
 
