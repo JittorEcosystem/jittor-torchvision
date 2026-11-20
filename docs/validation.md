@@ -86,7 +86,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。FCN 训练在填充第一批次的图像张量时失败，切片返回的 Var 缺少 copy_。 |
+| NVIDIA / CUDA | 阻塞 | Jittor 0ab80932e 加 Tensor.new 修复后，原 FCN-ResNet50 分割脚本在 RTX 4090 跑完 Pascal VOC 一轮训练（1,464 张图像、366 批次）和全部 1,449 张验证图像。全局像素准确率为 72.6%，mIoU 为 3.5%。两个检查点一致，326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。固定框架版本仍待验证。Slurm 194601。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/segmentation 需要 pycocotools、torchvision.models.segmentation（不在 jittor.models 中）以及 COCO 数据。 |
 

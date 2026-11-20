@@ -86,7 +86,7 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. FCN training fails while padding the first batch. The sliced Var lacks copy_. |
+| NVIDIA / CUDA | Blocked | With the Tensor.new fix on Jittor 0ab80932e, the unchanged FCN-ResNet50 segmentation script completed one Pascal VOC epoch (1,464 images and 366 batches) and evaluated all 1,449 validation images on an RTX 4090. Global pixel accuracy was 72.6% and mean IoU was 3.5%. Both checkpoints matched, all 326 model tensors and 164 optimizer momentum tensors were finite, and backend fallback was zero. The pinned framework remains unverified. Slurm 194601. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/segmentation needs pycocotools, torchvision.models.segmentation (not in jittor.models), and COCO data. |
 

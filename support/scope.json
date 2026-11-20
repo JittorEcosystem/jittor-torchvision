@@ -167,8 +167,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "Jittor `0ab80932e` 在 RTX 4090 上复跑。FCN 训练在填充第一批次的图像张量时失败，切片返回的 Var 缺少 copy_。",
-            "en": "Measured with Jittor `0ab80932e` on an RTX 4090. FCN training fails while padding the first batch. The sliced Var lacks copy_."
+            "zh": "Jittor 0ab80932e 加 Tensor.new 修复后，原 FCN-ResNet50 分割脚本在 RTX 4090 跑完 Pascal VOC 一轮训练（1,464 张图像、366 批次）和全部 1,449 张验证图像。全局像素准确率为 72.6%，mIoU 为 3.5%。两个检查点一致，326 个模型张量和 164 个优化器动量张量均为有限值，后端回退为 0。固定框架版本仍待验证。Slurm 194601。",
+            "en": "With the Tensor.new fix on Jittor 0ab80932e, the unchanged FCN-ResNet50 segmentation script completed one Pascal VOC epoch (1,464 images and 366 batches) and evaluated all 1,449 validation images on an RTX 4090. Global pixel accuracy was 72.6% and mean IoU was 3.5%. Both checkpoints matched, all 326 model tensors and 164 optimizer momentum tensors were finite, and backend fallback was zero. The pinned framework remains unverified. Slurm 194601."
           }
         },
         "rocm": {
