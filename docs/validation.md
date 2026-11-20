@@ -60,7 +60,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor `0ab80932e` 在 RTX 4090 上复跑。Faster R-CNN 在创建 RPN 匹配器时调用 torch._assert，兼容层缺少该入口。 在 `0ab80932e` 加 eager 断言候选后，RTX 4090 上的训练已进入 RPN 候选框筛选，batched NMS 因 Torchvision C++ 扩展未加载而停止。 加入 Smooth L1 beta 候选后，Faster R-CNN 在 500 张本地 COCO 图像上至少完成 21 个训练批次，记录的四项损失均为有限值。整轮在 3600 秒时限处退出，使用已编译缓存复验。Slurm 194531、194607。 |
+| NVIDIA / CUDA | 阻塞 | Jittor 0ab80932e 复跑时，Faster R-CNN 缺少 RPN 所需的 torch._assert 和 Torchvision C++ NMS。加入 eager 断言、Smooth L1 beta 修复与实际执行的 Jittor NMS 诊断绑定后，原版入口在 RTX 4090 完成 250 个训练批并保存检查点。重载该检查点评估与训练零重合的 500 张 COCO 图像，AP 为 0.000，原生 Torchvision 对照相同，后端回退 0 次。作业 194607、194997、195002。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/detection/train.py 导入 torchvision.models.detection 并依赖 pycocotools；检测架构不在 jittor.models 中，COCO 数据也未随仓库提供。 |
 

@@ -60,7 +60,7 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured with Jittor `0ab80932e` on an RTX 4090. Faster R-CNN calls torch._assert when constructing the RPN matcher. The compatibility frontend lacks this entry point. With the eager assertion candidate on `0ab80932e`, the RTX 4090 training reached RPN proposal filtering. Batched NMS stopped because the Torchvision C++ extension was unavailable. With the Smooth L1 beta candidate, Faster R-CNN completed at least 21 training batches on the 500-image local COCO set with finite values for all four reported losses. The epoch hit the 3,600-second limit. A rerun reuses the compiled cache. Slurm 194531 and 194607. |
+| NVIDIA / CUDA | Blocked | On Jittor 0ab80932e, Faster R-CNN required torch._assert and the Torchvision C++ NMS operator. With the eager assertion and Smooth L1 beta changes and a diagnostic Jittor NMS binding, the stock entry completed 250 training batches and saved its checkpoint on RTX 4090. The reloaded checkpoint evaluated 500 COCO images disjoint from training, with AP 0.000 matching the native Torchvision control and zero backend fallbacks. Slurm jobs 194607, 194997 and 195002. |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided. |
 
