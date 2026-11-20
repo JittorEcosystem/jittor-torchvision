@@ -73,7 +73,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 从不完整的 KITTI 2015 本地归档中通过 CRC 校验提取 75 张真实光流标签。候选解码器在集成提交 10ba0dd8 的 CPU 上与原生 Torchvision 的光流值和有效掩码逐项一致。作业 195121。原版完整数据的 RAFT 训练仍待验证。 |
-| NVIDIA / CUDA | 阻塞 | 原版 RAFT-Large 使用官方权重 C_T_V2，在单张 RTX 4090 的原生 Torchvision 上评估 KITTI 2015 全部 200 个带标签场景。每场景执行 24 次 CUDA flow 更新，像素 EPE 为 4.8001，F1-all 为 16.0797%。PyPNG 候选与原生解码逐值匹配全部 200 张 16 位标签。集成 Jittor 10ba0dd82 的原版入口严检权重时因 InstanceNorm 默认创建仿射参数而停止。先前的小规模 RAFT 训练候选覆盖 8 个本地 KITTI 格式样本。作业 194581、196060、196068、196071。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051112915) |
+| NVIDIA / CUDA | 阻塞 | 原版 RAFT-Large 用官方 C_T_V2 权重对拍 KITTI 2015 全部 200 个带标签场景，每场景在 RTX 4090 执行 24 次 flow 更新。InstanceNorm 默认值修复加 PyPNG 候选后，Jittor 像素 EPE 和 F1-all 为 4.8196 和 16.0791%，原生为 4.8001 和 16.0797%，Jittor 回退 0 次。PyPNG 与原生逐值匹配全部 200 张 16 位标签。先前的训练验证覆盖 8 个本地 KITTI 格式样本。作业 194581、196060、196075。 [对拍记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7051696057) [框架修复](https://github.com/Jittor/jittor/pull/18237) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/optical_flow/train.py 导入 torchvision.models.optical_flow（RAFT 等不在 jittor.models 中），训练需要 FlyingChairs/FlyingThings3D/Sintel/KITTI 数据。 |
 
