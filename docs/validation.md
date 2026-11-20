@@ -124,4 +124,4 @@
 | CPU | 未验证 | 全部配置未验证 |
 | NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/video_classification/train.py 依赖 torchvision 的视频解码面（torchvision.io.read_video / VideoReader），而 torchvision 0.29.2 的 torchvision.io 已不再导出这两个 API（只剩 image 相关），且数据集 Kinetics 需要另行下载；该 reference 无法在本 pin 上运行。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
-| Ascend | 阻塞 | 固定 Jittor 版本运行官方脚本的 --help 时，源码目录与 datasets 依赖均可访问，仍因固定上游目录缺少 utils 模块退出。候选提交 f22015a061489625fe551161326456745aac3baa 在单张 Ascend 910B3 上完成复验。固定上游脚本加载 Kinetics 时需要本机缺少的 TorchCodec。使用 PyAV 解码五类合成片段、配置五类分类头并补齐单进程归约辅助函数后，R(2+1)D-18 在零回退模式下完成一轮训练和验证，退出码为 0。原始 TorchCodec 和 Kinetics 流程仍待验证。 |
+| Ascend | 阻塞 | 固定上游的视频分类目录缺少 utils。将同一提交的分类参考目录加入导入路径后，固定 Jittor 环境运行官方脚本仍在读取合成 Kinetics 片段时因缺少 TorchCodec 退出，退出码为 1。候选提交 f22015a061489625fe551161326456745aac3baa 在单张 Ascend 910B3 上完成复验。固定上游脚本加载 Kinetics 时需要本机缺少的 TorchCodec。使用 PyAV 解码五类合成片段、配置五类分类头并补齐单进程归约辅助函数后，R(2+1)D-18 在零回退模式下完成一轮训练和验证，退出码为 0。原始 TorchCodec 和 Kinetics 流程仍待验证。 |
