@@ -47,7 +47,7 @@ Upstream example: [`references/depth`](https://github.com/pytorch/vision/tree/42
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: references/depth/stereo/train.py builds the model from torchvision.prototype.models.depth.stereo.__dict__[args.model], but torchvision 0.29.2 no longer ships the prototype module (there is no torchvision/prototype in the installed package), so the reference cannot run at this pin; its datasets (CREStereo/Sintel stereo) also need manual provisioning. |
+| NVIDIA / CUDA | Blocked | Torchvision 0.29.2's stock stereo/train.py fails while importing torchvision.prototype. Locked Jittor and native PyTorch reproduced the same error on an RTX 4090 node. The full training run also requires stereo data. Slurm 195772. [Validation evidence](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/depth/stereo/train.py imports torchvision.models.optical_flow; jittor.models exposes classification backbones only (no RAFT/optical-flow models) and training needs the KITTI/ETH3D stereo datasets. |
 
@@ -112,6 +112,6 @@ Upstream example: [`references/video_classification`](https://github.com/pytorch
 | Device | Result | Uncovered |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Blocked | Measured on an RTX 4090: references/video_classification/train.py relies on torchvision's video decoding surface (torchvision.io.read_video / VideoReader), but torchvision.io in 0.29.2 no longer exports either (only the image helpers remain), and the Kinetics dataset needs a separate download; the reference cannot run at this pin. |
+| NVIDIA / CUDA | Blocked | Torchvision 0.29.2's original video script uses TorchCodec through VideoClips. Locked Jittor stops when torch.ops.load_library loads the TorchCodec extension. With TorchCodec 0.17.0 and FFmpeg 8, native PyTorch decoded real upstream MP4s and completed one R3D-18 training update on an RTX 4090. Full evaluation requires Kinetics-400. Slurm 195772. [Validation evidence](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076) |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | Measured on Ascend 910B3: references/video_classification needs torchvision.models.video (not in jittor.models), Kinetics video data plus torchvision.datasets.Kinetics/samplers; the script also imports torchvision before torch, while the shim exposes torchvision only after torch initialises. |

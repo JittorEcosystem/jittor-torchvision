@@ -47,7 +47,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/depth/stereo/train.py 在建模处执行 torchvision.prototype.models.depth.stereo.__dict__[args.model]，而 torchvision 0.29.2 已移除 prototype 模块（安装包里没有 torchvision/prototype），该 reference 无法在本 pin 上运行；数据集（CREStereo/Sintel stereo）也需手动准备。 |
+| NVIDIA / CUDA | 阻塞 | Torchvision 0.29.2 的原版 stereo/train.py 在导入阶段缺少 torchvision.prototype。在 RTX 4090 节点上，锁定 Jittor 与原生 PyTorch 同样复现该错误。完整训练还需立体视觉数据。作业 195772。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/depth/stereo/train.py 导入 torchvision.models.optical_flow，而 jittor.models 只提供分类骨干（无 RAFT/光流模型），训练还需要 KITTI/ETH3D 立体数据集。 |
 
@@ -112,6 +112,6 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/video_classification/train.py 依赖 torchvision 的视频解码面（torchvision.io.read_video / VideoReader），而 torchvision 0.29.2 的 torchvision.io 已不再导出这两个 API（只剩 image 相关），且数据集 Kinetics 需要另行下载；该 reference 无法在本 pin 上运行。 |
+| NVIDIA / CUDA | 阻塞 | Torchvision 0.29.2 的原版视频脚本通过 VideoClips 使用 TorchCodec。锁定 Jittor 在 torch.ops.load_library 加载 TorchCodec 扩展时失败。原生 PyTorch 配合 TorchCodec 0.17.0 与 FFmpeg 8 解码上游真实 MP4，并在 RTX 4090 完成一次 R3D-18 训练更新。完整评估需要 Kinetics-400 数据。作业 195772。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/video_classification 需要 torchvision.models.video（不在 jittor.models 中）、Kinetics 视频数据与 torchvision.datasets.Kinetics/samplers；且该脚本在 import torch 之前 import torchvision，shim 的 torchvision 只有在 torch 初始化后才可见。 |

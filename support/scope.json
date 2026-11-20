@@ -62,8 +62,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：references/depth/stereo/train.py 在建模处执行 torchvision.prototype.models.depth.stereo.__dict__[args.model]，而 torchvision 0.29.2 已移除 prototype 模块（安装包里没有 torchvision/prototype），该 reference 无法在本 pin 上运行；数据集（CREStereo/Sintel stereo）也需手动准备。",
-            "en": "Measured on an RTX 4090: references/depth/stereo/train.py builds the model from torchvision.prototype.models.depth.stereo.__dict__[args.model], but torchvision 0.29.2 no longer ships the prototype module (there is no torchvision/prototype in the installed package), so the reference cannot run at this pin; its datasets (CREStereo/Sintel stereo) also need manual provisioning."
+            "zh": "Torchvision 0.29.2 的原版 stereo/train.py 在导入阶段缺少 torchvision.prototype。在 RTX 4090 节点上，锁定 Jittor 与原生 PyTorch 同样复现该错误。完整训练还需立体视觉数据。作业 195772。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076)",
+            "en": "Torchvision 0.29.2's stock stereo/train.py fails while importing torchvision.prototype. Locked Jittor and native PyTorch reproduced the same error on an RTX 4090 node. The full training run also requires stereo data. Slurm 195772. [Validation evidence](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076)"
           }
         },
         "rocm": {
@@ -241,8 +241,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：references/video_classification/train.py 依赖 torchvision 的视频解码面（torchvision.io.read_video / VideoReader），而 torchvision 0.29.2 的 torchvision.io 已不再导出这两个 API（只剩 image 相关），且数据集 Kinetics 需要另行下载；该 reference 无法在本 pin 上运行。",
-            "en": "Measured on an RTX 4090: references/video_classification/train.py relies on torchvision's video decoding surface (torchvision.io.read_video / VideoReader), but torchvision.io in 0.29.2 no longer exports either (only the image helpers remain), and the Kinetics dataset needs a separate download; the reference cannot run at this pin."
+            "zh": "Torchvision 0.29.2 的原版视频脚本通过 VideoClips 使用 TorchCodec。锁定 Jittor 在 torch.ops.load_library 加载 TorchCodec 扩展时失败。原生 PyTorch 配合 TorchCodec 0.17.0 与 FFmpeg 8 解码上游真实 MP4，并在 RTX 4090 完成一次 R3D-18 训练更新。完整评估需要 Kinetics-400 数据。作业 195772。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076)",
+            "en": "Torchvision 0.29.2's original video script uses TorchCodec through VideoClips. Locked Jittor stops when torch.ops.load_library loads the TorchCodec extension. With TorchCodec 0.17.0 and FFmpeg 8, native PyTorch decoded real upstream MP4s and completed one R3D-18 training update on an RTX 4090. Full evaluation requires Kinetics-400. Slurm 195772. [Validation evidence](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076)"
           }
         },
         "rocm": {
