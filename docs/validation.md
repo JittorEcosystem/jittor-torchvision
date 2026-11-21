@@ -47,7 +47,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Torchvision 0.29.2 的原版 stereo/train.py 在导入阶段缺少 torchvision.prototype。在 RTX 4090 节点上，锁定 Jittor 与原生 PyTorch 同样复现该错误。完整训练还需立体视觉数据。作业 195772。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076) |
+| NVIDIA / CUDA | 阻塞 | Torchvision 0.29.2 的原版 stereo/train.py 在导入阶段缺少 torchvision.prototype。在 RTX 4090 节点上，锁定 Jittor 与原生 PyTorch 同样复现该错误。完整训练还需立体视觉数据。作业 195772。 [验证记录](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7046678076) 已从上游删除 prototype 前的提交 4252acbe 恢复 RAFT-Stereo 模型模块供隔离对照，保留当前 pin 的原版级联评估脚本和官方 SceneFlow 权重。原生 Torch 用 torchrun 单 rank 在 RTX 4090 评完 KITTI 2015 全部 200 对标注图，384×512、每对 10 次循环更新，MAE 20.2551。首次直接启动的运行在评完后因最终归约缺少 process group 停止。作业 196627、196633。锁定 Jittor 用同一历史模型模块推进到严格权重加载，因 InstanceNorm 默认 affine 不一致而缺少权重键。196628 复现，现用已有 InstanceNorm 修复复验同一评估。 [原生验证](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7056810905) [锁定复现](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7056860591) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：references/depth/stereo/train.py 导入 torchvision.models.optical_flow，而 jittor.models 只提供分类骨干（无 RAFT/光流模型），训练还需要 KITTI/ETH3D 立体数据集。 |
 
