@@ -2,15 +2,21 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Unit tests first, then the common core tasks. A state is upgraded only after a real run bound to the current pin.
+Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details.
 
-| Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
+This integration pins [torchvision v0.29.2](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) and [Jittor 2.0.2](https://github.com/uyzhang/jittor/tree/f0e8625527aa39b62280ba936ada1c791ac2158d).
+
+[Validation](validation.en.md) · [Acceptance and reproduction](testing.en.md)
+
+| Item | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [Unit tests](testing.md) | Unverified | Unverified | Unverified | Verified |
-| [Classification](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification) | Unverified | Verified | Not applicable | Verified |
-| [Depth estimation](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/depth) | Unverified | Blocked | Not applicable | Blocked |
-| [Detection](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection) | Unverified | Verified | Not applicable | Blocked |
-| [Optical flow](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow) | Unverified | Verified | Not applicable | Blocked |
-| [Segmentation](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation) | Unverified | Verified | Not applicable | Blocked |
-| [Similarity](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity) | Unverified | Verified | Not applicable | Blocked |
-| [Video classification](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/video_classification) | Unverified | Blocked | Not applicable | Blocked |
+| [Upstream unit tests](testing.en.md) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Passed](validation.en.md#unit-tests)<br>2 selected test nodes |
+| [Classification](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification) | [Unverified](validation.en.md#classification) | [Passed](validation.en.md#classification)<br>Selected test run | [Not applicable](validation.en.md#classification) | [Passed](validation.en.md#classification)<br>Official example run |
+| [Detection](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection) | [Unverified](validation.en.md#detection) | [Passed](validation.en.md#detection)<br>Selected test run | [Not applicable](validation.en.md#detection) | [Blocked](validation.en.md#detection) |
+| [Optical flow](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow) | [Unverified](validation.en.md#optical-flow) | [Passed](validation.en.md#optical-flow)<br>Selected test run | [Not applicable](validation.en.md#optical-flow) | [Blocked](validation.en.md#optical-flow) |
+| [Segmentation](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation) | [Unverified](validation.en.md#segmentation) | [Passed](validation.en.md#segmentation)<br>Selected test run | [Not applicable](validation.en.md#segmentation) | [Blocked](validation.en.md#segmentation) |
+| [Similarity](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/similarity) | [Unverified](validation.en.md#similarity) | [Passed](validation.en.md#similarity)<br>Selected test run | [Not applicable](validation.en.md#similarity) | [Blocked](validation.en.md#similarity) |
+| [Depth estimation](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/depth) | [Unverified](validation.en.md#depth) | [Blocked](validation.en.md#depth) | [Not applicable](validation.en.md#depth) | [Blocked](validation.en.md#depth) |
+| [Video classification](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/video_classification) | [Unverified](validation.en.md#video-classification) | [Blocked](validation.en.md#video-classification) | [Not applicable](validation.en.md#video-classification) | [Blocked](validation.en.md#video-classification) |
+
+Passed applies to the recorded scope. Partially verified indicates incomplete coverage. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.
