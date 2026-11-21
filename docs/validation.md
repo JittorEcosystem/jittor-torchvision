@@ -99,7 +99,7 @@
 | 设备 | 结果 | 未覆盖范围 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | Jittor 0ab80932e 在 CUDA 的重合向量上产生 torch.cdist NaN 梯度。集成提交 10ba0dd8 的原版 ResNet-50 相似度脚本在 RTX 4090 上完成 FashionMNIST 一轮训练、评估和保存。损失和检查点中 320 个张量均为有限值，相似度准确率 93.423%，阈值 0.32，后端回退 0 次。作业 195113。 |
+| NVIDIA / CUDA | 阻塞 | Jittor 0ab80932e 在 CUDA 的重合向量上产生 torch.cdist NaN 梯度。集成提交 10ba0dd8 的原版 ResNet-50 相似度脚本在 RTX 4090 上完成 FashionMNIST 一轮训练、评估和保存。损失和检查点中 320 个张量均为有限值，相似度准确率 93.423%，阈值 0.32，后端回退 0 次。作业 195113。 锁定 Jittor f0e862552 的原版示例先在读取 FashionMNIST 时因缺少 Tensor.ndimension() 停止，独立 CUDA 探针也复现了 cdist NaN 梯度。原生 Torch 在相同官方数据和固定源码上完成默认 10 轮，最终相似度准确率 97.207%，每轮保存的 320 个张量均有限。作业 196325、196327。 [锁定版复现](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7054275129) [原生十轮](https://github.com/JittorEcosystem/jittor-torchvision/pull/26#issuecomment-7054512414) |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | Ascend 910B3 实测：训练一个 epoch 正常执行，但官方 evaluate() 对 10000×10000×128 嵌入做全量两两距离，ACL 申请 102.4 GB workspace 超过 64 GiB 显存（ACL status 207001）。 |
 
