@@ -76,8 +76,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：references/depth/stereo/train.py 导入 torchvision.models.optical_flow，而 jittor.models 只提供分类骨干（无 RAFT/光流模型），训练还需要 KITTI/ETH3D 立体数据集。",
-            "en": "Measured on Ascend 910B3: references/depth/stereo/train.py imports torchvision.models.optical_flow; jittor.models exposes classification backbones only (no RAFT/optical-flow models) and training needs the KITTI/ETH3D stereo datasets."
+            "zh": "在固定 Jittor 的 Ascend 环境运行固定上游的 references/depth/stereo/train.py --help，在导入 torchvision.prototype.models.depth.stereo 时触发 ModuleNotFoundError。固定上游提交 4260301135e34180d865426765487113f84e7707 的完整源码树中没有 torchvision/prototype，脚本在加载立体数据前停止。该提交的立体深度 README 指向最后保留 prototype 的提交 8b6ba92ce5c48d6db596f6d415a90c128bc5f77b。核对该历史提交的模块入口，确认它导出了 RAFT-Stereo 和 CREStereo。这两个模型在固定提交中缺少上游实现。",
+            "en": "On the pinned Jittor Ascend runtime, the pinned references/depth/stereo/train.py --help raises ModuleNotFoundError while importing torchvision.prototype.models.depth.stereo. The full upstream source tree at 4260301135e34180d865426765487113f84e7707 lacks torchvision/prototype, so the script stops before loading stereo data. The stereo README at that pin identifies 8b6ba92ce5c48d6db596f6d415a90c128bc5f77b as the last commit with prototype. Its module entry point exports RAFT-Stereo and CREStereo. The model implementations are absent from the pinned source."
           }
         }
       }
@@ -111,8 +111,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：references/detection/train.py 导入 torchvision.models.detection 并依赖 pycocotools；检测架构不在 jittor.models 中，COCO 数据也未随仓库提供。",
-            "en": "Measured on Ascend 910B3: references/detection/train.py imports torchvision.models.detection and pycocotools; detection architectures are not in jittor.models and COCO data is not provided."
+            "zh": "固定版本运行官方检测脚本时，Faster R-CNN 的 RPN 匹配器因缺少 torch._assert 退出。候选 f22015a061489625fe551161326456745aac3baa 使用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和同一份合成 COCO 数据，在单张 Ascend 910B3 上同步完成一轮训练、COCO 评估和 checkpoint 保存，CPU 回退为零，退出码为 0。合成验证集的 bbox AP 为 0。",
+            "en": "The official detection script on the pinned version exited because the Faster R-CNN RPN matcher requires torch._assert. With synchronous execution on one Ascend 910B3, candidate f22015a061489625fe551161326456745aac3baa used real torchvision, Faster R-CNN ResNet-50 FPN v2, and the same synthetic COCO data to complete one training epoch, COCO evaluation, and checkpoint save. CPU fallback was zero and exit status was 0. The synthetic validation set yielded bbox AP of 0."
           }
         }
       }
@@ -150,8 +150,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：references/optical_flow/train.py 导入 torchvision.models.optical_flow（RAFT 等不在 jittor.models 中），训练需要 FlyingChairs/FlyingThings3D/Sintel/KITTI 数据。",
-            "en": "Measured on Ascend 910B3: references/optical_flow/train.py imports torchvision.models.optical_flow (RAFT and friends are not in jittor.models), and training needs FlyingChairs/FlyingThings3D/Sintel/KITTI data."
+            "zh": "固定 Jittor 版本运行官方 RAFT-Small 脚本时，在 KittiFlow 读取第一批 16 位光流 PNG 时因 torchvision 图像扩展不可用退出。候选 f22015a061489625fe551161326456745aac3baa 使用真实 torchvision 和同样两份合成 KITTI 样本，在单张 Ascend 910B3 上完成一轮训练，CPU 回退为零，退出码为 0。样本 RGB 通道顺序已与原生 torchvision 解码对拍。",
+            "en": "The official RAFT-Small script on the pinned Jittor version stopped when KittiFlow read the first batch of 16-bit optical-flow PNGs because the torchvision image extension was unavailable. Candidate f22015a061489625fe551161326456745aac3baa completed one training epoch on one Ascend 910B3 with real torchvision and the same two synthetic KITTI samples. CPU fallback was zero and the exit status was 0. The sample RGB channel order was checked against native torchvision decoding."
           }
         }
       }
@@ -185,8 +185,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：references/segmentation 需要 pycocotools、torchvision.models.segmentation（不在 jittor.models 中）以及 COCO 数据。",
-            "en": "Measured on Ascend 910B3: references/segmentation needs pycocotools, torchvision.models.segmentation (not in jittor.models), and COCO data."
+            "zh": "固定 Jittor 版本运行官方分割脚本时，数据增强调用 torch.randint(size=...) 失败，退出码为 1。候选 f22015a061489625fe551161326456745aac3baa 使用真实 torchvision、DeepLabV3 ResNet-50 和同一份合成 COCO 数据，在单张 Ascend 910B3 上完成一轮训练及验证，CPU 回退为零，退出码为 0。从同一候选构建 wheel 并隔离安装后，使用独立编译缓存复跑也完成训练和验证，CPU 回退为零。验证集缺少多个类别，报告的平均 IoU 为 NaN。",
+            "en": "The official segmentation script exited with status 1 on the pinned Jittor version because data augmentation called torch.randint with an unsupported size keyword. Candidate f22015a061489625fe551161326456745aac3baa completed one training and validation epoch on one Ascend 910B3 with real torchvision, DeepLabV3 ResNet-50, and the same synthetic COCO data. CPU fallback was zero and the exit status was 0. The isolated wheel installation from the same candidate also completed training and evaluation with a separate compilation cache and zero CPU fallback. The reported mean IoU was NaN because several classes were absent from the validation set."
           }
         }
       }
@@ -220,8 +220,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：训练一个 epoch 正常执行，但官方 evaluate() 对 10000×10000×128 嵌入做全量两两距离，ACL 申请 102.4 GB workspace 超过 64 GiB 显存（ACL status 207001）。",
-            "en": "Measured on Ascend 910B3: one training epoch runs, but the official evaluate() materialises all 10000x10000x128 pairwise embedding distances; ACL requested a 102.4 GB workspace, beyond the 64 GiB device (ACL status 207001)."
+            "zh": "固定 Jittor 版本在全量评估复跑中读取 FashionMNIST 时因缺少 Tensor.ndimension 退出。此前设备端 torch.cdist 复现因申请 102.4 GB ACL workspace 失败。候选提交 262357055e282b03cb80570a8b74dc3a8b34b217 改用矩阵乘法计算欧氏距离，官方脚本在 Ascend 910B3 完成一轮 FashionMNIST 训练、全量测试集评估及 checkpoint 保存。运行使用 backend_fallback=error 和同步执行，退出码为 0，准确率 93.478%，阈值 0.33。使用该 checkpoint，候选 f22015a061489625fe551161326456745aac3baa 在单张 Ascend 910B3 上以零回退复跑了全量测试集评估，准确率仍为 93.478%，阈值为 0.33。",
+            "en": "The full evaluation rerun on the pinned build exited while reading FashionMNIST because Tensor.ndimension was missing. An earlier device-side torch.cdist reproducer failed when it requested 102.4 GB of ACL workspace. Candidate commit 262357055e282b03cb80570a8b74dc3a8b34b217 uses matrix multiplication for Euclidean distances. The official script completed one FashionMNIST epoch, full test-set evaluation and checkpoint save on Ascend 910B3. With synchronous execution and backend_fallback=error, it exited with status 0 and reported 93.478% accuracy at threshold 0.33. Using that checkpoint, candidate f22015a061489625fe551161326456745aac3baa repeated the full test-set evaluation on one Ascend 910B3 with zero CPU fallback and reproduced 93.478% accuracy at threshold 0.33."
           }
         }
       }
@@ -255,8 +255,8 @@
         "ascend": {
           "status": "blocked",
           "scope": {
-            "zh": "Ascend 910B3 实测：references/video_classification 需要 torchvision.models.video（不在 jittor.models 中）、Kinetics 视频数据与 torchvision.datasets.Kinetics/samplers；且该脚本在 import torch 之前 import torchvision，shim 的 torchvision 只有在 torch 初始化后才可见。",
-            "en": "Measured on Ascend 910B3: references/video_classification needs torchvision.models.video (not in jittor.models), Kinetics video data plus torchvision.datasets.Kinetics/samplers; the script also imports torchvision before torch, while the shim exposes torchvision only after torch initialises."
+            "zh": "固定上游的视频分类目录缺少 utils。将同一提交的分类参考目录加入导入路径后，固定 Jittor 环境运行官方脚本仍在读取合成 Kinetics 片段时因缺少 TorchCodec 退出，退出码为 1。候选提交 f22015a061489625fe551161326456745aac3baa 在单张 Ascend 910B3 上完成复验。固定上游脚本加载 Kinetics 时需要本机缺少的 TorchCodec。使用 PyAV 解码五类合成片段、配置五类分类头并补齐单进程归约辅助函数后，R(2+1)D-18 在零回退模式下完成一轮训练和验证，退出码为 0。原始 TorchCodec 和 Kinetics 流程仍待验证。",
+            "en": "The pinned upstream video reference directory lacks utils. After adding the classification reference directory from the same commit to the import path, the pinned Jittor run exited with status 1 while reading synthetic Kinetics clips because TorchCodec was missing. Candidate commit f22015a061489625fe551161326456745aac3baa completed the rerun on one Ascend 910B3. The pinned upstream script requires TorchCodec when loading Kinetics, and TorchCodec is absent locally. With PyAV decoding five classes of synthetic clips, a matching five-class head and a single-process reduction helper, R(2+1)D-18 completed one training and validation epoch with backend fallback forbidden and exit code 0. The original TorchCodec and Kinetics workflow remains unverified."
           }
         }
       }
