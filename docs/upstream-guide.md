@@ -21,3 +21,31 @@ git -C "$VISION_DIR" fetch --depth=1 git@github.com:pytorch/vision.git "$pin" &&
 git -C "$VISION_DIR" switch --detach FETCH_HEAD &&
 test "$(git -C "$VISION_DIR" rev-parse HEAD)" = "$pin"
 ```
+
+## 核对实际导入的包
+
+shim 也可能提供同名的 `torchvision`。在新终端中激活 Jittor 环境。将 `VISION_DIR`
+指向已核对的源码目录，将 `STATE` 指向两个仓库之外、该环境专用的可写目录，两者都用绝对路径。
+下面的命令将源码目录排在前面，检查导入 `torch` 后 Python 实际加载的文件。
+
+```bash
+export JITTOR_TORCH_SHIM=1
+export JITTOR_TORCH_RUNTIME_ROOT="${STATE:?}/tv-shim"
+mkdir -p "$JITTOR_TORCH_RUNTIME_ROOT/site-packages"
+export PYTHONPATH="${VISION_DIR:?}:$JITTOR_TORCH_RUNTIME_ROOT/site-packages"
+python - "$VISION_DIR" <<'PY'
+import sys
+from pathlib import Path
+import torch
+import torchvision
+
+expected = Path(sys.argv[1], "torchvision", "__init__.py").resolve()
+loaded = Path(torchvision.__file__).resolve()
+if loaded != expected:
+    raise SystemExit(f"Expected {expected}, loaded {loaded}")
+print(loaded)
+PY
+```
+
+检查通过后，在同一终端继续运行。若导入失败或路径不符，先查明原因再采集证据。
+原生 PyTorch 环境应在独立终端运行，避免继承这些变量。

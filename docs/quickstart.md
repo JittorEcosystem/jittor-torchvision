@@ -1,7 +1,7 @@
 # 安装与使用
 
 1. 按 Jittor 的方式安装 `2.0.2`（`f0e8625527aa39b62280ba936ada1c791ac2158d`）并启用 `jittor.compat`（`JITTOR_TORCH_SHIM=1`）；
-2. 在 `https://github.com/pytorch/vision` 按固定提交 `4260301135e34180d865426765487113f84e7707` 取上游 checkout；
+2. 按[上游指南](upstream-guide.md)检出 `4260301135e34180d865426765487113f84e7707`，确认 Python 从该目录导入 `torchvision`。
 3. 先用 `python examples/minimal.py` 确认接入；再在上游 checkout 内按示例自身文档
    运行官方示例（任务与入口见[功能与芯片支持](support.md)）；
 4. 跑一次[上游测试](upstream-guide.md)并把环境、卡数与结果补到[验证记录](validation.md)。

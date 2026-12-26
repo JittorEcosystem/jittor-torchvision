@@ -26,8 +26,9 @@ upgrade rules are in `docs/development.md`.
 ## Getting started
 
 1. Build a standalone Jittor environment and enable compat as in [Quickstart](docs/quickstart.en.md).
-2. Run the official examples in an upstream checkout at the pinned commit `42603011`;
-   the task list and links are on the [support page](docs/support.en.md).
+2. [Verify the import path](docs/upstream-guide.en.md) and run the official examples
+   in the upstream checkout at `42603011`.
+   The task list and links are on the [support page](docs/support.en.md).
 3. Once the boundary is clear, measure the common tasks as in [Benchmarks](docs/benchmarks.en.md).
 
 ## Documentation

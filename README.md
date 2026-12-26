@@ -22,7 +22,7 @@
 ## 开始使用
 
 1. 按[安装与使用](docs/quickstart.md)建立独立 Jittor 环境并启用 compat。
-2. 在上游固定提交 `42603011` 的 checkout 里运行官方示例；任务清单与链接见
+2. [核对导入来源](docs/upstream-guide.md)后，在上游提交 `42603011` 的源码目录里运行官方示例。任务清单与链接见
    [功能与芯片支持](docs/support.md)。
 3. 确认功能边界后，按[测速指南](docs/benchmarks.md)测量本库的常用任务。
 
