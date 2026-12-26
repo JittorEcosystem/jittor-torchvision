@@ -17,8 +17,9 @@ modifies no upstream code.
 | This adapter | 2.0.0.dev1 (development) |
 
 **10 host tests** pass (pin agreement, task scope and the upstream snapshot).
-[Packaging checks](docs/testing.en.md) separately verify that the installed wheel
-can read the full `compatibility.json`. `support/tasks.json` registers
+[Packaging checks](docs/testing.en.md) verify both framework sources in the sdist
+and wheel and confirm that the installed wheel can read the full `compatibility.json`.
+`support/tasks.json` registers
 7 **official upstream examples at the pinned commit** (paths on the [support page](docs/support.en.md)). Device states and
 evidence live on the [support](docs/support.en.md) and [validation](docs/validation.en.md)
 pages: every state binds a run for the current pin or names its blocker, and the

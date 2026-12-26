@@ -11,6 +11,9 @@ python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 ```
 
 打包检查将 sdist 根目录和 wheel 包内的 `compatibility.json` 与仓库根目录的原件逐字节比对。
+检查脚本使用 `build` 依赖的 `packaging` 离线解析两种产物的 `Requires-Dist`。
+`jittor` 和 `jittor-compat` 必须各声明一次，指向 `framework_source` 指定的仓库和提交，
+且只有后者带 `#subdirectory=compat`。
 CI 还会在仓库外用 `--no-deps` 安装 wheel，用 `python -I` 核对
 `jittor_torchvision.compatibility()` 返回的完整内容。
 

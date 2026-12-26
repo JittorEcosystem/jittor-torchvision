@@ -10,6 +10,7 @@ class TestPins(unittest.TestCase):
         data = pkg.compatibility()
         self.assertEqual(data["package"], "jittor-torchvision")
         self.assertEqual(data["module"], "jittor_torchvision")
+        self.assertEqual(data["framework_source"]["repository"], pkg.pins.FRAMEWORK_REPOSITORY)
         self.assertEqual(data["framework_source"]["commit"], pkg.pins.FRAMEWORK_COMMIT)
         self.assertEqual(data["framework_source"]["version"], pkg.pins.FRAMEWORK_VERSION)
         self.assertEqual(data["upstream"]["package"], pkg.pins.UPSTREAM_PACKAGE)
