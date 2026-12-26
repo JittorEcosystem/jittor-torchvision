@@ -4,6 +4,9 @@
   point and run inside the upstream checkout.
 - Change the pin in `compatibility.json`, `jittor_torchvision/pins.py` and `upstream/lock.json`
   together, or the host contract fails.
+- When changing the framework source, update both dependency URLs in `pyproject.toml`
+  using `framework_source.repository` and the full `commit`. Verify that the archive
+  downloads and contains `jittor` at the root and `jittor-compat` in `compat/`.
 - Adding a task means registering the upstream path in `upstream/lock.json` under
   `examples`, adding its title to `support/tasks.json` and a case with the same id to
   `support/scope.json`.

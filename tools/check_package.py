@@ -4,10 +4,16 @@
 Usage: python tools/check_package.py <artifacts-dir>
 """
 
+from collections import Counter
+from email import message_from_bytes
+import json
 import pathlib
 import sys
 import tarfile
 import zipfile
+
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 NAME = "jittor_torchvision"
@@ -18,11 +24,30 @@ def _contents(path):
         with zipfile.ZipFile(path) as archive:
             names = archive.namelist()
             lock = f"{NAME}/compatibility.json"
-            return names, archive.read(lock) if names.count(lock) == 1 else None
+            metadata = [n for n in names if n.endswith(".dist-info/METADATA") and n.count("/") == 1]
+            return (
+                names,
+                archive.read(lock) if names.count(lock) == 1 else None,
+                archive.read(metadata[0]) if len(metadata) == 1 else b"",
+            )
     with tarfile.open(path) as archive:
         names = archive.getnames()
-        lock = path.name.removesuffix(".tar.gz") + "/compatibility.json"
-        return names, archive.extractfile(lock).read() if names.count(lock) == 1 else None
+        root = path.name.removesuffix(".tar.gz")
+        lock = f"{root}/compatibility.json"
+        metadata = f"{root}/PKG-INFO"
+        return (
+            names,
+            archive.extractfile(lock).read() if names.count(lock) == 1 else None,
+            archive.extractfile(metadata).read() if names.count(metadata) == 1 else b"",
+        )
+
+
+def _framework_requirements(metadata):
+    fields = message_from_bytes(metadata).get_all("Requires-Dist", [])
+    return [
+        req for req in map(Requirement, fields)
+        if canonicalize_name(req.name) in ("jittor", "jittor-compat")
+    ]
 
 
 def main(argv):
@@ -33,8 +58,17 @@ def main(argv):
         return 1
     failed = False
     expected = (ROOT / "compatibility.json").read_bytes()
+    source = json.loads(expected)["framework_source"]
+    repository = source["repository"].removeprefix("https://github.com/").rstrip("/")
+    url = f"https://codeload.github.com/{repository}/tar.gz/{source['commit']}"
+    pins = [Requirement(f"jittor @ {url}"), Requirement(f"jittor-compat @ {url}#subdirectory=compat")]
     for artifact in artifacts:
-        names, lock = _contents(artifact)
+        names, lock, metadata = _contents(artifact)
+        requirements = _framework_requirements(metadata)
+        if Counter(requirements) != Counter(pins):
+            print(f"{artifact.name}: expected framework requirements {pins}, found {requirements}",
+                  file=sys.stderr)
+            failed = True
         if lock != expected:
             print(f"{artifact.name}: expected one byte-identical compatibility.json", file=sys.stderr)
             failed = True
