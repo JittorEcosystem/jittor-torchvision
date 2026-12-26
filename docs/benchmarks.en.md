@@ -5,9 +5,11 @@
 This checkout has **no device measurement yet**; the table below only fixes the
 convention and is filled in after the first real run.
 
-Convention: same upstream version and commit, same input, dtype and seed, steady-state
-median after warmup; the native reference is measured in an independent environment with
-the same configuration; record the chip model and device count. The Jittor side must run
+Before timing, [verify the import path](upstream-guide.en.md) in the Jittor environment
+and independently confirm the source revision in the native environment.
+Use the same upstream version and commit, input, dtype and seed. Report the steady-state
+median after warmup. Measure the native reference in an independent environment with
+the same configuration. Record the chip model and device count. The Jittor side must run
 without fallback and with outputs on the claimed device.
 
 | Task | Workload | Jittor median | Native median | Ratio |

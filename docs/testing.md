@@ -1,5 +1,7 @@
 # 测试与验证
 
+运行 `run_upstream_tests.py` 前，在测试环境中按[上游指南](upstream-guide.md)核对导入路径。
+
 ```bash
 python tools/run_host_tests.py           # pin、任务/范围模型与上游示例清单（pytest）
 python tools/check_package.py            # 打包产物检查（需要先 python -m build）

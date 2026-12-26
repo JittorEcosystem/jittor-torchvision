@@ -1,7 +1,9 @@
 # Quickstart
 
 1. Install Jittor `2.0.2` (`f0e8625527aa39b62280ba936ada1c791ac2158d`) and enable `jittor.compat` (`JITTOR_TORCH_SHIM=1`);
-2. Check out upstream `https://github.com/pytorch/vision` at the pinned commit `4260301135e34180d865426765487113f84e7707`;
+2. Follow the [upstream guide](upstream-guide.en.md) to check out
+   `4260301135e34180d865426765487113f84e7707` and verify that Python imports
+   `torchvision` from that directory.
 3. Confirm the integration with `python examples/minimal.py`, then run the official
    examples inside that checkout as their own documentation says (task list and entry
    points on the [support page](support.en.md));

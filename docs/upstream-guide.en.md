@@ -25,3 +25,34 @@ git -C "$VISION_DIR" fetch --depth=1 git@github.com:pytorch/vision.git "$pin" &&
 git -C "$VISION_DIR" switch --detach FETCH_HEAD &&
 test "$(git -C "$VISION_DIR" rev-parse HEAD)" = "$pin"
 ```
+
+## Verify the imported package
+
+The shim can provide its own `torchvision`. Activate the Jittor environment in a
+fresh shell. Set `VISION_DIR` to the absolute path of the verified checkout and
+`STATE` to the absolute path of a writable directory reserved for this environment
+outside both repositories. The commands below put the checkout first and check
+which file Python loads after importing `torch`.
+
+```bash
+export JITTOR_TORCH_SHIM=1
+export JITTOR_TORCH_RUNTIME_ROOT="${STATE:?}/tv-shim"
+mkdir -p "$JITTOR_TORCH_RUNTIME_ROOT/site-packages"
+export PYTHONPATH="${VISION_DIR:?}:$JITTOR_TORCH_RUNTIME_ROOT/site-packages"
+python - "$VISION_DIR" <<'PY'
+import sys
+from pathlib import Path
+import torch
+import torchvision
+
+expected = Path(sys.argv[1], "torchvision", "__init__.py").resolve()
+loaded = Path(torchvision.__file__).resolve()
+if loaded != expected:
+    raise SystemExit(f"Expected {expected}, loaded {loaded}")
+print(loaded)
+PY
+```
+
+Continue in the same shell only if the check succeeds. If it fails, resolve the
+import error or path mismatch before collecting evidence. Keep the native PyTorch
+environment separate from these exports.

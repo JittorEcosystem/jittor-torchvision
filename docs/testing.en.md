@@ -1,5 +1,8 @@
 # Testing and validation
 
+Before running `run_upstream_tests.py`, [verify the import path](upstream-guide.en.md)
+in the test environment.
+
 ```bash
 python tools/run_host_tests.py           # pins, task/scope model, upstream example inventory (pytest)
 python tools/check_package.py            # artifact check (after python -m build)
