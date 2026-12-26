@@ -4,11 +4,16 @@
 
 ```bash
 python tools/run_host_tests.py           # pin、任务/范围模型与上游示例清单（pytest）
-python tools/check_package.py            # 打包产物检查（需要先 python -m build）
+python -m build                          # 先构建 sdist，再从 sdist 构建 wheel
+python tools/check_package.py            # 核对 dist/ 中的产物
 python tools/support_matrix.py --check   # 支持页/验证页与上游快照是否一致
 python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 ```
 
-主机契约只证明 pin 自洽、任务与范围模型一致、任务路径确实登记在上游示例清单里；
-它不证明任何设备能力。设备结论按[开发与维护](development.md)的验收等级记录到
+打包检查将 sdist 根目录和 wheel 包内的 `compatibility.json` 与仓库根目录的原件逐字节比对。
+CI 还会在仓库外用 `--no-deps` 安装 wheel，用 `python -I` 核对
+`jittor_torchvision.compatibility()` 返回的完整内容。
+
+主机契约涵盖 pin、打包、任务与范围模型和上游示例清单，无法证明设备支持。
+设备结论按[开发与维护](development.md)的验收等级记录到
 [验证记录](validation.md)。

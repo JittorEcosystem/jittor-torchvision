@@ -1,5 +1,11 @@
 # 安装与使用
 
+如果已安装集成 wheel，可在仓库外查看随包发布的版本声明。
+
+```bash
+python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
+```
+
 1. 按 Jittor 的方式安装 `2.0.2`（`f0e8625527aa39b62280ba936ada1c791ac2158d`）并启用 `jittor.compat`（`JITTOR_TORCH_SHIM=1`）；
 2. 按[上游指南](upstream-guide.md)检出 `4260301135e34180d865426765487113f84e7707`，确认 Python 从该目录导入 `torchvision`。
 3. 先用 `python examples/minimal.py` 确认接入；再在上游 checkout 内按示例自身文档

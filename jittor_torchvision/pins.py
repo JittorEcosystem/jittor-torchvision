@@ -2,6 +2,7 @@
 
 import json
 import pathlib
+from importlib.resources import files
 
 PACKAGE = "jittor-torchvision"
 MODULE = "jittor_torchvision"
@@ -19,7 +20,10 @@ UPSTREAM_COMMIT = "4260301135e34180d865426765487113f84e7707"
 
 
 def compatibility():
-    path = pathlib.Path(__file__).resolve().parents[1] / "compatibility.json"
+    path = files(__package__).joinpath("compatibility.json")
+    if not path.is_file():
+        # Source checkouts keep the canonical lock at the repository root.
+        path = pathlib.Path(__file__).resolve().parents[1] / "compatibility.json"
     return json.loads(path.read_text(encoding="utf-8"))
 
 

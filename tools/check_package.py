@@ -13,12 +13,16 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 NAME = "jittor_torchvision"
 
 
-def _files(path):
+def _contents(path):
     if path.suffix == ".whl":
         with zipfile.ZipFile(path) as archive:
-            return archive.namelist()
+            names = archive.namelist()
+            lock = f"{NAME}/compatibility.json"
+            return names, archive.read(lock) if names.count(lock) == 1 else None
     with tarfile.open(path) as archive:
-        return archive.getnames()
+        names = archive.getnames()
+        lock = path.name.removesuffix(".tar.gz") + "/compatibility.json"
+        return names, archive.extractfile(lock).read() if names.count(lock) == 1 else None
 
 
 def main(argv):
@@ -28,8 +32,12 @@ def main(argv):
         print("no artifacts under %s" % directory, file=sys.stderr)
         return 1
     failed = False
+    expected = (ROOT / "compatibility.json").read_bytes()
     for artifact in artifacts:
-        names = _files(artifact)
+        names, lock = _contents(artifact)
+        if lock != expected:
+            print(f"{artifact.name}: expected one byte-identical compatibility.json", file=sys.stderr)
+            failed = True
         package = [name for name in names if NAME in name and name.endswith(".py")]
         if not package:
             print("%s: no %s modules" % (artifact.name, NAME), file=sys.stderr)
