@@ -16,3 +16,16 @@ jobs:
       - run: python tools/run_host_tests.py
       - run: python -m build --outdir "$RUNNER_TEMP/artifacts"
       - run: python tools/check_package.py "$RUNNER_TEMP/artifacts"
+      - name: Read the installed pin outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m pip install --no-deps artifacts/*.whl
+          python -I - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import jittor_torchvision
+
+          lock = Path(os.environ["GITHUB_WORKSPACE"], "compatibility.json")
+          assert jittor_torchvision.compatibility() == json.loads(lock.read_bytes())
+          PY

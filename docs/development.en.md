@@ -10,4 +10,6 @@
 - [Verify the import path](upstream-guide.en.md) before collecting evidence.
   After a real run, update the case's device status and record the evidence in
   `support/results.json`.
-- Run `tools/run_host_tests.py` and `tools/check_package.py` before publishing.
+- During the wheel build, `setup.py` copies the root `compatibility.json` into the
+  package. Before publishing, run the host tests, build and package check in the
+  [testing guide](testing.en.md).

@@ -14,7 +14,8 @@
 | jittor-compat | 2.0.2 / `f0e862552` |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
-已通过 **10 项 host 契约与工具测试**（pin 自洽、任务/范围模型、文档生成、打包检查）；
+已通过 **10 项 host 测试**（pin 自洽、任务与范围模型、上游快照）。
+[打包检查](docs/testing.md)另行核对安装后的 wheel 能否读取完整的 `compatibility.json`。
 `support/tasks.json` 登记了 7 个**上游固定提交的官方示例**（路径见
 [功能与芯片支持](docs/support.md)）。设备侧状态与证据以[功能与芯片支持](docs/support.md)与[验证记录](docs/validation.md)为准：
 每条状态都绑定当前 pin 的执行记录，或写明阻塞原因；升级规则见[开发与维护](docs/development.md)。
