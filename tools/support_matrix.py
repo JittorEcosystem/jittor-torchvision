@@ -43,7 +43,7 @@ LABELS = {
         "not_applicable": "不适用",
         "intro": "先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。套件运行器在收集测试前核对 Jittor 和 compat 来源，只从本次 pytest 生成的 JUnit 报告读取节点。当前套件记录中的名称和测试路径须与 `support/upstream-suites.json` 一致。",
         "baseline": "当前集成固定使用 [%s %s](%s/tree/%s) 和 [Jittor %s](%s/tree/%s)。",
-        "legend": "通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示覆盖不完整或套件未通过。套件通过要求 pytest 退出码为 0，且适用节点无失败、错误或跳过。当前和历史任务通过所引用的官方测试记录也必须满足这些条件。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
+        "legend": "通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示覆盖不完整或套件未通过。套件通过要求至少执行一个适用节点，pytest 退出码为 0，且适用节点无失败、错误或跳过。当前和历史任务通过所引用的官方测试记录也必须满足这些条件。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
         "testing": "验收与复现方法",
         "selected_nodes": "%d 个选定测试节点",
         "example_run": "官方示例记录",
@@ -80,7 +80,7 @@ LABELS = {
         "not_applicable": "Not applicable",
         "intro": "Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details. The suite runner verifies Jittor and compat sources before collection and reads nodes only from the JUnit report produced by that pytest run. Current suite names and test paths must match `support/upstream-suites.json`.",
         "baseline": "This integration pins [%s %s](%s/tree/%s) and [Jittor %s](%s/tree/%s).",
-        "legend": "Passed applies to the recorded scope. Historical passes preserve earlier results and do not establish support for the current Jittor commit. Partially verified indicates incomplete coverage or an unsuccessful suite run. A suite pass requires pytest exit code 0 and no failures, errors or skips among applicable nodes. The same conditions apply to official tests cited for current and historical task passes. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
+        "legend": "Passed applies to the recorded scope. Historical passes preserve earlier results and do not establish support for the current Jittor commit. Partially verified indicates incomplete coverage or an unsuccessful suite run. A suite passes when pytest runs at least one applicable test, exits with code 0 and reports no failures, errors or skips among applicable tests. The same conditions apply to official tests cited for current and historical task passes. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
         "testing": "Acceptance and reproduction",
         "selected_nodes": "Selected test nodes (%d)",
         "example_run": "Official example run",
@@ -158,10 +158,15 @@ def check_framework(record, compat, run_id):
         raise ValueError("missing or mismatched framework_commit for " + run_id)
 
 
-def check_official_task_counts(record, run_id):
+def check_official_task_evidence(record, run_id):
     for field in ("failed", "errors", "skipped"):
         if record.get(field):
             raise ValueError(f"official task evidence has {field}={record[field]}: {run_id}")
+    nodes = record.get("nodes")
+    if not isinstance(nodes, list) or not nodes:
+        raise ValueError("official task evidence has no executed nodes: " + run_id)
+    if not all(isinstance(node, str) and node.strip() for node in nodes):
+        raise ValueError("official task nodes must be nonblank strings: " + run_id)
 
 
 def check_current_suite(record, compat, suites, run_id):
@@ -235,7 +240,7 @@ def check(scope, tasks, results, lock, compat, suites):
                 if not record or record.get("exit_code") != 0:
                     raise ValueError("pass needs a successful evidence record: " + case["id"] + "/" + device)
                 if run_id in results.get("official_runs", {}):
-                    check_official_task_counts(record, run_id)
+                    check_official_task_evidence(record, run_id)
                 if claim["status"] == "bounded_pass":
                     check_framework(record, compat, run_id)
     if set(tasks) != {case.get("example") for case in by_id.values()}:
@@ -290,9 +295,7 @@ def record_case(path, case_id, device, hardware, scope, results, lock, compat):
         raise ValueError("evidence backend/device differs from the claim")
     if data.get("exit_code") != 0:
         raise ValueError("task pass requires exit code 0")
-    check_official_task_counts(data, case_id + ":" + device)
-    if not data.get("nodes"):
-        raise ValueError("evidence has no executed nodes")
+    check_official_task_evidence(data, case_id + ":" + device)
     if data.get("upstream_commit") != lock["commit"]:
         raise ValueError("evidence used a different upstream commit")
     measured = data.get("hardware") or ""

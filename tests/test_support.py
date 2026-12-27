@@ -82,8 +82,10 @@ def test_task_pass_tracks_framework_revision(tmp_path, group, import_run, commit
     run_id = ("example:" if group == "example_runs" else "") + case["id"] + ":cuda"
     case["backends"]["cuda"] = {"status": "bounded_pass", "run_id": run_id, "scope": "fixture"}
     record = {"kind": "example", "backend": "jittor", "device": "cuda", "hardware": "fixture",
-              "exit_code": 0, "nodes": ["test"], "upstream_commit": lock["commit"],
+              "exit_code": 0, "upstream_commit": lock["commit"],
               "upstream_path": case["example"], "suite": "fixture"}
+    if group == "official_runs":
+        record["nodes"] = ["test"]
     runs = results.setdefault(group, {})
     runs[run_id] = record
     path = tmp_path / "run.json"
@@ -119,8 +121,14 @@ def test_task_pass_tracks_framework_revision(tmp_path, group, import_run, commit
 
 
 @pytest.mark.parametrize("stage", ["import", "bounded_pass", "historical_pass"])
-@pytest.mark.parametrize("count", ["failed", "errors", "skipped"])
-def test_official_task_rejects_unsuccessful_pytest_runs(tmp_path, stage, count):
+@pytest.mark.parametrize("field,value", [
+    ("failed", 1), ("errors", 1), ("skipped", 1),
+    pytest.param("nodes", None, id="missing-nodes"),
+    pytest.param("nodes", [], id="empty-nodes"),
+    pytest.param("nodes", "test", id="not-a-list"),
+    pytest.param("nodes", [" "], id="blank-node"),
+])
+def test_official_task_rejects_invalid_evidence(tmp_path, stage, field, value):
     inputs = matrix.load()
     scope, _, results, lock, compat, _ = inputs
     case = scope["cases"][0]
@@ -130,9 +138,14 @@ def test_official_task_rejects_unsuccessful_pytest_runs(tmp_path, stage, count):
               "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"]}
     path = tmp_path / "run.json"
     args = (path, case["id"], "cpu", None, scope, results, lock, compat)
+    invalid = record.copy()
+    if value is None:
+        del invalid[field]
+    else:
+        invalid[field] = value
     if stage == "import":
-        path.write_text(json.dumps({**record, count: 1}))
-        with pytest.raises(ValueError, match=count):
+        path.write_text(json.dumps(invalid))
+        with pytest.raises(ValueError, match=field):
             matrix.record_case(*args)
         assert case["backends"]["cpu"] == {"status": "unverified"}
         return
@@ -143,8 +156,8 @@ def test_official_task_rejects_unsuccessful_pytest_runs(tmp_path, stage, count):
     assert claim["status"] == "bounded_pass"
     claim["status"] = stage
     matrix.check(*inputs)
-    results["official_runs"][claim["run_id"]][count] = 1
-    with pytest.raises(ValueError, match=count):
+    results["official_runs"][claim["run_id"]] = invalid
+    with pytest.raises(ValueError, match=field):
         matrix.check(*inputs)
 
 

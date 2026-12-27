@@ -45,7 +45,8 @@ Runs with errors or a nonzero exit remain partially verified and cannot be archi
 
 For unavailable hardware, mark the task as `historical_pass` in `support/scope.json`
 and keep its original `run_id` and scope. For each linked official test run, verify that
-pytest exited with code 0 and that applicable nodes had no failures, errors or skips.
+`nodes` lists at least one executed test and pytest exited with code 0. Check that
+applicable tests had no failures, errors or skips.
 Never infer a missing commit.
 Importing a successful rerun can move a historical pass directly to `bounded_pass`.
 Regenerate both languages with `python tools/support_matrix.py`, then run

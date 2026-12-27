@@ -19,7 +19,8 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
    points on the [support page](support.en.md));
 4. Run the [upstream tests](upstream-guide.en.md) and keep the JSON and JUnit XML from the same run.
    Before importing a suite, check its name and test paths against `support/upstream-suites.json`.
-   Before using official tests as task evidence, check that `exit_code`, `failed`, `errors` and `skipped` are all zero in the JSON.
+   Before using official tests as task evidence, check that the JSON lists at least one executed test
+   in `nodes` and that `exit_code`, `failed`, `errors` and `skipped` are all zero.
    Follow the [development guide](development.en.md)
    to record the Jittor commit, environment, device count and result.
 
