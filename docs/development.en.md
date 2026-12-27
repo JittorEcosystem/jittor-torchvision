@@ -2,8 +2,9 @@
 
 - No upstream code is modified or copied here: examples are registered as path plus entry
   point and run inside the upstream checkout.
-- Change the pin in `compatibility.json`, `jittor_torchvision/pins.py` and `upstream/lock.json`
-  together, or the host contract fails.
+- Keep `compatibility.json` and `jittor_torchvision/pins.py` in sync. For a Jittor-only
+  upgrade, verify and retain the torchvision commit, version and snapshot hashes
+  in `upstream/lock.json`.
 - When changing the framework source, update both dependency URLs in `pyproject.toml`
   using `framework_source.repository` and the full `commit`. Verify that the archive
   downloads and contains `jittor` at the root and `jittor-compat` in `compat/`.
@@ -40,6 +41,10 @@ When test paths change, rerun the affected suites. Keep historical selections as
 
 Rerun all previously passing suites and tasks on available hardware with the new
 framework commit. Verify that they still pass before merging the pin change.
+
+Before importing a new suite, enter the measured `device_count` from the logs as a
+positive integer in a copy of the report. Keep the original JSON and XML together.
+Older suite records without a count show “unrecorded” on the validation page.
 
 In `support/results.json`, move each earlier passing suite record unchanged from
 `suites` to `historical_suites` under a unique `<suite>:<device>@<full old Jittor SHA>`

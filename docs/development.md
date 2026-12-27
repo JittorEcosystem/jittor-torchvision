@@ -1,8 +1,8 @@
 # 开发与维护
 
 - 本仓不修改上游，也不复制上游示例：示例以路径 + 入口的形式登记，运行在上游 checkout 里。
-- 改 pin 时同时改 `compatibility.json`、`jittor_torchvision/pins.py` 与 `upstream/lock.json`，
-  否则主机契约失败。
+- 保持 `compatibility.json` 和 `jittor_torchvision/pins.py` 一致。仅更换 Jittor 提交时，
+  核对 `upstream/lock.json` 中的 torchvision 提交、版本和快照摘要，保留原有锁定值。
 - 更换框架来源时，同步更新 `pyproject.toml` 中两条依赖 URL，使用 `framework_source.repository`
   和完整的 `commit`。确认归档可下载，根目录包含 `jittor`，`compat/` 包含 `jittor-compat`。
 - 新增任务 = 在 `upstream/lock.json` 的 `examples` 里登记上游路径，在
@@ -30,6 +30,9 @@ Jittor 完整提交和设备数。导入任务证据时，`--record` 和 `--reco
 历史记录保留当时的选择，无需按当前声明补填或修改。
 
 更换框架提交前，先在新提交上复验本地可测的所有已通过套件和任务，确认通过后再合并。
+
+导入新套件前，按日志在报告副本中填写实际使用的设备数 `device_count`（正整数）。
+保留原始 JSON 和 XML。历史套件缺少设备数时，验证页显示“未记录”。
 
 在 `support/results.json` 中，将原先通过的套件记录从 `suites` 原样移到
 `historical_suites`，使用唯一键 `<套件>:<设备>@<原 Jittor 完整提交>`。

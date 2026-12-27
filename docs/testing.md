@@ -7,7 +7,7 @@ python tools/run_host_tests.py           # pin、任务/范围模型与上游示
 python -m build                          # 先构建 sdist，再从 sdist 构建 wheel
 python tools/check_package.py            # 核对 dist/ 中的产物
 python tools/support_matrix.py --check   # 核对套件及任务的框架提交、生成页面和上游快照
-JT_BACKEND_FALLBACK=error python tools/run_upstream_tests.py --suite smoke --device cpu --evidence "$STATE/smoke.json"
+JT_USE_CUDA=0 JT_BACKEND_FALLBACK=error python tools/run_upstream_tests.py --suite smoke --device cpu --evidence "$STATE/smoke.json"
 ```
 
 在环境中选定一张 GPU 后，另存 CUDA 运行报告。

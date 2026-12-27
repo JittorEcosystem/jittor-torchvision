@@ -56,7 +56,7 @@ LABELS = {
         "entry": "入口",
         "evidence": "运行记录见 [support/results.json](../support/results.json) 中的 `%s`（torchvision %s，Jittor 提交%s，设备数 %s）。",
         "suites": "官方套件",
-        "suite_line": "- `%s` · %s · 采集 %d、通过 %d、失败 %d、错误 %d、跳过 %d，pytest 退出码 %s，硬件 %s，torchvision `%s`，Jittor `%s`",
+        "suite_line": "- `%s` · %s · 采集 %d、通过 %d、失败 %d、错误 %d、跳过 %d，pytest 退出码 %s，硬件 %s，设备数 %s，torchvision `%s`，Jittor `%s`",
         "suite_fail": "  失败节点：%s",
         "no_suite": "尚无官方套件记录",
         "runtime_patch": "  运行时：`%s`（固定的 2.0.2 构建加上所列提交的兼容修复）",
@@ -93,7 +93,7 @@ LABELS = {
         "entry": "Entry",
         "evidence": "See `%s` in [support/results.json](../support/results.json) (torchvision %s, Jittor commit %s, device count %s).",
         "suites": "Official suites",
-        "suite_line": "- `%s` · %s · %d collected, %d passed, %d failed, %d errors, %d skipped, pytest exit code %s on %s, torchvision `%s`, Jittor `%s`",
+        "suite_line": "- `%s` · %s · %d collected, %d passed, %d failed, %d errors, %d skipped, pytest exit code %s on %s, device count %s, torchvision `%s`, Jittor `%s`",
         "suite_fail": "  failing nodes: %s",
         "no_suite": "No official suite recorded yet",
         "runtime_patch": "  runtime: `%s` (the pinned 2.0.2 build plus the listed compatibility fixes)",
@@ -255,6 +255,8 @@ def check(scope, tasks, results, lock, compat, suites):
                 raise ValueError("suite " + name + " names a file outside the snapshot: " + rel)
     for group in ("suites", "historical_suites"):
         for run_id, record in results.get(group, {}).items():
+            if "device_count" in record:
+                check_device_count(record, run_id)
             if record.get("device") not in DEVICES:
                 raise ValueError("suite record has an invalid device: " + run_id)
             if record.get("upstream_commit") != lock["commit"]:
@@ -466,6 +468,7 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
                                                 record.get("errors", 0), record.get("skipped", 0),
                                                 record.get("exit_code", "—"),
                                                 "%s%s" % (record.get("hardware"), " (" + str(record["hardware_source"]) + ")" if record.get("hardware_source") else ""),
+                                                record.get("device_count", words["unrecorded"]),
                                                 record["upstream_commit"][:12], record["framework_commit"]))
             if record.get("runtime_patch"):
                 lines.append(words["runtime_patch"] % record["runtime_patch"])

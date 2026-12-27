@@ -12,8 +12,8 @@ modifies no upstream code.
 | Component | Pinned version |
 |---|---|
 | torchvision | v0.29.2 / `42603011` |
-| Jittor core | 2.0.2 / `f0e862552` |
-| jittor-compat | 2.0.2 / `f0e862552` |
+| Jittor core | 2.0.0 / `891c51320fe9` |
+| jittor-compat | 2.0.0 / `891c51320fe9` |
 | This adapter | 2.0.0.dev1 (development) |
 
 **121 host tests** pass, covering pins, task scope, unique task run IDs, evidence revisions,
