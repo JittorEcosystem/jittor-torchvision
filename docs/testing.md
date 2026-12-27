@@ -67,6 +67,9 @@ exit 1, 2 collected, 1 passed, 0 failed, 1 error, 0 skipped
 `--check` 也会检查当前和历史通过任务引用的 `official_runs` 记录。
 用 `--record-example` 导入的独立示例无需提供 `backend`、`nodes` 或 pytest 统计字段。
 
+在 `support/results.json` 中，同一个任务运行 ID 不能同时出现在 `official_runs` 和 `example_runs` 中。
+即使没有任务引用该 ID，`--check` 和页面生成也会报错并指出重复的 ID。
+
 ## 打包与支持状态
 
 打包检查将 sdist 根目录和 wheel 包内的 `compatibility.json` 与仓库根目录的原件逐字节比对。

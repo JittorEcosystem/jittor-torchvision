@@ -68,3 +68,4 @@ Record suites and [example tasks](development.en.md) separately. Check each task
 device and upstream example path. Verify the full Jittor commit from the checkout
 or build record used for the run. Check the run logs for the
 number of devices used and enter it as `device_count` in the task JSON.
+When recording tasks, use distinct run IDs for official tests and standalone examples.

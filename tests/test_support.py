@@ -207,6 +207,34 @@ def test_official_task_rejects_invalid_evidence(tmp_path, stage, field, value):
         matrix.check(*inputs)
 
 
+@pytest.mark.parametrize("duplicate", ["fixture:cpu", "unreferenced"])
+def test_task_run_ids_are_unique_across_evidence_groups(duplicate):
+    inputs = matrix.load()
+    scope, tasks, results, lock, compat, _ = inputs
+    case = scope["cases"][0]
+    record = {"exit_code": 0, "hardware": "fixture", "device_count": 1,
+              "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"]}
+    official = dict(record, device="cpu", backend="jittor", suite=case["example"], nodes=["test"])
+    example = dict(record, device="cuda", kind="example", upstream_path=case["example"])
+    results.setdefault("official_runs", {})["fixture:cpu"] = official
+    results.setdefault("example_runs", {})["example:fixture:cuda"] = example
+    case["backends"]["cpu"] = {"status": "historical_pass", "run_id": "fixture:cpu", "scope": "test"}
+    case["backends"]["cuda"] = {"status": "bounded_pass", "run_id": "example:fixture:cuda", "scope": "test"}
+    matrix.check(*inputs)
+    for lang, words in matrix.LABELS.items():
+        title = tasks[case["example"]][lang]
+        page = matrix.support_page(*inputs, lang)
+        row = next(line for line in page.splitlines() if line.startswith(f"| [{title}]"))
+        cpu, cuda = row.split("|")[2:4]
+        assert words["official_run"] in cpu
+        assert words["example_run"] in cuda
+
+    results["official_runs"][duplicate] = official
+    results["example_runs"][duplicate] = example
+    with pytest.raises(ValueError, match="duplicate task run ID: " + duplicate):
+        matrix.check(*inputs)
+
+
 @pytest.mark.parametrize("import_run", [matrix.record_case, matrix.record_example])
 @pytest.mark.parametrize("status", ["bounded_pass", "historical_pass"])
 @pytest.mark.parametrize("swap", ["device", "task"])
