@@ -28,6 +28,9 @@ Compare the nodes with the matching `.junit.xml` file. If the runner produced no
 evidence, do not import the previous JSON as a rerun. Keep older records intact
 without backfilling sources.
 
+Use `<suite>:<device>` as the key for current suite records. When test paths
+change, rerun the affected suites. Keep historical selections as recorded.
+
 Rerun all previously passing suites and tasks on available hardware with the new
 framework commit. Verify that they still pass before merging the pin change.
 

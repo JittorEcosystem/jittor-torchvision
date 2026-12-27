@@ -34,6 +34,12 @@ If the new XML is missing or cannot be parsed, the runner reports an error and
 leaves both previous files intact. It saves complete reports for diagnosis even
 when pytest exits with a nonzero code.
 
+Both `--record-suite` and `--check` validate current suite records. The JSON field
+`suite` must name a suite in `support/upstream-suites.json`. The `suites` mapping
+must contain only that suite and its exact list of paths in the declared order.
+For example, a `smoke` run selects `test/test_architecture_ops.py` and cannot
+be recorded as `models`.
+
 ## Suite pass criteria
 
 Each run needs at least one applicable node, pytest `exit_code` 0 and no failures,

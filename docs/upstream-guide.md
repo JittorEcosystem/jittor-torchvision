@@ -6,7 +6,7 @@
 - `upstream/lock.json` 固定来源并记录示例清单（路径、类型与入口），
   `support/tasks.json` 就是这份清单的任务视图；
 - `upstream/snapshot/` 是选定官方测试与许可证的逐字快照，`upstream/lock.json` 记录每个文件的 SHA-256；
-- `support/upstream-suites.json` 记录从快照选出的可执行套件；运行用 `tools/run_upstream_tests.py`；
+- `support/upstream-suites.json` 列出套件名和快照中的测试路径。运行 `tools/run_upstream_tests.py` 时用 `--suite` 指定其中一个名称。
 - 任何失败都在本仓的记录里标成上游问题，不在本仓绕过。
 
 ## 检出锁定的源码

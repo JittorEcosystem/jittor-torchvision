@@ -147,17 +147,64 @@ def test_official_task_rejects_pytest_errors(tmp_path, stage):
         matrix.check(*inputs)
 
 
+def suite_record(lock, compat, suites, name="smoke"):
+    return {"backend": "jittor", "suite": name, "device": "cpu", "hardware": "fixture",
+            "suites": {name: suites["suites"][name]}, "nodes": ["test"], "exit_code": 0,
+            "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"]}
+
+
+@pytest.mark.parametrize("name,selection", [
+    ("unknown", {"unknown": ["test/test_architecture_ops.py"]}),
+    ("models", {"smoke": ["test/test_architecture_ops.py"]}),
+    ("models", {"models": ["test/test_architecture_ops.py"]}),
+    ("smoke", None),
+    ("smoke", {"smoke": ["test/test_architecture_ops.py"], "models": ["test/test_models.py"]}),
+], ids=["unknown", "relabeled", "wrong-path", "missing", "extra-suite"])
+def test_current_suite_requires_declared_selection(tmp_path, name, selection):
+    inputs = matrix.load()
+    _, _, results, lock, compat, suites = inputs
+    record = suite_record(lock, compat, suites)
+    record["suite"] = name
+    if selection is None:
+        del record["suites"]
+    else:
+        record["suites"] = selection
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(record))
+    results["suites"] = {}
+    with pytest.raises(ValueError, match="suite"):
+        matrix.record_suite(path, "cpu", None, results, lock, compat, suites)
+    assert not results["suites"]
+    results["suites"][name + ":cpu"] = record
+    with pytest.raises(ValueError, match="suite"):
+        matrix.check(*inputs)
+
+
+def test_current_suite_key_matches_selection(tmp_path):
+    inputs = matrix.load()
+    _, _, results, lock, compat, suites = inputs
+    record = suite_record(lock, compat, suites, "models")
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(record))
+    matrix.record_suite(path, "cpu", None, results, lock, compat, suites)
+    matrix.check(*inputs)
+    results["suites"]["smoke:cpu"] = results["suites"].pop("models:cpu")
+    with pytest.raises(ValueError, match="suite record key"):
+        matrix.check(*inputs)
+
+
 @pytest.mark.parametrize("commit", [None, "a" * 40], ids=["missing", "stale"])
 def test_current_suite_requires_pinned_framework(tmp_path, commit):
     inputs = matrix.load()
-    _, _, results, lock, compat, _ = inputs
-    record = {"backend": "jittor", "suite": "smoke", "device": "cpu", "hardware": "fixture",
-              "nodes": ["test"], "upstream_commit": lock["commit"], "exit_code": 0}
+    _, _, results, lock, compat, suites = inputs
+    record = suite_record(lock, compat, suites)
     if commit:
         record["framework_commit"] = commit
+    else:
+        del record["framework_commit"]
     path = tmp_path / "run.json"
     path.write_text(json.dumps(record))
-    args = (path, "cpu", None, results, lock, compat)
+    args = (path, "cpu", None, results, lock, compat, suites)
     with pytest.raises(ValueError, match="framework_commit"):
         matrix.record_suite(*args)
     results.setdefault("suites", {})["smoke:cpu"] = record
@@ -181,15 +228,14 @@ def test_current_suite_requires_pinned_framework(tmp_path, commit):
 ])
 def test_current_suite_outcome(tmp_path, outcome, status):
     inputs = matrix.load()
-    _, _, results, lock, compat, _ = inputs
-    record = {"backend": "jittor", "suite": "smoke", "device": "cpu", "hardware": "fixture",
-              "nodes": ["test"], "collected": 1, "passed": 1, "errors": 0,
-              "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"],
-              **outcome}
+    _, _, results, lock, compat, suites = inputs
+    record = suite_record(lock, compat, suites)
+    del record["exit_code"]
+    record.update({"collected": 1, "passed": 1, "errors": 0, **outcome})
     results["suites"] = {}
     path = tmp_path / "run.json"
     path.write_text(json.dumps(record))
-    matrix.record_suite(path, "cpu", None, results, lock, compat)
+    matrix.record_suite(path, "cpu", None, results, lock, compat, suites)
     matrix.check(*inputs)
     assert results["suites"]["smoke:cpu"] == record
     for lang in ("zh", "en"):
@@ -206,7 +252,7 @@ def test_current_suite_outcome(tmp_path, outcome, status):
 
 def test_suite_history_survives_repin_and_rerun(tmp_path):
     inputs = matrix.load()
-    scope, _, results, lock, compat, _ = inputs
+    scope, _, results, lock, compat, suites = inputs
     old = compat["framework_source"]["commit"]
     record = {"backend": "jittor", "suite": "smoke", "device": "ascend", "hardware": "fixture",
               "nodes": ["one", "two"], "passed": 2, "exit_code": 0,
@@ -229,9 +275,10 @@ def test_suite_history_survives_repin_and_rerun(tmp_path):
         assert label in line and old in line and lock["commit"][:12] in line
 
     path = tmp_path / "run.json"
-    current = dict(record, framework_commit=new, nodes=["new"], passed=1)
+    current = dict(record, framework_commit=new, nodes=["new"], passed=1,
+                   suites={"smoke": suites["suites"]["smoke"]})
     path.write_text(json.dumps(current))
-    matrix.record_suite(path, "ascend", None, results, lock, compat)
+    matrix.record_suite(path, "ascend", None, results, lock, compat, suites)
     matrix.check(*inputs)
     assert results["historical_suites"]["smoke:ascend@" + old] == record
     for lang in ("zh", "en"):
