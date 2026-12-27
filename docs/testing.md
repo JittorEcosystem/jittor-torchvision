@@ -6,7 +6,7 @@
 python tools/run_host_tests.py           # pin、任务/范围模型与上游示例清单（pytest）
 python -m build                          # 先构建 sdist，再从 sdist 构建 wheel
 python tools/check_package.py            # 核对 dist/ 中的产物
-python tools/support_matrix.py --check   # 支持页/验证页与上游快照是否一致
+python tools/support_matrix.py --check   # 核对任务证据的框架提交、生成页面和上游快照
 python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 ```
 
@@ -18,5 +18,5 @@ CI 还会在仓库外用 `--no-deps` 安装 wheel，用 `python -I` 核对
 `jittor_torchvision.compatibility()` 返回的完整内容。
 
 主机契约涵盖 pin、打包、任务与范围模型和上游示例清单，无法证明设备支持。
-设备结论按[开发与维护](development.md)的验收等级记录到
-[验证记录](validation.md)。
+`--check` 会拒绝缺少 `framework_commit` 或提交与当前 pin 不符的 `bounded_pass` 任务。
+[验证记录](validation.md)中的“通过（历史记录）”仅表示当次运行成功。复验流程见[开发与维护](development.md)。
