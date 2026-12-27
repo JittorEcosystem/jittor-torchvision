@@ -18,7 +18,8 @@ Jittor 完整提交和设备数。导入任务证据时，`--record` 和 `--reco
 新记录的 ID 含提交，旧记录保留在 `support/results.json`。
 
 导入新套件证据前，核对[运行器](testing.md)写入的 `framework_sources` 中两项来源和
-`framework_commit`。保留原始记录，勿为旧运行补填来源。
+`framework_commit`。将节点与同次生成的 `.junit.xml` 文件比对。若运行器未生成新证据，
+请勿把原有 JSON 当作本次结果导入。保留原始记录，勿为旧运行补填来源。
 
 更换框架提交前，先在新提交上复验本地可测的所有已通过套件和任务，确认通过后再合并。
 

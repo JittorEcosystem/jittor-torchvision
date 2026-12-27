@@ -2,7 +2,7 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details. New suite runs verify Jittor and compat sources before test collection.
+Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details. The suite runner verifies Jittor and compat sources before collection and reads nodes only from the JUnit report produced by that pytest run.
 
 This integration pins [torchvision v0.29.2](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) and [Jittor 2.0.2](https://github.com/uyzhang/jittor/tree/f0e8625527aa39b62280ba936ada1c791ac2158d).
 

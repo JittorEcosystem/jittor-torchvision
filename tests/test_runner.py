@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 import shutil
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -54,6 +55,43 @@ def test_pinned_suite(suite):
     assert sources["jittor"]["url"].endswith("/" + pin["commit"])
     assert sources["jittor"]["subdirectory"] is None
     assert sources["jittor-compat"] == dict(sources["jittor"], subdirectory="compat")
+
+
+def test_suite_rerun_replaces_both_reports(suite, monkeypatch):
+    _, _, evidence = suite
+    monkeypatch.chdir(evidence.parent)
+    sidecar = evidence.with_suffix(".json.junit.xml")
+    for name in ("test_first", "test_second"):
+        (runner.ROOT / "upstream/snapshot/test_probe.py").write_text(f"def {name}(): pass\n")
+        assert runner.main(["--evidence", evidence.name]) == 0
+        assert json.loads(evidence.read_text())["nodes"] == [f"test_probe::{name}"]
+        assert [case.get("name") for case in ET.parse(sidecar).iter("testcase")] == [name]
+
+
+@pytest.mark.parametrize("problem", ["--junitxml", "--junit-xml", "missing", "truncated"])
+def test_no_fresh_junit_preserves_previous_evidence(suite, problem, capfd):
+    _, _, evidence = suite
+    sidecar = evidence.with_suffix(".json.junit.xml")
+    evidence.write_text("previous")
+    previous = '<testsuite><testcase classname="other" name="old_node"/></testsuite>'
+    sidecar.write_text(previous)
+    args = ["--evidence", str(evidence)]
+    snapshot = runner.ROOT / "upstream/snapshot"
+    if problem == "missing":
+        # Exit the child successfully after runtime verification but before session finish.
+        (snapshot / "test_probe.py").write_text("import os\ndef test_probe(): os._exit(0)\n")
+    elif problem == "truncated":
+        (snapshot / "conftest.py").write_text(
+            "from pathlib import Path\ndef pytest_unconfigure(config):\n"
+            "    Path(config.option.xmlpath).write_text('<testsuite>')\n"
+        )
+    else:
+        args.append(f"--pytest-arg={problem}={evidence.parent / 'other.xml'}")
+    with pytest.raises(SystemExit, match="2"):
+        runner.main(args)
+    assert "JUnit" in capfd.readouterr().err
+    assert evidence.read_text() == "previous"
+    assert sidecar.read_text() == previous
 
 
 @pytest.mark.parametrize("problem", [

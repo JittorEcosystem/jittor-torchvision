@@ -13,7 +13,8 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
 2. 按[上游指南](upstream-guide.md)检出 `4260301135e34180d865426765487113f84e7707`，确认 Python 从该目录导入 `torchvision`。
 3. 先用 `python examples/minimal.py` 确认接入；再在上游 checkout 内按示例自身文档
    运行官方示例（任务与入口见[功能与芯片支持](support.md)）；
-4. 运行[上游测试](upstream-guide.md)，按[开发指南](development.md)记录 Jittor 提交、环境、设备数与结果。
+4. 运行[上游测试](upstream-guide.md)，将本次生成的 JSON 与 JUnit XML 一起保存。
+   按[开发指南](development.md)记录 Jittor 提交、环境、设备数与结果。
 
 原因：transforms（resize/interpolate）、算子（NMS、roi_align）是被上层到处隐式依赖的兼容面。
 

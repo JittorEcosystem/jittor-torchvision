@@ -20,6 +20,13 @@ python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 来源缺失或不符时，运行器报错并保留已有 JSON。请在干净环境中用 pip 安装集成 wheel
 及其依赖。仅有相同版本号的本地 wheel 或可编辑安装无法提供所需的归档记录。
 
+## 套件报告
+
+上面的命令将证据写入 `smoke.json`，并将同次运行的 JUnit 报告保存为 `smoke.json.junit.xml`。
+每次调用都在独立的临时目录中收集运行时来源和 XML。运行器拒绝通过 `--pytest-arg`
+传入 `--junitxml` 或 `--junit-xml`。如果本次 XML 缺失或无法解析，运行器报错，
+原有 JSON 和 XML 保持不变。即使 pytest 返回非零退出码，完整的报告仍会保存以供排查。
+
 ## 套件通过条件
 
 每次运行须有至少一个适用节点，pytest 的 `exit_code` 必须为 0，且适用节点无失败、错误或跳过。

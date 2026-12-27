@@ -25,6 +25,15 @@ Use pip to install the integration wheel with dependencies in a clean environmen
 Local framework wheels and editable installs lack the required archive records
 even when their versions match.
 
+## Suite reports
+
+The command above writes `smoke.json` and the matching `smoke.json.junit.xml`.
+Each invocation collects runtime sources and XML in its own temporary directory.
+The runner rejects `--junitxml` and `--junit-xml` passed through `--pytest-arg`.
+If the new XML is missing or cannot be parsed, the runner reports an error and
+leaves both previous files intact. It saves complete reports for diagnosis even
+when pytest exits with a nonzero code.
+
 ## Suite pass criteria
 
 Each run needs at least one applicable node, pytest `exit_code` 0 and no failures,
