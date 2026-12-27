@@ -209,6 +209,32 @@ def suite_record(lock, compat, suites, name="smoke"):
             "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"]}
 
 
+@pytest.mark.parametrize("nodes", [None, [], "test", ["test", " \t"], ["test", 1]],
+                         ids=["missing", "empty", "string", "blank-id", "non-string-id"])
+def test_suite_rejects_invalid_nodes(tmp_path, nodes):
+    inputs = matrix.load()
+    _, _, results, lock, compat, suites = inputs
+    record = suite_record(lock, compat, suites)
+    if nodes is None:
+        del record["nodes"]
+    else:
+        record["nodes"] = nodes
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(record))
+    results["suites"] = {}
+    with pytest.raises(ValueError, match="nodes"):
+        matrix.record_suite(path, "cpu", None, results, lock, compat, suites)
+    assert not results["suites"]
+    assert not matrix.suite_ok(record)
+    results["suites"]["smoke:cpu"] = record
+    with pytest.raises(ValueError, match="nodes"):
+        matrix.check(*inputs)
+    results["suites"].clear()
+    results["historical_suites"] = {"smoke:cpu@" + record["framework_commit"]: record}
+    with pytest.raises(ValueError, match="historical"):
+        matrix.check(*inputs)
+
+
 @pytest.mark.parametrize("backend", [None, "torch"], ids=["missing", "torch"])
 @pytest.mark.parametrize("exit_code", [0, 1], ids=["passing", "partial"])
 def test_current_suite_requires_jittor_backend(tmp_path, backend, exit_code):

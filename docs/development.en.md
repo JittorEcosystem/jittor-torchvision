@@ -27,7 +27,8 @@ from the hardware model or visible devices.
 
 Before importing new suite evidence, review both entries in `framework_sources`
 and the `framework_commit` written by the [runner](testing.en.md).
-Compare the nodes with the matching `.junit.xml` file. If the runner produced no new
+Check that `nodes` is a nonempty list and each ID is a nonblank string matching
+the `.junit.xml` file from the same run. If the runner produced no new
 evidence, do not import the previous JSON as a rerun. Keep older records intact
 without backfilling sources.
 
