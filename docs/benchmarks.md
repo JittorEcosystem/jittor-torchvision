@@ -7,6 +7,7 @@
 测速前，在 Jittor 环境中[核对导入来源](upstream-guide.md)，在原生环境中独立确认源码版本。
 两侧使用同一上游版本与 commit、同一输入、同一 dtype 与 seed，预热后取稳态中位数。
 原生参考在独立环境里用相同配置测量。记录实测的 Jittor 提交、卡型与设备数。
+对拍双方须使用相同的物理设备。若将运行结果用于任务验收，按实际使用的设备数填写 `device_count`。
 [套件运行器](testing.md)生成的 JSON 和 JUnit XML 只记录该次 pytest 运行。
 引用 Jittor 套件结果时，确认 `backend` 为 `jittor`，并注明 JSON 中的套件名和选定测试路径。
 若用该记录说明任务已通过，先确认 `nodes` 列出了已执行的测试，pytest 退出码为 0，且适用节点无失败、错误或跳过。

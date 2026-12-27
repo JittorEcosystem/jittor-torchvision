@@ -10,6 +10,8 @@ and independently confirm the source revision in the native environment.
 Use the same upstream version and commit, input, dtype and seed. Report the steady-state
 median after warmup. Measure the native reference in an independent environment with
 the same configuration. Record the tested Jittor commit, chip model and device count.
+Run both sides on the same physical devices. For task acceptance, set `device_count`
+to the number of devices used.
 The [suite runner](testing.en.md) records a single pytest run in JSON and JUnit XML.
 When citing Jittor suite results, confirm that `backend` is `jittor` and include
 the suite name and selected test paths from the JSON.
