@@ -10,8 +10,9 @@ and independently confirm the source revision in the native environment.
 Use the same upstream version and commit, input, dtype and seed. Report the steady-state
 median after warmup. Measure the native reference in an independent environment with
 the same configuration. Record the tested Jittor commit, chip model and device count.
-Historical passes provide no timing data for the current pin. The Jittor side must run
-without fallback and with outputs on the claimed device.
+Suite passes cover only the selected test nodes. Measure latency and throughput
+separately on the current pin. The Jittor side must run without fallback and with
+outputs on the claimed device.
 
 | Task | Workload | Jittor median | Native median | Ratio |
 |---|---|---|---|---|

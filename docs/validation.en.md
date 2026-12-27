@@ -10,18 +10,18 @@ Sections follow the order in the support table. Each section records device stat
 
 ## Upstream unit tests
 
-Recorded host: 14 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
+Recorded host: 17 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
 
 | Device | Result |
 | --- | --- |
 | CPU | Unverified |
 | NVIDIA / CUDA | Unverified |
 | AMD / ROCm | Unverified |
-| Ascend | Passed |
+| Ascend | Passed · Jittor `f0e8625527aa` |
 
 **Official suites / Ascend**
 
-- `smoke`: 2 collected, 2 passed, 0 failed, 0 skipped; hardware Ascend 910B3 (probe); commit `4260301135e3`
+- `smoke` · Passed · 2 collected, 2 passed, 0 failed, 0 skipped on Ascend 910B3 (probe), torchvision `4260301135e3`, Jittor `f0e8625527aa39b62280ba936ada1c791ac2158d`
 
 <a id="classification"></a>
 

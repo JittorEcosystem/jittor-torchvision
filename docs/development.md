@@ -10,14 +10,23 @@
 - 构建 wheel 时，`setup.py` 会将根目录的 `compatibility.json` 复制到包内。
   发布前按[测试指南](testing.md)运行主机测试、构建和打包检查。
 
-## 任务证据与框架升级
+## 框架升级时如何保留套件和任务证据
 
 [核对导入来源](upstream-guide.md)后，在固定的上游源码和权重上实测，记录实际使用的
 Jittor 完整提交和设备数。导入任务证据时，`--record` 和 `--record-example` 都要求
 `framework_commit` 与 `compatibility.json` 的 `framework_source.commit` 一致。
 新记录的 ID 含提交，旧记录保留在 `support/results.json`。
 
-更换框架提交前，先复验本地可测的所有已通过任务。缺少相应硬件时，在
+更换框架提交前，先在新提交上复验本地可测的所有已通过套件和任务，确认通过后再合并。
+
+在 `support/results.json` 中，将原先通过的套件记录从 `suites` 原样移到
+`historical_suites`，使用唯一键 `<套件>:<设备>@<原 Jittor 完整提交>`。
+即使暂时缺少硬件，历史通过和原提交仍会显示。复验后，将 `JITTOR_DEVICE` 设为实测后端，使用
+`python tools/support_matrix.py --record-suite "$STATE/smoke.json" --device "$JITTOR_DEVICE"`
+导入已核对的当前套件记录。导入要求 `framework_commit` 匹配当前 pin，
+并拒绝覆盖其他提交的记录。
+
+任务缺少相应硬件时，在
 `support/scope.json` 中将对应任务标为 `historical_pass`，保留原 `run_id` 和验证范围。
 旧记录缺少提交时不得推测补填。复验通过后可直接导入新记录，恢复为 `bounded_pass`。
 运行 `python tools/support_matrix.py` 重新生成中英文页面，再执行 `python tools/support_matrix.py --check`。

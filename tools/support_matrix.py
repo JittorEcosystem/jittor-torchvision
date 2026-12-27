@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -55,7 +56,7 @@ LABELS = {
         "entry": "入口",
         "evidence": "运行记录见 [support/results.json](../support/results.json) 中的 `%s`（Jittor 提交%s）。",
         "suites": "官方套件",
-        "suite_line": "- `%s`：采集 %d、通过 %d、失败 %d、跳过 %d；硬件 %s；commit `%s`",
+        "suite_line": "- `%s` · %s · 采集 %d、通过 %d、失败 %d、跳过 %d，硬件 %s，torchvision `%s`，Jittor `%s`",
         "suite_fail": "  失败节点：%s",
         "no_suite": "尚无官方套件记录",
         "runtime_patch": "  运行时：`%s`（固定的 2.0.2 构建加上所列提交的兼容修复）",
@@ -81,7 +82,7 @@ LABELS = {
         "baseline": "This integration pins [%s %s](%s/tree/%s) and [Jittor %s](%s/tree/%s).",
         "legend": "Passed applies to the recorded scope. Historical passes preserve earlier results and do not establish support for the current Jittor commit. Partially verified indicates incomplete coverage. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
         "testing": "Acceptance and reproduction",
-        "selected_nodes": "%d selected test nodes",
+        "selected_nodes": "Selected test nodes (%d)",
         "example_run": "Official example run",
         "official_run": "Selected test run",
         "val_intro": "Sections follow the order in the support table. Each section records device status, validation scope, run evidence and blockers.",
@@ -92,7 +93,7 @@ LABELS = {
         "entry": "Entry",
         "evidence": "See `%s` in [support/results.json](../support/results.json) (Jittor commit %s).",
         "suites": "Official suites",
-        "suite_line": "- `%s`: %d collected, %d passed, %d failed, %d skipped; hardware %s; commit `%s`",
+        "suite_line": "- `%s` · %s · %d collected, %d passed, %d failed, %d skipped on %s, torchvision `%s`, Jittor `%s`",
         "suite_fail": "  failing nodes: %s",
         "no_suite": "No official suite recorded yet",
         "runtime_patch": "  runtime: `%s` (the pinned 2.0.2 build plus the listed compatibility fixes)",
@@ -113,8 +114,8 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def suite_records(results, device):
-    return [record for record in results.get("suites", {}).values() if record.get("device") == device]
+def suite_records(results, device, group="suites"):
+    return [record for record in results.get(group, {}).values() if record.get("device") == device]
 
 
 def suite_ok(record):
@@ -122,11 +123,28 @@ def suite_ok(record):
             and all(entry.get("reason") for entry in record.get("not_applicable", [])))
 
 
-def suite_status(results, device):
+def suite_summary(results, device, words, validation=None):
+    """Group current nodes together, keeping each archived run separate."""
     records = suite_records(results, device)
-    if not records:
-        return "unverified"
-    return "bounded_pass" if all(suite_ok(record) for record in records) else "partial"
+    groups = []
+    if records:
+        status = "bounded_pass" if all(suite_ok(record) for record in records) else "partial"
+        groups.append((status, records))
+    for record in suite_records(results, device, "historical_suites"):
+        groups.append(("historical_pass", [record]))
+    cells = []
+    for status, runs in groups or [("unverified", [])]:
+        cell = words[status]
+        if validation:
+            cell = "[%s](%s#unit-tests)" % (cell, validation)
+        if runs:
+            cell += " · Jittor `%s`" % runs[0]["framework_commit"][:12]
+        if validation:
+            nodes = {node for run in runs for node in run.get("nodes", [])}
+            if nodes:
+                cell += "<br>" + words["selected_nodes"] % len(nodes)
+        cells.append(cell)
+    return "<br>".join(cells)
 
 
 def task_run(results, run_id):
@@ -164,13 +182,23 @@ def check(scope, tasks, results, lock, compat, suites):
         for rel in paths:
             if not (snapshot / rel.split("::", 1)[0]).is_file():
                 raise ValueError("suite " + name + " names a file outside the snapshot: " + rel)
-    for run_id, record in results.get("suites", {}).items():
-        if record.get("device") not in DEVICES:
-            raise ValueError("suite record has an invalid device: " + run_id)
-        if record.get("upstream_commit") != lock["commit"]:
-            raise ValueError("suite record used a different upstream commit: " + run_id)
-        if not record.get("hardware"):
-            raise ValueError("suite record has no hardware identity: " + run_id)
+    for group in ("suites", "historical_suites"):
+        for run_id, record in results.get(group, {}).items():
+            if record.get("device") not in DEVICES:
+                raise ValueError("suite record has an invalid device: " + run_id)
+            if record.get("upstream_commit") != lock["commit"]:
+                raise ValueError("suite record used a different upstream commit: " + run_id)
+            if not record.get("hardware"):
+                raise ValueError("suite record has no hardware identity: " + run_id)
+            if group == "suites":
+                check_framework(record, compat, run_id)
+                continue
+            commit = record.get("framework_commit")
+            if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+                raise ValueError("historical suite needs a full framework_commit: " + run_id)
+            if (record.get("backend") != "jittor" or record.get("exit_code") != 0
+                    or record.get("errors") or not suite_ok(record)):
+                raise ValueError("historical suite needs a successful Jittor run: " + run_id)
     by_id = {}
     for case in scope["cases"] + scope.get("upstream_features", []):
         if case["id"] in by_id:
@@ -198,7 +226,7 @@ def check(scope, tasks, results, lock, compat, suites):
     return by_id
 
 
-def record_suite(path, device, hardware, results, lock):
+def record_suite(path, device, hardware, results, lock, compat):
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("backend") != "jittor" or data.get("device") != device:
         raise ValueError("evidence backend/device differs from the claim")
@@ -210,7 +238,12 @@ def record_suite(path, device, hardware, results, lock):
         raise ValueError("evidence records no hardware identity")
     if not data.get("nodes"):
         raise ValueError("evidence has no executed nodes")
-    results.setdefault("suites", {})[str(data.get("suite")) + ":" + device] = data
+    run_id = str(data.get("suite")) + ":" + device
+    check_framework(data, compat, run_id)
+    runs = results.setdefault("suites", {})
+    if run_id in runs:
+        check_framework(runs[run_id], compat, run_id)
+    runs[run_id] = data
     return True
 
 
@@ -311,14 +344,7 @@ def support_page(scope, tasks, results, lock, compat, suites, language):
              "| " + words["tasks"] + " | " + " | ".join(COLUMNS) + " |",
              "| --- | --- | --- | --- | --- |"]
 
-    cells = []
-    for device in DEVICES:
-        state = words[suite_status(results, device)]
-        cell = "[%s](%s#unit-tests)" % (state, validation)
-        nodes = {node for record in suite_records(results, device) for node in record.get("nodes", [])}
-        if nodes:
-            cell += "<br>" + words["selected_nodes"] % len(nodes)
-        cells.append(cell)
+    cells = [suite_summary(results, device, words, validation) for device in DEVICES]
     lines.append("| [%s](%s) | %s |" % (words["unit"], testing, " | ".join(cells)))
 
     for case in ordered_cases(scope, tasks):
@@ -352,20 +378,20 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
              words["host"] % (host.get("passed", 0), host.get("skipped", 0)), "",
              "| " + words["device"] + " | " + words["result"] + " |", "| --- | --- |"]
     for device in DEVICES:
-        lines.append("| %s | %s |" % (device_label(device), words[suite_status(results, device)]))
+        lines.append("| %s | %s |" % (device_label(device), suite_summary(results, device, words)))
     for device in DEVICES:
-        records = suite_records(results, device)
-        if not records:
+        runs = [("bounded_pass" if suite_ok(run) else "partial", run)
+                for run in suite_records(results, device)]
+        runs.extend(("historical_pass", run) for run in suite_records(results, device, "historical_suites"))
+        if not runs:
             continue
         lines += ["", "**" + words["suites"] + " / " + device_label(device) + "**", ""]
-        for record in records:
-            if record.get("framework_commit") and record["framework_commit"] != compat["framework_source"]["commit"]:
-                raise ValueError("suite record used a different framework commit")
-            lines.append(words["suite_line"] % (record.get("suite"), record.get("collected", 0),
+        for status, record in runs:
+            lines.append(words["suite_line"] % (record.get("suite"), words[status], record.get("collected", 0),
                                                 record.get("passed", 0), record.get("failed", 0),
                                                 record.get("skipped", 0),
                                                 "%s%s" % (record.get("hardware"), " (" + str(record["hardware_source"]) + ")" if record.get("hardware_source") else ""),
-                                                record.get("upstream_commit", "")[:12]))
+                                                record["upstream_commit"][:12], record["framework_commit"]))
             if record.get("runtime_patch"):
                 lines.append(words["runtime_patch"] % record["runtime_patch"])
             if record.get("platform_skip_override"):
@@ -421,7 +447,7 @@ def main(argv=None):
     if args.record_suite:
         if not args.device:
             parser.error("--record-suite needs --device")
-        changed = record_suite(args.record_suite, args.device, args.hardware, results, lock)
+        changed = record_suite(args.record_suite, args.device, args.hardware, results, lock, compat)
     if args.record:
         if not (args.case and args.device):
             parser.error("--record needs --case and --device")
