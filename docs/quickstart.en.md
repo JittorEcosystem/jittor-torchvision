@@ -17,7 +17,8 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
 3. Confirm the integration with `python examples/minimal.py`, then run the official
    examples inside that checkout as their own documentation says (task list and entry
    points on the [support page](support.en.md));
-4. Run the [upstream tests](upstream-guide.en.md). Follow the [development guide](development.en.md)
+4. Run the [upstream tests](upstream-guide.en.md) and keep the JSON and JUnit XML from the same run.
+   Follow the [development guide](development.en.md)
    to record the Jittor commit, environment, device count and result.
 
 Why this repository exists: Transforms (resize, interpolate) and operators (NMS, roi_align) are the implicit surface everything above depends on.

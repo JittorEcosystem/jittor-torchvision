@@ -116,6 +116,8 @@ def main(argv=None):
                         help="measured chip model, not a vendor family")
     parser.add_argument("--pytest-arg", action="append", default=[])
     args = parser.parse_args(argv)
+    if any(arg.split("=", 1)[0] in ("--junitxml", "--junit-xml") for arg in args.pytest_arg):
+        parser.error("the suite runner manages JUnit output, remove the pytest redirect")
     lock = json.loads((ROOT / "upstream" / "lock.json").read_text(encoding="utf-8"))
     framework = json.loads((ROOT / "compatibility.json").read_text(encoding="utf-8"))["framework_source"]
     probed, probe_output = measured_hardware()
@@ -142,25 +144,30 @@ def main(argv=None):
     for rel in selected:
         if not (snapshot / rel.split("::", 1)[0]).is_file():
             parser.error("missing snapshot file: " + rel)
-    report = args.evidence.with_suffix(args.evidence.suffix + ".junit.xml")
-    command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-               "-p", "run_upstream_tests", "--junitxml", str(report),
-               *args.pytest_arg, *platform_args, *selected]
-    with tempfile.TemporaryDirectory() as directory:
-        runtime_report = pathlib.Path(directory) / "runtime.json"
-        run_env["TV_RUNTIME_REPORT"] = str(runtime_report)
-        code = subprocess.call(command, cwd=snapshot, env=run_env)
-        if not runtime_report.is_file():
-            parser.error("pytest did not verify the framework source, evidence unchanged")
-        runtime = json.loads(runtime_report.read_bytes())
     nodes = []
     failed_nodes = []
     skipped_nodes = []
     not_applicable_nodes = []
     counts = {"collected": 0, "passed": 0, "failed": 0, "skipped": 0, "errors": 0,
               "not_applicable_count": 0}
-    if report.exists():
-        for case in ET.parse(report).getroot().iter("testcase"):
+    # Keep both reports private to this invocation until they have been read.
+    args.evidence.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=args.evidence.parent.absolute()) as directory:
+        runtime_report = pathlib.Path(directory) / "runtime.json"
+        report = pathlib.Path(directory) / "junit.xml"
+        run_env["TV_RUNTIME_REPORT"] = str(runtime_report)
+        command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+                   "-p", "run_upstream_tests", "--junitxml", str(report),
+                   *args.pytest_arg, *platform_args, *selected]
+        code = subprocess.call(command, cwd=snapshot, env=run_env)
+        if not runtime_report.is_file():
+            parser.error("pytest did not verify the framework source, evidence unchanged")
+        runtime = json.loads(runtime_report.read_bytes())
+        try:
+            results = ET.parse(report)
+        except (OSError, ET.ParseError) as exc:
+            parser.error(f"missing or invalid JUnit report, evidence unchanged: {exc}")
+        for case in results.iter("testcase"):
             label = "%s::%s" % (case.get("classname", ""), case.get("name", ""))
             tags = {child.tag for child in case}
             excluded = None
@@ -184,6 +191,7 @@ def main(argv=None):
                 skipped_nodes.append(label)
             else:
                 counts["passed"] += 1
+        report.replace(args.evidence.with_suffix(args.evidence.suffix + ".junit.xml"))
     evidence = {
         "schema_version": 1,
         "backend": "jittor",

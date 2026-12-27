@@ -24,7 +24,9 @@ so earlier records remain in `support/results.json`.
 
 Before importing new suite evidence, review both entries in `framework_sources`
 and the `framework_commit` written by the [runner](testing.en.md).
-Keep older records intact without backfilling sources.
+Compare the nodes with the matching `.junit.xml` file. If the runner produced no new
+evidence, do not import the previous JSON as a rerun. Keep older records intact
+without backfilling sources.
 
 Rerun all previously passing suites and tasks on available hardware with the new
 framework commit. Verify that they still pass before merging the pin change.
