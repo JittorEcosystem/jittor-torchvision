@@ -64,6 +64,7 @@ the execution device (for example, `cpu`).
 The `nodes` field must list at least one executed test ID. Each ID must be a nonblank string.
 Even if pytest exits with code 0, a run cannot support a task pass if the JSON
 reports a nonzero count for `failed`, `errors` or `skipped`.
-For [example tasks](development.en.md), still verify the full Jittor commit
-from the checkout or build record used for the run. Check the run logs for the
+Record suites and [example tasks](development.en.md) separately. Check each task’s
+device and upstream example path. Verify the full Jittor commit from the checkout
+or build record used for the run. Check the run logs for the
 number of devices used and enter it as `device_count` in the task JSON.

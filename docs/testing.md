@@ -51,7 +51,15 @@ exit 1, 2 collected, 1 passed, 0 failed, 1 error, 0 skipped
 
 `--record` 和 `--record-example` 都要求任务 JSON 的 `device_count` 为正整数。
 根据本次运行日志统计实际参与计算的不同设备。若进程可见四张卡但只用两张，填写 `"device_count": 2`。
-套件运行器不统计设备数。引用套件结果时，保留原始 JSON 和 XML，在用于任务导入的 JSON 副本中填写核实后的数量。
+记录中的 `device` 须与 `--device` 一致。两种导入方式和 `--check` 都会按 `support/scope.json`
+中的 `example` 核对上游路径。历史通过记录也须匹配对应的设备和示例。
+
+- 用 `--record-example` 导入时，`upstream_path` 须与示例路径完全一致，如 `references/classification`。
+- 用 `--record` 导入时，`suite` 须为示例路径或示例目录内的入口，如 `references/classification/train.py`。
+  填写相对上游仓库根目录的路径，不含 `.` 或 `..` 路径段。若提供 `suites`，其唯一的键须与 `suite` 一致。
+  若提供 `upstream_path`，须与示例路径完全一致。
+- 用 `--record-suite` 导入 `smoke` 等单测套件的运行记录，保留同次运行的 JSON 和 JUnit XML。
+  仅凭套件运行无法证明任务通过。
 
 用 `--record` 为任务导入官方测试记录时，`nodes` 必须是非空列表，列出已执行的测试节点 ID。每个 ID 必须是字符串，不能为空或仅含空白字符。
 `exit_code`、`failed`、`errors` 和 `skipped` 都必须为 0。

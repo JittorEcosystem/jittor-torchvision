@@ -16,8 +16,10 @@ The [suite runner](testing.en.md) records a single pytest run in JSON and JUnit 
 When citing Jittor suite results, confirm that `backend` is `jittor` and include
 the suite name and selected test paths from the JSON.
 Check that `nodes` is a nonempty list of test IDs, each a nonblank string.
-For task evidence, also verify that pytest exited with code 0 and applicable tests
-had no failures, errors or skips.
+Record suite results separately. Check the device and upstream example path before
+citing [task evidence](testing.en.md#task-pass-evidence). For official test runs,
+also verify that pytest exited with code 0 and applicable tests had no failures,
+errors or skips.
 Verify framework sources again in the benchmark processes. Measure latency and throughput
 separately on the current pin. The Jittor side must run without fallback and with
 outputs on the claimed device.

@@ -41,7 +41,7 @@ LABELS = {
         "partial": "部分验证",
         "blocked": "阻塞",
         "not_applicable": "不适用",
-        "intro": "先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。新任务记录须注明实际使用的设备数。套件运行器在收集测试前核对 Jittor 和 compat 来源，只从本次 pytest 生成的 JUnit 报告读取节点。当前套件记录的 `backend` 必须为 `jittor`，套件名和测试路径须与 `support/upstream-suites.json` 一致。",
+        "intro": "先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。当前和历史任务通过记录的设备与上游路径须匹配对应任务。新记录须注明实际使用的设备数。套件运行器在收集测试前核对 Jittor 和 compat 来源，只从本次 pytest 生成的 JUnit 报告读取节点。当前套件记录的 `backend` 必须为 `jittor`，套件名和测试路径须与 `support/upstream-suites.json` 一致。",
         "baseline": "当前集成固定使用 [%s %s](%s/tree/%s) 和 [Jittor %s](%s/tree/%s)。",
         "legend": "通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示覆盖不完整或套件未通过。套件记录的 `nodes` 须为非空列表，每个测试 ID 都须是非空白字符串。套件通过要求至少执行一个适用节点，pytest 退出码为 0，且适用节点无失败、错误或跳过。当前和历史任务通过所引用的官方测试记录也必须满足这些条件。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
         "testing": "验收与复现方法",
@@ -49,7 +49,7 @@ LABELS = {
         "example_run": "官方示例记录",
         "official_run": "选定测试记录",
         "val_intro": "章节顺序与支持表一致。每节列出设备状态、验证范围、运行证据和阻塞原因。",
-        "host": "已记录 host：%d 项通过、%d 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、上游快照、套件后端、测试选择与节点 ID、来源检查与打包。设备支持需另行实测。",
+        "host": "已记录 host：%d 项通过、%d 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、证据中的设备与示例路径、上游快照、套件后端、测试选择与节点 ID、来源检查与打包。设备支持需另行实测。",
         "all_unverified": "全部配置未验证",
         "no_config": "尚未登记配置",
         "example": "上游示例",
@@ -78,7 +78,7 @@ LABELS = {
         "partial": "Partially verified",
         "blocked": "Blocked",
         "not_applicable": "Not applicable",
-        "intro": "Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details. New task records must give the number of devices used. The suite runner verifies Jittor and compat sources before collection and reads nodes only from the JUnit report produced by that pytest run. Current suite records require `jittor` as the `backend`. Suite names and test paths must match `support/upstream-suites.json`.",
+        "intro": "Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details. Evidence for current and historical task passes must match the claimed device and upstream example. New task records must give the number of devices used. The suite runner verifies Jittor and compat sources before collection and reads nodes only from the JUnit report produced by that pytest run. Current suite records require `jittor` as the `backend`. Suite names and test paths must match `support/upstream-suites.json`.",
         "baseline": "This integration pins [%s %s](%s/tree/%s) and [Jittor %s](%s/tree/%s).",
         "legend": "Passed applies to the recorded scope. Historical passes preserve earlier results and do not establish support for the current Jittor commit. Partially verified indicates incomplete coverage or an unsuccessful suite run. Suite records require a nonempty list of test IDs in `nodes`, each a nonblank string. A suite passes when pytest runs at least one applicable test, exits with code 0 and reports no failures, errors or skips among applicable tests. The same conditions apply to official tests cited for current and historical task passes. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
         "testing": "Acceptance and reproduction",
@@ -86,7 +86,7 @@ LABELS = {
         "example_run": "Official example run",
         "official_run": "Selected test run",
         "val_intro": "Sections follow the order in the support table. Each section records device status, validation scope, run evidence and blockers.",
-        "host": "Recorded host: %d passed, %d skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, the upstream snapshot, suite backends, test selections and node IDs, provenance and packaging. Device support requires a separate run.",
+        "host": "Recorded host: %d passed, %d skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, devices and example paths in evidence, the upstream snapshot, suite backends, test selections and node IDs, provenance and packaging. Device support requires a separate run.",
         "all_unverified": "All configurations unverified",
         "no_config": "No configuration registered",
         "example": "Upstream example",
@@ -167,6 +167,33 @@ def check_device_count(record, run_id):
     count = record.get("device_count")
     if type(count) is not int or count < 1:
         raise ValueError("device_count must be a positive integer for " + run_id)
+
+
+def task_entry_matches(entry, example, lock):
+    if entry == example:
+        return True
+    if not isinstance(entry, str) or lock["examples"].get(example) != "dir":
+        return False
+    # Compare upstream path components without resolving them on the host.
+    return (entry.startswith(example + "/") and "\\" not in entry
+            and all(part not in ("", ".", "..") for part in entry.split("/")))
+
+
+def check_task_identity(record, case, device, lock, *, official):
+    claim = case["id"] + "/" + device
+    if record.get("device") != device:
+        raise ValueError("evidence device differs from the claim: " + claim)
+    example = case["example"]
+    if (not official or "upstream_path" in record) and record.get("upstream_path") != example:
+        raise ValueError("evidence belongs to another upstream path: " + claim)
+    if not official:
+        return
+    # Official task runs identify the entry point in suite, e.g. references/depth/stereo/train.py.
+    suite = record.get("suite")
+    if not task_entry_matches(suite, example, lock):
+        raise ValueError("official task needs a matching upstream path: " + claim)
+    if "suites" in record and (not isinstance(record["suites"], dict) or set(record["suites"]) != {suite}):
+        raise ValueError("official task suites differ from the upstream path: " + claim)
 
 
 def check_official_task_evidence(record, run_id):
@@ -256,7 +283,9 @@ def check(scope, tasks, results, lock, compat, suites):
                 record = task_run(results, run_id)
                 if not record or record.get("exit_code") != 0:
                     raise ValueError("pass needs a successful evidence record: " + case["id"] + "/" + device)
-                if run_id in results.get("official_runs", {}):
+                official = run_id in results.get("official_runs", {})
+                check_task_identity(record, case, device, lock, official=official)
+                if official:
                     check_official_task_evidence(record, run_id)
                 if claim["status"] == "bounded_pass":
                     check_framework(record, compat, run_id)
@@ -307,8 +336,10 @@ def save_task_run(case, device, results, group, data, compat, description):
 
 def record_case(path, case_id, device, hardware, scope, results, lock, compat):
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("backend") != "jittor" or data.get("device") != device:
-        raise ValueError("evidence backend/device differs from the claim")
+    if data.get("backend") != "jittor":
+        raise ValueError("evidence backend must be jittor")
+    case = next(c for c in scope["cases"] if c["id"] == case_id)
+    check_task_identity(data, case, device, lock, official=True)
     if data.get("exit_code") != 0:
         raise ValueError("task pass requires exit code 0")
     check_official_task_evidence(data, case_id + ":" + device)
@@ -319,15 +350,16 @@ def record_case(path, case_id, device, hardware, scope, results, lock, compat):
         raise ValueError("--hardware must equal the measured identity")
     if not measured:
         raise ValueError("evidence records no hardware identity")
-    case = next(c for c in scope["cases"] if c["id"] == case_id)
-    description = "official suite " + ",".join(sorted(data.get("suites", {})) or [data.get("suite", "")])
+    description = "official suite " + data["suite"]
     return save_task_run(case, device, results, "official_runs", data, compat, description)
 
 
 def record_example(path, case_id, device, hardware, scope, results, lock, compat):
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("kind") != "example" or data.get("device") != device:
-        raise ValueError("example evidence device differs from the claim")
+    if data.get("kind") != "example":
+        raise ValueError("example evidence must have kind example")
+    case = next(c for c in scope["cases"] if c["id"] == case_id)
+    check_task_identity(data, case, device, lock, official=False)
     if data.get("exit_code") != 0:
         raise ValueError("example evidence did not complete successfully")
     if data.get("upstream_commit") and data["upstream_commit"] != lock["commit"]:
@@ -337,9 +369,6 @@ def record_example(path, case_id, device, hardware, scope, results, lock, compat
         raise ValueError("--hardware must equal the measured identity")
     if not measured:
         raise ValueError("example evidence records no hardware identity")
-    case = next(c for c in scope["cases"] if c["id"] == case_id)
-    if data.get("upstream_path") and data["upstream_path"] != case.get("example"):
-        raise ValueError("example evidence belongs to another upstream path")
     return save_task_run(case, device, results, "example_runs", data, compat,
                          data.get("scope") or "official example executed")
 

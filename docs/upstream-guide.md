@@ -55,5 +55,6 @@ PY
 套件 JSON 中的 `backend` 标识框架（`jittor`），`device` 标识运行设备（如 `cpu`）。
 `nodes` 列出已执行的测试 ID，必须是非空列表，每个 ID 都须是非空白字符串。
 即使 pytest 退出码为 0，JSON 中的 `failed`、`errors` 或 `skipped` 只要有一项非零，该记录就不能证明任务通过。
-按[开发指南](development.md)登记示例任务前，仍需从源码或构建记录核对 Jittor 完整提交。
+套件与示例任务分开登记。按[开发指南](development.md)登记任务前，核对设备和上游示例路径，
+并从源码或构建记录核对 Jittor 完整提交。
 根据本次运行日志核对任务实际使用的设备数，写入任务 JSON 的 `device_count`。

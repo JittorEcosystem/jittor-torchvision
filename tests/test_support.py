@@ -83,7 +83,7 @@ def test_task_pass_tracks_framework_revision(tmp_path, group, import_run, commit
     case["backends"]["cuda"] = {"status": "bounded_pass", "run_id": run_id, "scope": "fixture"}
     record = {"kind": "example", "backend": "jittor", "device": "cuda", "hardware": "fixture",
               "exit_code": 0, "upstream_commit": lock["commit"],
-              "upstream_path": case["example"], "suite": "fixture"}
+              "upstream_path": case["example"], "suite": case["example"] + "/train.py"}
     if group == "official_runs":
         record["nodes"] = ["test"]
     runs = results.setdefault(group, {})
@@ -141,6 +141,7 @@ def test_task_device_count(tmp_path, group, import_run, fields):
     case["backends"]["cpu"] = {"status": "unverified"}
     record = {"kind": "example", "backend": "jittor", "device": "cpu", "hardware": "fixture",
               "exit_code": 0, "upstream_commit": lock["commit"],
+              "suite": case["example"] + "/train.py", "upstream_path": case["example"],
               "framework_commit": compat["framework_source"]["commit"], **fields}
     if group == "official_runs":
         record["nodes"] = ["test"]
@@ -175,7 +176,8 @@ def test_official_task_rejects_invalid_evidence(tmp_path, stage, field, value):
     scope, _, results, lock, compat, _ = inputs
     case = scope["cases"][0]
     case["backends"]["cpu"] = {"status": "unverified"}
-    record = {"backend": "jittor", "suite": "fixture", "device": "cpu", "hardware": "fixture",
+    record = {"backend": "jittor", "suite": case["example"] + "/train.py",
+              "device": "cpu", "hardware": "fixture",
               "device_count": 1, "nodes": ["test"], "exit_code": 0, "failed": 0, "skipped": 0, "errors": 0,
               "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"]}
     path = tmp_path / "run.json"
@@ -200,6 +202,67 @@ def test_official_task_rejects_invalid_evidence(tmp_path, stage, field, value):
     matrix.check(*inputs)
     results["official_runs"][claim["run_id"]] = invalid
     with pytest.raises(ValueError, match=field):
+        matrix.check(*inputs)
+
+
+@pytest.mark.parametrize("import_run", [matrix.record_case, matrix.record_example])
+@pytest.mark.parametrize("status", ["bounded_pass", "historical_pass"])
+@pytest.mark.parametrize("swap", ["device", "task"])
+def test_task_rejects_borrowed_run(tmp_path, import_run, status, swap):
+    inputs = matrix.load()
+    scope, _, results, lock, compat, _ = inputs
+    source, other = scope["cases"][:2]
+    source["backends"]["cpu"] = {"status": "unverified"}
+    record = {"device": "cpu", "device_count": 1, "hardware": "fixture", "exit_code": 0,
+              "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"]}
+    if import_run is matrix.record_case:
+        script = source["example"] + "/train.py"
+        record.update(backend="jittor", suite=script, suites={script: []}, nodes=[script + "::run"])
+    else:
+        record.update(kind="example", upstream_path=source["example"])
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(record))
+    import_run(path, source["id"], "cpu", None, scope, results, lock, compat)
+    claim = source["backends"]["cpu"]
+    claim["status"] = status
+    matrix.check(*inputs)
+
+    target, device = (source, "cuda") if swap == "device" else (other, "cpu")
+    target["backends"][device] = claim.copy()
+    with pytest.raises(ValueError, match="device" if swap == "device" else "upstream path"):
+        matrix.check(*inputs)
+
+
+@pytest.mark.parametrize("fields", [
+    pytest.param({"kind": "example"}, id="missing-example-path"),
+    pytest.param({}, id="missing-suite"),
+    pytest.param({"suite": "smoke"}, id="suite-only"),
+    pytest.param({"suite": "references/classification_extra/train.py"}, id="same-prefix"),
+    pytest.param({"suite": "references/classification/../detection/train.py"}, id="parent"),
+    pytest.param({"suite": "references/classification/train.py", "upstream_path": "references/detection"},
+                 id="conflicting-example"),
+    pytest.param({"suite": "references/classification/train.py", "suites": {"references/detection/train.py": []}},
+                 id="conflicting-suites"),
+])
+def test_task_requires_matching_path_on_import_and_check(tmp_path, fields):
+    inputs = matrix.load()
+    scope, _, results, lock, compat, _ = inputs
+    case = next(c for c in scope["cases"] if c["example"] == "references/classification")
+    case["backends"]["cpu"] = {"status": "unverified"}
+    record = {"device": "cpu", "device_count": 1, "hardware": "fixture", "exit_code": 0,
+              "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"],
+              "backend": "jittor", "nodes": ["test"], **fields}
+    group, import_run = (("example_runs", matrix.record_example) if "kind" in fields
+                         else ("official_runs", matrix.record_case))
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="upstream path"):
+        import_run(path, case["id"], "cpu", None, scope, results, lock, compat)
+    assert case["backends"]["cpu"] == {"status": "unverified"}
+
+    results.setdefault(group, {})["fixture"] = record
+    case["backends"]["cpu"] = {"status": "bounded_pass", "run_id": "fixture", "scope": "fixture"}
+    with pytest.raises(ValueError, match="upstream path"):
         matrix.check(*inputs)
 
 
