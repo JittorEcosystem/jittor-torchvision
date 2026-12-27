@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 import shutil
+import subprocess
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -29,7 +30,13 @@ def suite(tmp_path, monkeypatch):
         digest = base64.urlsafe_b64encode(hashlib.sha256(b"").digest()).decode().rstrip("=")
         (info / "RECORD").write_text(f"{entry},sha256={digest},0\n")
         (info / "direct_url.json").write_text(json.dumps(dict(source, archive_info={})))
-    (site / "torch.py").write_text("import jittor\nowner = jittor\n")
+    (site / "torch.py").write_text(
+        "import jittor\nfrom types import SimpleNamespace\nowner = jittor\n"
+        "default = 'cpu'\n"
+        "def set_default_device(device):\n    global default\n    default = device\n"
+        "def empty(size): return SimpleNamespace(device=SimpleNamespace(type=default))\n"
+        "cuda = SimpleNamespace(get_device_name=lambda: 'NVIDIA fixture')\n"
+    )
     (site / "jittor/compat/shim.py").write_text("def namespace_owner(module): return module.owner\n")
     snapshot = tmp_path / "upstream/snapshot"
     snapshot.mkdir(parents=True)
@@ -39,10 +46,41 @@ def suite(tmp_path, monkeypatch):
     for file in ("compatibility.json", "upstream/lock.json"):
         (tmp_path / file).write_bytes((runner.ROOT / file).read_bytes())
     monkeypatch.setattr(runner, "ROOT", tmp_path)
-    monkeypatch.setattr(runner, "measured_hardware", lambda: ("fixture", ""))
+    monkeypatch.setattr(runner, "measured_hardware", lambda device: ("fixture", ""))
     monkeypatch.setenv("PYTHONPATH", str(site))
     monkeypatch.setenv("PYTEST_DISABLE_PLUGIN_AUTOLOAD", "1")
     return pin, site, tmp_path / "run.json"
+
+
+def test_cpu_probe_ignores_visible_accelerators(monkeypatch):
+    def probe(command, **kwargs):
+        assert command == ["lscpu"]
+        return subprocess.CompletedProcess(command, 0, "Model name:   Example CPU\n")
+
+    monkeypatch.setattr(runner.subprocess, "run", probe)
+    assert runner.measured_hardware("cpu")[0] == "Example CPU"
+
+
+def test_cuda_smoke_selects_device_before_collection(suite):
+    _, _, evidence = suite
+    (runner.ROOT / "upstream/snapshot/test_probe.py").write_text(
+        "import torch\nvalue = torch.empty(1)\n"
+        "def test_probe(): assert value.device.type == 'cuda'\n"
+    )
+    assert runner.main(["--device", "cuda", "--evidence", str(evidence)]) == 0
+    report = json.loads(evidence.read_text())
+    assert report["device"] == "cuda"
+    assert report["hardware"] == "NVIDIA fixture"
+
+
+def test_cuda_smoke_rejects_cpu_placement(suite):
+    _, site, evidence = suite
+    with (site / "torch.py").open("a") as f:
+        f.write("def set_default_device(device): pass\n")
+    evidence.write_text("previous")
+    with pytest.raises(SystemExit, match="2"):
+        runner.main(["--device", "cuda", "--evidence", str(evidence)])
+    assert evidence.read_text() == "previous"
 
 
 def test_pinned_suite(suite, capfd):

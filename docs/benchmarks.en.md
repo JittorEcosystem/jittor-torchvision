@@ -15,6 +15,7 @@ to the number of devices used.
 The [suite runner](testing.en.md) records a single pytest run in JSON and JUnit XML.
 When citing Jittor suite results, confirm that `backend` is `jittor` and include
 the suite name and selected test paths from the JSON.
+For MaxViT smoke, match the reported CPU or GPU model to the device used for the run.
 Check that `nodes` is a nonempty list of test IDs, each a nonblank string.
 Record suite results separately. Check the device, upstream example path and
 `upstream_commit` on both sides before citing [task evidence](testing.en.md#task-pass-evidence).

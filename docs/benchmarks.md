@@ -10,6 +10,7 @@
 对拍双方须使用相同的物理设备。若将运行结果用于任务验收，按实际使用的设备数填写 `device_count`。
 [套件运行器](testing.md)生成的 JSON 和 JUnit XML 只记录该次 pytest 运行。
 引用 Jittor 套件结果时，确认 `backend` 为 `jittor`，并注明 JSON 中的套件名和选定测试路径。
+引用 MaxViT 冒烟测试时，核对报告中的 CPU 或 GPU 型号与实际运行设备是否一致。
 确认 `nodes` 为非空列表，每个测试 ID 都是非空白字符串。
 套件结果单独登记。引用[任务证据](testing.md#任务通过证据)前，核对设备、上游示例路径及两侧实测的 `upstream_commit`。
 确认所引用的 `run_id` 只出现在 `official_runs` 或 `example_runs` 其中一组中。

@@ -26,6 +26,8 @@ all such records, even after a later run replaces them. Keep older entries witho
 in `support/results.json`. Missing counts display as “unrecorded”. Never infer them
 from the hardware model or visible devices.
 
+For MaxViT smoke, rerun each available device with its own `--device` and evidence path.
+
 Before importing new suite evidence, review both entries in `framework_sources`
 and the `framework_commit` written by the [runner](testing.en.md).
 Check that `nodes` is a nonempty list and each ID is a nonblank string matching

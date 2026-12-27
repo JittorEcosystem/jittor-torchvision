@@ -57,6 +57,8 @@ Continue in the same shell only if the check succeeds. If it fails, resolve the
 import error or path mismatch before collecting evidence. Keep the native PyTorch
 environment separate from these exports.
 
+For MaxViT smoke, select `--device cpu` or `--device cuda` explicitly.
+
 Run the [suite](testing.en.md) in this environment. The runner checks both framework
 sources and manages the JUnit output path. Leave JUnit options out of `--pytest-arg`.
 Both suite records and official tests cited for task passes require `jittor` as
