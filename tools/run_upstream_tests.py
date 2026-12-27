@@ -22,9 +22,17 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 
-def measured_hardware():
-    """Read the accelerator identity from the vendor tool, not from a typed label."""
+def measured_hardware(device):
+    """Do not label a CPU run with an accelerator visible on the same host."""
     import re
+    if device == "cpu":
+        try:
+            out = subprocess.run(["lscpu"], capture_output=True, text=True, timeout=30,
+                                 env=dict(os.environ, LC_ALL="C"), check=True).stdout
+        except (OSError, subprocess.SubprocessError):
+            return "", ""
+        match = re.search(r"^Model name:[ \t]*(.+)$", out, re.MULTILINE)
+        return (match.group(1).strip(), match.group(0)) if match else ("", "")
     for command in (["npu-smi", "info"],
                     ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"]):
         try:
@@ -103,6 +111,24 @@ def pytest_sessionstart(session):
         runtime = verified_runtime(pin["framework_source"], pin["upstream"]["package"])
     except (ImportError, ValueError, OSError, RuntimeError) as exc:
         raise pytest.UsageError(f"cannot verify framework source: {exc}") from exc
+
+    # The official MaxViT tests construct their inputs without a device argument.
+    device = os.environ["TV_SMOKE_DEVICE"]
+    if device:
+        import torch
+        try:
+            torch.set_default_device(device)
+            actual = torch.empty(1).device.type
+            if actual != device:
+                raise ValueError(f"requested {device} but a default tensor is on {actual}")
+            if device == "cuda":
+                # nvidia-smi may list GPUs outside the pytest process's visible set.
+                model = torch.cuda.get_device_name()
+                if not model or model == "CUDA":
+                    raise ValueError("cannot identify the active CUDA device")
+                runtime["cuda_model"] = model
+        except (ValueError, RuntimeError) as exc:
+            raise pytest.UsageError(f"cannot select smoke device: {exc}") from exc
     pathlib.Path(os.environ["TV_RUNTIME_REPORT"]).write_text(json.dumps(runtime), encoding="utf-8")
 
 
@@ -120,12 +146,6 @@ def main(argv=None):
         parser.error("the suite runner manages JUnit output, remove the pytest redirect")
     lock = json.loads((ROOT / "upstream" / "lock.json").read_text(encoding="utf-8"))
     framework = json.loads((ROOT / "compatibility.json").read_text(encoding="utf-8"))["framework_source"]
-    probed, probe_output = measured_hardware()
-    if args.hardware and probed and args.hardware != probed:
-        parser.error("--hardware %r differs from the measured %r" % (args.hardware, probed))
-    hardware = args.hardware or probed
-    if not hardware:
-        parser.error("no hardware identity: pass --hardware or make npu-smi/nvidia-smi available")
     suite_document = json.loads((ROOT / "support" / "upstream-suites.json").read_text(encoding="utf-8"))
     suites = suite_document["suites"]
     not_applicable_map = suite_document.get("not_applicable", {})
@@ -134,6 +154,14 @@ def main(argv=None):
     platform_skips = suite_document.get("run_platform_skips", [])
     tools = str(pathlib.Path(__file__).resolve().parent)
     run_env = dict(os.environ)
+    smoke_device = args.device if args.suite == "smoke" and args.device in ("cpu", "cuda") else ""
+    run_env["TV_SMOKE_DEVICE"] = smoke_device
+    if smoke_device != "cuda":
+        probed, probe_output = measured_hardware(args.device)
+        if args.hardware and probed and args.hardware != probed:
+            parser.error("--hardware %r differs from the measured %r" % (args.hardware, probed))
+        if not (args.hardware or probed):
+            parser.error("no hardware identity: pass --hardware or make the hardware probe available")
     run_env["PYTHONPATH"] = tools + (os.pathsep + run_env["PYTHONPATH"] if run_env.get("PYTHONPATH") else "")
     platform_args = []
     if platform_skips:
@@ -161,8 +189,12 @@ def main(argv=None):
                    *args.pytest_arg, *platform_args, *selected]
         code = subprocess.call(command, cwd=snapshot, env=run_env)
         if not runtime_report.is_file():
-            parser.error("pytest did not verify the framework source, evidence unchanged")
+            parser.error("pytest did not verify the runtime, evidence unchanged")
         runtime = json.loads(runtime_report.read_bytes())
+        if smoke_device == "cuda":
+            probed = probe_output = runtime.pop("cuda_model")
+            if args.hardware and args.hardware != probed:
+                parser.error("--hardware %r differs from the measured %r" % (args.hardware, probed))
         try:
             results = ET.parse(report)
         except (OSError, ET.ParseError) as exc:
@@ -196,7 +228,7 @@ def main(argv=None):
         "schema_version": 1,
         "backend": "jittor",
         "device": args.device,
-        "hardware": hardware,
+        "hardware": args.hardware or probed,
         "hardware_source": "probe" if probed else "argument",
         "hardware_probe": probe_output,
         **runtime,

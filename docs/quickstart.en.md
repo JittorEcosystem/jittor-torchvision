@@ -18,6 +18,7 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
    examples inside that checkout as their own documentation says (task list and entry
    points on the [support page](support.en.md));
 4. Run the [upstream tests](upstream-guide.en.md) and keep the JSON and JUnit XML from the same run.
+   For the MaxViT smoke tests, use separate [CPU and CUDA commands](testing.en.md) and report files.
    Before importing a suite, confirm that `backend` is `jittor` in the JSON and check the suite name
    and test paths against `support/upstream-suites.json`.
    Check that `nodes` is a nonempty list of test IDs, each a nonblank string.

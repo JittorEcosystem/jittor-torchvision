@@ -14,6 +14,7 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
 3. 先用 `python examples/minimal.py` 确认接入；再在上游 checkout 内按示例自身文档
    运行官方示例（任务与入口见[功能与芯片支持](support.md)）；
 4. 运行[上游测试](upstream-guide.md)，将本次生成的 JSON 与 JUnit XML 一起保存。
+   MaxViT 冒烟测试请按[测试指南](testing.md)分别运行 CPU 和 CUDA 命令，分开保存报告。
    导入套件前，确认 JSON 中的 `backend` 为 `jittor`，并按 `support/upstream-suites.json` 核对套件名和测试路径。
    `nodes` 须为非空列表，每个测试 ID 都须是非空白字符串。
    将套件记录与[任务证据](testing.md#任务通过证据)分开保存。逐项核对设备、上游路径和第 2 步的提交（`upstream_commit`）。

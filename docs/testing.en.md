@@ -8,8 +8,21 @@ python tools/run_host_tests.py           # pins, task/scope model, upstream exam
 python -m build                          # build the sdist, then the wheel from the sdist
 python tools/check_package.py            # check the artifacts in dist/
 python tools/support_matrix.py --check   # check suite and task revisions, generated pages and snapshot
-python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
+JT_BACKEND_FALLBACK=error python tools/run_upstream_tests.py --suite smoke --device cpu --evidence "$STATE/smoke.json"
 ```
+
+For a CUDA run, select one GPU in your environment and use a separate report.
+
+```bash
+JT_USE_CUDA=1 JT_BACKEND_FALLBACK=error python tools/run_upstream_tests.py --suite smoke --device cuda --evidence "$STATE/smoke-cuda.json"
+```
+
+The two MaxViT tests in `smoke` call `torch.randn` without specifying a device.
+Before collection, the runner sets the CPU or CUDA default and checks the device
+of a new tensor. A mismatch stops the run and preserves existing reports.
+CPU runs use the model from `lscpu`. If unavailable, supply the measured CPU
+model via `--hardware`. CUDA smoke runs query the active GPU inside pytest.
+The `models` suite retains its own device selection.
 
 ## Suite runtime sources
 

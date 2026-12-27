@@ -7,8 +7,20 @@ python tools/run_host_tests.py           # pin、任务/范围模型与上游示
 python -m build                          # 先构建 sdist，再从 sdist 构建 wheel
 python tools/check_package.py            # 核对 dist/ 中的产物
 python tools/support_matrix.py --check   # 核对套件及任务的框架提交、生成页面和上游快照
-python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
+JT_BACKEND_FALLBACK=error python tools/run_upstream_tests.py --suite smoke --device cpu --evidence "$STATE/smoke.json"
 ```
+
+在环境中选定一张 GPU 后，另存 CUDA 运行报告。
+
+```bash
+JT_USE_CUDA=1 JT_BACKEND_FALLBACK=error python tools/run_upstream_tests.py --suite smoke --device cuda --evidence "$STATE/smoke-cuda.json"
+```
+
+`smoke` 中两个 MaxViT 测试调用 `torch.randn` 时均未指定设备。
+收集测试前，运行器设置 CPU 或 CUDA 默认设备，并检查新建张量所在的设备。
+若设备不符，运行停止，保留原有报告。CPU 型号由 `lscpu` 读取，无法读取时可用
+`--hardware` 传入实测型号。CUDA 验证在 pytest 进程中查询当前 GPU。
+`models` 套件仍沿用自身的设备选择方式。
 
 ## 套件运行时来源
 

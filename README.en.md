@@ -16,7 +16,7 @@ modifies no upstream code.
 | jittor-compat | 2.0.2 / `f0e862552` |
 | This adapter | 2.0.0.dev1 (development) |
 
-**118 host tests** pass, covering pins, task scope, unique task run IDs, evidence revisions,
+**121 host tests** pass, covering pins, task scope, unique task run IDs, evidence revisions,
 devices and example paths, the upstream snapshot, backends for suites and official task tests,
 test selections and node IDs, runtime sources, JUnit reports and pytest outcomes.
 [Packaging checks](docs/testing.en.md) verify both framework sources in the sdist
