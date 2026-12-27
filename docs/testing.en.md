@@ -85,6 +85,10 @@ list at least one executed test ID. Each ID must be a nonblank string. The exit 
 task passes. Standalone examples imported with `--record-example` do not require
 `backend`, `nodes` or pytest counts.
 
+In `support/results.json`, a task run ID cannot appear in both `official_runs` and
+`example_runs`. Both `--check` and page generation report the duplicate ID and stop,
+even when no task references it.
+
 ## Packaging and support status
 
 The package check compares `compatibility.json` at the sdist root and inside the

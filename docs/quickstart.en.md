@@ -22,6 +22,7 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
    and test paths against `support/upstream-suites.json`.
    Check that `nodes` is a nonempty list of test IDs, each a nonblank string.
    Keep suite runs separate from [task evidence](testing.en.md#task-pass-evidence).
+   Use distinct task run IDs for official tests and standalone examples.
    Check the device and upstream path for each task. For official test runs, also
    check that `backend` is `jittor` and that `exit_code`, `failed`, `errors` and
    `skipped` are all zero.

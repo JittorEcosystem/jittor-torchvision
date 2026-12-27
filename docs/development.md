@@ -38,6 +38,7 @@ Jittor 完整提交和设备数。导入任务证据时，`--record` 和 `--reco
 
 任务缺少相应硬件时，在
 `support/scope.json` 中将对应任务标为 `historical_pass`，保留原 `run_id` 和验证范围。
+检查 `official_runs` 和 `example_runs` 中的所有键，确保两组记录没有共用的运行 ID。
 即使多次运行使用同一框架提交，也要核对关联记录的设备和[上游示例路径](testing.md#任务通过证据)。
 保留历史通过前，确认关联的官方测试记录中 `backend` 为 `jittor`，`nodes` 列出了已执行的测试，pytest 退出码为 0，且适用节点无失败、错误或跳过。
 旧记录缺少提交时不得推测补填。复验通过后可直接导入新记录，恢复为 `bounded_pass`。

@@ -20,6 +20,7 @@ Record suite results separately. Check the device and upstream example path befo
 citing [task evidence](testing.en.md#task-pass-evidence). For official test runs,
 also verify that `backend` is `jittor`, pytest exited with code 0 and applicable
 tests had no failures, errors or skips.
+Confirm that the cited `run_id` appears in exactly one of `official_runs` and `example_runs`.
 Verify framework sources again in the benchmark processes. Measure latency and throughput
 separately on the current pin. The Jittor side must run without fallback and with
 outputs on the claimed device.

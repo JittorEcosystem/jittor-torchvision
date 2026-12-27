@@ -54,6 +54,7 @@ several runs share a framework commit. For each linked official test run, verify
 `backend` is `jittor` and `nodes` lists at least one executed test. Check that pytest
 exited with code 0 and applicable tests had no failures, errors or skips.
 Never infer a missing commit.
+Check all keys in `official_runs` and `example_runs` for IDs shared by both groups.
 Importing a successful rerun can move a historical pass directly to `bounded_pass`.
 Regenerate both languages with `python tools/support_matrix.py`, then run
 `python tools/support_matrix.py --check`.
