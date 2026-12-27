@@ -21,14 +21,14 @@ Jittor 完整提交和设备数。导入任务证据时，`--record` 和 `--reco
 `framework_commit`。将节点与同次生成的 `.junit.xml` 文件比对。若运行器未生成新证据，
 请勿把原有 JSON 当作本次结果导入。保留原始记录，勿为旧运行补填来源。
 
-当前套件记录以 `<套件>:<设备>` 为键。测试路径变更后，重新运行受影响的套件。
+当前套件记录以 `<套件>:<设备>` 为键，`backend` 必须为 `jittor`。测试路径变更后，重新运行受影响的套件。
 历史记录保留当时的选择，无需按当前声明补填或修改。
 
 更换框架提交前，先在新提交上复验本地可测的所有已通过套件和任务，确认通过后再合并。
 
 在 `support/results.json` 中，将原先通过的套件记录从 `suites` 原样移到
 `historical_suites`，使用唯一键 `<套件>:<设备>@<原 Jittor 完整提交>`。
-即使暂时缺少硬件，历史通过和原提交仍会显示。复验后，将 `JITTOR_DEVICE` 设为实测后端，使用
+即使暂时缺少硬件，历史通过和原提交仍会显示。复验后，将 `JITTOR_DEVICE` 设为记录中的 `device`，使用
 `python tools/support_matrix.py --record-suite "$STATE/smoke.json" --device "$JITTOR_DEVICE"`
 导入已核对的当前套件记录。导入要求 `framework_commit` 匹配当前 pin，
 并拒绝覆盖其他提交的记录。导入成功后仍需在[验证记录](validation.md)中核对套件状态。

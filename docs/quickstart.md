@@ -14,7 +14,7 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
 3. 先用 `python examples/minimal.py` 确认接入；再在上游 checkout 内按示例自身文档
    运行官方示例（任务与入口见[功能与芯片支持](support.md)）；
 4. 运行[上游测试](upstream-guide.md)，将本次生成的 JSON 与 JUnit XML 一起保存。
-   导入套件前，按 `support/upstream-suites.json` 核对套件名和测试路径。
+   导入套件前，确认 JSON 中的 `backend` 为 `jittor`，并按 `support/upstream-suites.json` 核对套件名和测试路径。
    用官方测试验证任务时，确认 JSON 中的 `nodes` 至少列出一个已执行节点，且 `exit_code`、`failed`、`errors` 和 `skipped` 均为 0。
    按[开发指南](development.md)记录 Jittor 提交、环境、设备数与结果。
 
