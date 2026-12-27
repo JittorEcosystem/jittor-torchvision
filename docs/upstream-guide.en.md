@@ -57,5 +57,6 @@ Continue in the same shell only if the check succeeds. If it fails, resolve the
 import error or path mismatch before collecting evidence. Keep the native PyTorch
 environment separate from these exports.
 
-Before [recording a suite or task](development.en.md), verify the full Jittor commit from the
-checkout or build record used for the run. A version number alone cannot identify it.
+Run the [suite](testing.en.md) in this environment. The runner checks both framework
+sources. For [example tasks](development.en.md), still verify the full Jittor commit
+from the checkout or build record used for the run.

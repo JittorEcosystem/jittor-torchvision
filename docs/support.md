@@ -2,7 +2,7 @@
 
 [中文](support.md) · [English](support.en.md)
 
-先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。
+先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。新套件运行会在收集测试前核对 Jittor 和 compat 来源。
 
 当前集成固定使用 [torchvision v0.29.2](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) 和 [Jittor 2.0.2](https://github.com/uyzhang/jittor/tree/f0e8625527aa39b62280ba936ada1c791ac2158d)。
 

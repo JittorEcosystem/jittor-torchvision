@@ -11,6 +11,22 @@ python tools/support_matrix.py --check   # check suite and task revisions, gener
 python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 ```
 
+## Suite runtime sources
+
+Before collection, the pytest process checks the version and `direct_url.json` of
+both `jittor` and `jittor-compat`. Both must come from the archive pinned by full
+commit in `pyproject.toml`. Only the latter uses the `compat` subdirectory.
+The runner checks framework files against the SHA-256 hashes in each installed
+`RECORD`, verifies both package import paths and confirms that Jittor owns
+`torch`. New evidence lists both sources under `framework_sources`.
+
+Missing or mismatched sources stop the run and leave existing JSON intact.
+Use pip to install the integration wheel with dependencies in a clean environment.
+Local framework wheels and editable installs lack the required archive records
+even when their versions match.
+
+## Packaging and support status
+
 The package check compares `compatibility.json` at the sdist root and inside the
 wheel package byte for byte with the original at the repository root. It uses
 `packaging` (installed with `build`) to parse `Requires-Dist` offline in both artifacts.

@@ -5,17 +5,20 @@ The snapshot under `upstream/snapshot/` is the provenance copy; the tests import
 the pinned upstream package installed in this environment, never package code
 copied into the repository. The evidence file is written outside the repository
 and grants no support status by itself: review it and import with
-`python tools/support_matrix.py --record ... --case ... --device ...`.
+`python tools/support_matrix.py --record-suite ... --device ...`.
 """
 
 import argparse
+import base64
 import datetime
+import hashlib
 import importlib.metadata
 import json
 import os
 import pathlib
 import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 
@@ -39,15 +42,68 @@ def measured_hardware():
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-def installed_versions(lock):
-    names = ("jittor", "jittor-compat", lock["package"])
-    versions = {}
-    for name in names:
-        try:
-            versions[name] = importlib.metadata.version(name)
-        except importlib.metadata.PackageNotFoundError:
-            versions[name] = None
-    return versions
+def installed_entry(dist, module):
+    """Check the installed framework files against the installer's RECORD."""
+    entry = module.replace(".", "/") + "/__init__.py"
+    path = None
+    for file in dist.files or ():
+        if file.parts[0] not in ("jittor", "jittor_utils") or file.suffix == ".pyc":
+            continue
+        digest = hashlib.sha256(file.read_binary()).digest()
+        expected = file.hash
+        if (not expected or expected.mode != "sha256"
+                or expected.value != base64.urlsafe_b64encode(digest).decode().rstrip("=")):
+            raise ValueError(f"{file} differs from the installed {dist.name} RECORD")
+        if str(file) == entry:
+            path = file.locate().resolve()
+    if not path:
+        raise ValueError(f"{entry} missing from {dist.name} RECORD")
+    return path
+
+
+def verified_runtime(framework, package):
+    """Bind both direct archive installs to the packages loaded by this process."""
+    repository = framework["repository"].removeprefix("https://github.com/").rstrip("/")
+    archive = f"https://codeload.github.com/{repository}/tar.gz/{framework['commit']}"
+    sources, versions, entries = {}, {}, {}
+    for name, module, subdir in (("jittor", "jittor", None), ("jittor-compat", "jittor.compat", "compat")):
+        dist = importlib.metadata.distribution(name)
+        source = json.loads(dist.read_text("direct_url.json") or "null")
+        if (dist.version != framework["version"] or not isinstance(source, dict)
+                or source.get("url") != archive or not isinstance(source.get("archive_info"), dict)
+                or source.get("subdirectory") != subdir):
+            raise ValueError(f"install {name} from the pinned archive in pyproject.toml")
+        entries[module] = installed_entry(dist, module)
+        versions[name] = dist.version
+        sources[name] = {"url": source["url"], "subdirectory": subdir}
+
+    # Match the snapshot's import order so a preloaded native torch cannot pass.
+    import torch
+    import jittor
+    from jittor.compat.shim import namespace_owner
+
+    for module, path in entries.items():
+        if pathlib.Path(sys.modules[module].__file__).resolve() != path:
+            raise ValueError(f"{module} did not load from the verified installation")
+    if namespace_owner(torch) is not jittor:
+        raise ValueError("torch is not owned by the verified Jittor runtime")
+    try:
+        versions[package] = importlib.metadata.version(package)
+    except importlib.metadata.PackageNotFoundError:
+        versions[package] = None
+    return {"framework_commit": framework["commit"], "framework_sources": sources, "versions": versions}
+
+
+def pytest_sessionstart(session):
+    """Run inside the suite's pytest process, before collection changes imports."""
+    import pytest
+
+    pin = json.loads((ROOT / "compatibility.json").read_bytes())
+    try:
+        runtime = verified_runtime(pin["framework_source"], pin["upstream"]["package"])
+    except (ImportError, ValueError, OSError, RuntimeError) as exc:
+        raise pytest.UsageError(f"cannot verify framework source: {exc}") from exc
+    pathlib.Path(os.environ["TV_RUNTIME_REPORT"]).write_text(json.dumps(runtime), encoding="utf-8")
 
 
 def main(argv=None):
@@ -74,14 +130,12 @@ def main(argv=None):
     if args.suite not in suites:
         parser.error("unknown suite: " + args.suite)
     platform_skips = suite_document.get("run_platform_skips", [])
-    run_env = None
+    tools = str(pathlib.Path(__file__).resolve().parent)
+    run_env = dict(os.environ)
+    run_env["PYTHONPATH"] = tools + (os.pathsep + run_env["PYTHONPATH"] if run_env.get("PYTHONPATH") else "")
     platform_args = []
     if platform_skips:
-        import os as _os
-        run_env = dict(_os.environ)
         run_env["JITTOR_RUN_PLATFORM_SKIPS"] = "\n".join(platform_skips)
-        run_env["PYTHONPATH"] = str(ROOT / "tools") + (
-            _os.pathsep + run_env["PYTHONPATH"] if run_env.get("PYTHONPATH") else "")
         platform_args = ["-p", "platform_skips"]
     snapshot = ROOT / "upstream" / "snapshot"
     selected = list(suites[args.suite])
@@ -90,8 +144,15 @@ def main(argv=None):
             parser.error("missing snapshot file: " + rel)
     report = args.evidence.with_suffix(args.evidence.suffix + ".junit.xml")
     command = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-               "--junitxml", str(report), *args.pytest_arg, *platform_args, *selected]
-    code = subprocess.call(command, cwd=snapshot, env=run_env)
+               "-p", "run_upstream_tests", "--junitxml", str(report),
+               *args.pytest_arg, *platform_args, *selected]
+    with tempfile.TemporaryDirectory() as directory:
+        runtime_report = pathlib.Path(directory) / "runtime.json"
+        run_env["TV_RUNTIME_REPORT"] = str(runtime_report)
+        code = subprocess.call(command, cwd=snapshot, env=run_env)
+        if not runtime_report.is_file():
+            parser.error("pytest did not verify the framework source, evidence unchanged")
+        runtime = json.loads(runtime_report.read_bytes())
     nodes = []
     failed_nodes = []
     skipped_nodes = []
@@ -130,7 +191,7 @@ def main(argv=None):
         "hardware": hardware,
         "hardware_source": "probe" if probed else "argument",
         "hardware_probe": probe_output,
-        "framework_commit": framework.get("commit"),
+        **runtime,
         "framework_repository": framework.get("repository"),
         "integration_branch": framework.get("integration_branch"),
         "suite": args.suite,
@@ -144,7 +205,6 @@ def main(argv=None):
         "platform_skip_override": platform_skips,
         "upstream_commit": lock["commit"],
         "upstream_version": lock["version"],
-        "versions": installed_versions(lock),
         "recorded_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         **counts,
     }

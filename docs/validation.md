@@ -10,7 +10,7 @@
 
 ## 上游单测
 
-已记录 host：17 项通过、0 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、上游快照与打包契约，不是设备验收。
+已记录 host：28 项通过、0 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、上游快照、套件来源检查与打包。设备支持需另行实测。
 
 | 设备 | 结果 |
 | --- | --- |

@@ -10,6 +10,18 @@ python tools/support_matrix.py --check   # 核对套件及任务的框架提交�
 python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 ```
 
+## 套件运行时来源
+
+收集测试前，pytest 进程会核对 `jittor` 和 `jittor-compat` 的版本与 `direct_url.json`。
+两者都须来自 `pyproject.toml` 固定到完整提交的归档，只有后者使用 `compat` 子目录。
+运行器按安装清单 `RECORD` 核对框架文件的 SHA-256，检查两个包的实际导入路径，
+并确认 `torch` 由该 Jittor 提供。新证据的 `framework_sources` 记录两个归档来源。
+
+来源缺失或不符时，运行器报错并保留已有 JSON。请在干净环境中用 pip 安装集成 wheel
+及其依赖。仅有相同版本号的本地 wheel 或可编辑安装无法提供所需的归档记录。
+
+## 打包与支持状态
+
 打包检查将 sdist 根目录和 wheel 包内的 `compatibility.json` 与仓库根目录的原件逐字节比对。
 检查脚本使用 `build` 依赖的 `packaging` 离线解析两种产物的 `Requires-Dist`。
 `jittor` 和 `jittor-compat` 必须各声明一次，指向 `framework_source` 指定的仓库和提交，
