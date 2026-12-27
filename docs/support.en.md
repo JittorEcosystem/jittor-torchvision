@@ -10,7 +10,7 @@ This integration pins [torchvision v0.29.2](https://github.com/pytorch/vision/tr
 
 | Item | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [Upstream unit tests](testing.en.md) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Passed](validation.en.md#unit-tests)<br>2 selected test nodes |
+| [Upstream unit tests](testing.en.md) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Passed](validation.en.md#unit-tests) · Jittor `f0e8625527aa`<br>Selected test nodes (2) |
 | [Classification](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification) | [Unverified](validation.en.md#classification) | [Passed (historical)](validation.en.md#classification)<br>Selected test run | [Not applicable](validation.en.md#classification) | [Passed](validation.en.md#classification)<br>Official example run |
 | [Detection](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection) | [Unverified](validation.en.md#detection) | [Passed (historical)](validation.en.md#detection)<br>Selected test run | [Not applicable](validation.en.md#detection) | [Blocked](validation.en.md#detection) |
 | [Optical flow](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow) | [Unverified](validation.en.md#optical-flow) | [Passed (historical)](validation.en.md#optical-flow)<br>Selected test run | [Not applicable](validation.en.md#optical-flow) | [Blocked](validation.en.md#optical-flow) |

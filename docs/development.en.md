@@ -14,7 +14,7 @@
   package. Before publishing, run the host tests, build and package check in the
   [testing guide](testing.en.md).
 
-## Task evidence and framework upgrades
+## Suite and task evidence across framework upgrades
 
 [Verify the import path](upstream-guide.en.md), run the pinned checkout with the
 selected weights and record the full Jittor commit used and the device count.
@@ -22,7 +22,17 @@ Both `--record` and `--record-example` require `framework_commit` to match
 `framework_source.commit` in `compatibility.json`. New run IDs include the commit
 so earlier records remain in `support/results.json`.
 
-Before changing the pin, rerun all previously passing tasks on available hardware.
+Rerun all previously passing suites and tasks on available hardware with the new
+framework commit. Verify that they still pass before merging the pin change.
+
+In `support/results.json`, move each earlier passing suite record unchanged from
+`suites` to `historical_suites` under a unique `<suite>:<device>@<full old Jittor SHA>`
+key. The pass and its commit stay visible even when the hardware is unavailable.
+After reviewing a rerun, set `JITTOR_DEVICE` to the tested backend and run
+`python tools/support_matrix.py --record-suite "$STATE/smoke.json" --device "$JITTOR_DEVICE"`.
+The import requires a matching `framework_commit` and refuses to overwrite another
+revision's record.
+
 For unavailable hardware, mark the task as `historical_pass` in `support/scope.json`
 and keep its original `run_id` and scope. Never infer a missing commit.
 Importing a successful rerun can move a historical pass directly to `bounded_pass`.

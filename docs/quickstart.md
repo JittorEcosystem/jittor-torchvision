@@ -16,4 +16,4 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
 
 原因：transforms（resize/interpolate）、算子（NMS、roi_align）是被上层到处隐式依赖的兼容面。
 
-本 checkout 尚未做过设备验证，命令以上游文档为准。
+在[验证记录](validation.md)中核对套件实测的 Jittor 提交。历史通过仅适用于当时的运行。

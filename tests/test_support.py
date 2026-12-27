@@ -118,5 +118,77 @@ def test_task_pass_tracks_framework_revision(tmp_path, group, import_run, commit
     assert runs[run_id] == record
 
 
+@pytest.mark.parametrize("commit", [None, "a" * 40], ids=["missing", "stale"])
+def test_current_suite_requires_pinned_framework(tmp_path, commit):
+    inputs = matrix.load()
+    _, _, results, lock, compat, _ = inputs
+    record = {"backend": "jittor", "suite": "smoke", "device": "cpu", "hardware": "fixture",
+              "nodes": ["test"], "upstream_commit": lock["commit"], "exit_code": 0}
+    if commit:
+        record["framework_commit"] = commit
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(record))
+    args = (path, "cpu", None, results, lock, compat)
+    with pytest.raises(ValueError, match="framework_commit"):
+        matrix.record_suite(*args)
+    results.setdefault("suites", {})["smoke:cpu"] = record
+    with pytest.raises(ValueError, match="framework_commit"):
+        matrix.check(*inputs)
+    # A matching import must not overwrite an unarchived run from an earlier pin.
+    path.write_text(json.dumps(dict(record, framework_commit=compat["framework_source"]["commit"])))
+    with pytest.raises(ValueError, match="framework_commit"):
+        matrix.record_suite(*args)
+    assert results["suites"]["smoke:cpu"] == record
+
+
+def test_suite_history_survives_repin_and_rerun(tmp_path):
+    inputs = matrix.load()
+    scope, _, results, lock, compat, _ = inputs
+    old = compat["framework_source"]["commit"]
+    record = {"backend": "jittor", "suite": "smoke", "device": "ascend", "hardware": "fixture",
+              "nodes": ["one", "two"], "passed": 2, "exit_code": 0,
+              "upstream_commit": lock["commit"], "framework_commit": old}
+    results["suites"] = {"smoke:ascend": record}
+    for case in scope["cases"]:
+        for claim in case["backends"].values():
+            if claim["status"] == "bounded_pass":
+                claim["status"] = "historical_pass"
+    new = "b" * 40
+    compat["framework_source"]["commit"] = new
+    with pytest.raises(ValueError, match="framework_commit"):
+        matrix.check(*inputs)
+    results["historical_suites"] = {"smoke:ascend@" + old: results["suites"].pop("smoke:ascend")}
+    matrix.check(*inputs)
+    for lang, label in (("zh", "通过（历史记录）"), ("en", "Passed (historical)")):
+        row = next(line for line in matrix.support_page(*inputs, lang).splitlines() if "#unit-tests" in line)
+        assert label in row and old[:12] in row
+        line = next(line for line in matrix.validation_page(*inputs, lang).splitlines() if "`smoke`" in line)
+        assert label in line and old in line and lock["commit"][:12] in line
+
+    path = tmp_path / "run.json"
+    current = dict(record, framework_commit=new, nodes=["new"], passed=1)
+    path.write_text(json.dumps(current))
+    matrix.record_suite(path, "ascend", None, results, lock, compat)
+    matrix.check(*inputs)
+    assert results["historical_suites"]["smoke:ascend@" + old] == record
+    for lang in ("zh", "en"):
+        words = matrix.LABELS[lang]
+        row = next(line for line in matrix.support_page(*inputs, lang).splitlines() if "#unit-tests" in line)
+        assert f'[{words["bounded_pass"]}]' in row and words["selected_nodes"] % 1 in row
+        assert words["historical_pass"] in row and words["selected_nodes"] % 2 in row
+        page = matrix.validation_page(*inputs, lang)
+        assert old in page and new in page
+    results["suites"]["smoke:ascend"]["failed"] = 1
+    row = next(line for line in matrix.support_page(*inputs, "en").splitlines() if "#unit-tests" in line)
+    assert "Partially verified" in row and "Passed (historical)" in row
+    record["failed"] = 1
+    with pytest.raises(ValueError, match="historical"):
+        matrix.check(*inputs)
+    record["failed"] = 0
+    del record["framework_commit"]
+    with pytest.raises(ValueError, match="framework_commit"):
+        matrix.check(*inputs)
+
+
 if __name__ == "__main__":
     unittest.main()

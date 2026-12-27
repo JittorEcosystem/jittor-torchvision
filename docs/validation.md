@@ -10,18 +10,18 @@
 
 ## 上游单测
 
-已记录 host：14 项通过、0 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、上游快照与打包契约，不是设备验收。
+已记录 host：17 项通过、0 项跳过（`python tools/run_host_tests.py`）。仅 pin、任务/范围模型、上游快照与打包契约，不是设备验收。
 
 | 设备 | 结果 |
 | --- | --- |
 | CPU | 未验证 |
 | NVIDIA / CUDA | 未验证 |
 | AMD / ROCm | 未验证 |
-| Ascend | 通过 |
+| Ascend | 通过 · Jittor `f0e8625527aa` |
 
 **官方套件 / Ascend**
 
-- `smoke`：采集 2、通过 2、失败 0、跳过 0；硬件 Ascend 910B3 (probe)；commit `4260301135e3`
+- `smoke` · 通过 · 采集 2、通过 2、失败 0、跳过 0，硬件 Ascend 910B3 (probe)，torchvision `4260301135e3`，Jittor `f0e8625527aa39b62280ba936ada1c791ac2158d`
 
 <a id="classification"></a>
 
