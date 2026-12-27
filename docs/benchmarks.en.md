@@ -11,6 +11,7 @@ Use the same upstream version and commit, input, dtype and seed. Report the stea
 median after warmup. Measure the native reference in an independent environment with
 the same configuration. Record the tested Jittor commit, chip model and device count.
 The [suite runner](testing.en.md) records a single pytest run in JSON and JUnit XML.
+If citing that run as task evidence, check for pytest errors first.
 Verify framework sources again in the benchmark processes. Measure latency and throughput
 separately on the current pin. The Jittor side must run without fallback and with
 outputs on the claimed device.

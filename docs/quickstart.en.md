@@ -18,6 +18,7 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
    examples inside that checkout as their own documentation says (task list and entry
    points on the [support page](support.en.md));
 4. Run the [upstream tests](upstream-guide.en.md) and keep the JSON and JUnit XML from the same run.
+   Check `errors` in the JSON before using official tests as task evidence.
    Follow the [development guide](development.en.md)
    to record the Jittor commit, environment, device count and result.
 

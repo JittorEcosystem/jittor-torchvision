@@ -43,6 +43,13 @@ A missing or nonzero exit code keeps the run partially verified even if every
 applicable node passed. The support table shows Passed for a device only when all
 its current suite records pass.
 
+## Task pass evidence
+
+When importing official tests for a task, `--record` rejects a nonzero `errors` count
+even if `exit_code` is 0. `--check` applies the same rule to `official_runs` linked
+to current and historical task passes. Standalone examples imported with
+`--record-example` need no pytest counts.
+
 ## Packaging and support status
 
 The package check compares `compatibility.json` at the sdist root and inside the

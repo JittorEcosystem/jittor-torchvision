@@ -59,6 +59,7 @@ environment separate from these exports.
 
 Run the [suite](testing.en.md) in this environment. The runner checks both framework
 sources and manages the JUnit output path. Leave JUnit options out of `--pytest-arg`.
-Check the pytest exit code even if all applicable nodes passed.
+Check both the pytest exit code and `errors` in the JSON. A run with errors cannot
+support a task pass even when pytest exits with code 0.
 For [example tasks](development.en.md), still verify the full Jittor commit
 from the checkout or build record used for the run.
