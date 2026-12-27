@@ -40,7 +40,7 @@ python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 
 ## 任务通过证据
 
-用 `--record` 为任务导入官方测试记录时，即使 `exit_code` 为 0，只要 `errors` 非零，导入就会失败。
+用 `--record` 为任务导入官方测试记录时，即使 `exit_code` 为 0，只要 `failed`、`errors` 或 `skipped` 中任一项非零，导入就会失败。
 `--check` 也会检查当前和历史通过任务引用的 `official_runs` 记录。
 用 `--record-example` 导入的独立示例无需提供 pytest 统计字段。
 
