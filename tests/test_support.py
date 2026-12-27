@@ -119,7 +119,8 @@ def test_task_pass_tracks_framework_revision(tmp_path, group, import_run, commit
 
 
 @pytest.mark.parametrize("stage", ["import", "bounded_pass", "historical_pass"])
-def test_official_task_rejects_pytest_errors(tmp_path, stage):
+@pytest.mark.parametrize("count", ["failed", "errors", "skipped"])
+def test_official_task_rejects_unsuccessful_pytest_runs(tmp_path, stage, count):
     inputs = matrix.load()
     scope, _, results, lock, compat, _ = inputs
     case = scope["cases"][0]
@@ -130,8 +131,8 @@ def test_official_task_rejects_pytest_errors(tmp_path, stage):
     path = tmp_path / "run.json"
     args = (path, case["id"], "cpu", None, scope, results, lock, compat)
     if stage == "import":
-        path.write_text(json.dumps(dict(record, errors=1)))
-        with pytest.raises(ValueError, match="errors"):
+        path.write_text(json.dumps({**record, count: 1}))
+        with pytest.raises(ValueError, match=count):
             matrix.record_case(*args)
         assert case["backends"]["cpu"] == {"status": "unverified"}
         return
@@ -142,8 +143,8 @@ def test_official_task_rejects_pytest_errors(tmp_path, stage):
     assert claim["status"] == "bounded_pass"
     claim["status"] = stage
     matrix.check(*inputs)
-    results["official_runs"][claim["run_id"]]["errors"] = 1
-    with pytest.raises(ValueError, match="errors"):
+    results["official_runs"][claim["run_id"]][count] = 1
+    with pytest.raises(ValueError, match=count):
         matrix.check(*inputs)
 
 

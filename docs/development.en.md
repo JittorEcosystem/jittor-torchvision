@@ -44,8 +44,9 @@ revision's record. After import, check the suite status on the [validation page]
 Runs with errors or a nonzero exit remain partially verified and cannot be archived as passes.
 
 For unavailable hardware, mark the task as `historical_pass` in `support/scope.json`
-and keep its original `run_id` and scope. Check any linked official
-test run for pytest errors before retaining the pass. Never infer a missing commit.
+and keep its original `run_id` and scope. For each linked official test run, verify that
+pytest exited with code 0 and that applicable nodes had no failures, errors or skips.
+Never infer a missing commit.
 Importing a successful rerun can move a historical pass directly to `bounded_pass`.
 Regenerate both languages with `python tools/support_matrix.py`, then run
 `python tools/support_matrix.py --check`.

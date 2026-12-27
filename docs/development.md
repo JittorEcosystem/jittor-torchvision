@@ -36,6 +36,6 @@ Jittor 完整提交和设备数。导入任务证据时，`--record` 和 `--reco
 
 任务缺少相应硬件时，在
 `support/scope.json` 中将对应任务标为 `historical_pass`，保留原 `run_id` 和验证范围。
-保留历史通过前，确认关联的官方测试记录没有 pytest 错误。
+保留历史通过前，确认关联的官方测试记录中 pytest 退出码为 0，且适用节点无失败、错误或跳过。
 旧记录缺少提交时不得推测补填。复验通过后可直接导入新记录，恢复为 `bounded_pass`。
 运行 `python tools/support_matrix.py` 重新生成中英文页面，再执行 `python tools/support_matrix.py --check`。

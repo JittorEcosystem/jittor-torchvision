@@ -12,7 +12,8 @@ median after warmup. Measure the native reference in an independent environment 
 the same configuration. Record the tested Jittor commit, chip model and device count.
 The [suite runner](testing.en.md) records a single pytest run in JSON and JUnit XML.
 When citing suite results, include the suite name and selected test paths from the JSON.
-If citing that run as task evidence, check for pytest errors first.
+Before citing a run as task evidence, verify that pytest exited with code 0
+and that applicable nodes had no failures, errors or skips.
 Verify framework sources again in the benchmark processes. Measure latency and throughput
 separately on the current pin. The Jittor side must run without fallback and with
 outputs on the claimed device.
