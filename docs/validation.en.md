@@ -10,7 +10,7 @@ Sections follow the order in the support table. Each section records device stat
 
 ## Upstream unit tests
 
-Recorded host: 10 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
+Recorded host: 14 passed, 0 skipped (`python tools/run_host_tests.py`). Pins, the task/scope model, the upstream snapshot and packaging only; no device acceptance.
 
 | Device | Result |
 | --- | --- |
@@ -32,13 +32,13 @@ Upstream example: [`references/classification`](https://github.com/pytorch/visio
 | Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Passed | official suite references/classification/train.py |
+| NVIDIA / CUDA | Passed (historical) | official suite references/classification/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Passed | official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0) |
 
-See `classification:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+See `classification:cuda` in [support/results.json](../support/results.json) (Jittor commit unrecorded).
 
-See `example:classification:ascend` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+See `example:classification:ascend` in [support/results.json](../support/results.json) (Jittor commit `f0e8625527aa39b62280ba936ada1c791ac2158d`).
 
 <a id="detection"></a>
 
@@ -49,11 +49,11 @@ Upstream example: [`references/detection`](https://github.com/pytorch/vision/tre
 | Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Passed | official suite references/detection/train.py |
+| NVIDIA / CUDA | Passed (historical) | official suite references/detection/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | The official detection script on the pinned version exited because the Faster R-CNN RPN matcher requires torch._assert. With synchronous execution on one Ascend 910B3, candidate f22015a061489625fe551161326456745aac3baa used real torchvision, Faster R-CNN ResNet-50 FPN v2, and the same synthetic COCO data to complete one training epoch, COCO evaluation, and checkpoint save. CPU fallback was zero and exit status was 0. The synthetic validation set yielded bbox AP of 0. |
 
-See `detection:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+See `detection:cuda` in [support/results.json](../support/results.json) (Jittor commit unrecorded).
 
 <a id="optical-flow"></a>
 
@@ -64,11 +64,11 @@ Upstream example: [`references/optical_flow`](https://github.com/pytorch/vision/
 | Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Passed | official suite references/optical_flow/train.py |
+| NVIDIA / CUDA | Passed (historical) | official suite references/optical_flow/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | The official RAFT-Small script on the pinned Jittor version stopped when KittiFlow read the first batch of 16-bit optical-flow PNGs because the torchvision image extension was unavailable. Candidate f22015a061489625fe551161326456745aac3baa completed one training epoch on one Ascend 910B3 with real torchvision and the same two synthetic KITTI samples. CPU fallback was zero and the exit status was 0. The sample RGB channel order was checked against native torchvision decoding. |
 
-See `optical-flow:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+See `optical-flow:cuda` in [support/results.json](../support/results.json) (Jittor commit unrecorded).
 
 <a id="segmentation"></a>
 
@@ -79,11 +79,11 @@ Upstream example: [`references/segmentation`](https://github.com/pytorch/vision/
 | Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Passed | official suite references/segmentation/train.py |
+| NVIDIA / CUDA | Passed (historical) | official suite references/segmentation/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | The official segmentation script exited with status 1 on the pinned Jittor version because data augmentation called torch.randint with an unsupported size keyword. Candidate f22015a061489625fe551161326456745aac3baa completed one training and validation epoch on one Ascend 910B3 with real torchvision, DeepLabV3 ResNet-50, and the same synthetic COCO data. CPU fallback was zero and the exit status was 0. The isolated wheel installation from the same candidate also completed training and evaluation with a separate compilation cache and zero CPU fallback. The reported mean IoU was NaN because several classes were absent from the validation set. |
 
-See `segmentation:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+See `segmentation:cuda` in [support/results.json](../support/results.json) (Jittor commit unrecorded).
 
 <a id="similarity"></a>
 
@@ -94,11 +94,11 @@ Upstream example: [`references/similarity`](https://github.com/pytorch/vision/tr
 | Device | Result | Scope and limitations |
 | --- | --- | --- |
 | CPU | Unverified | All configurations unverified |
-| NVIDIA / CUDA | Passed | official suite references/similarity/train.py |
+| NVIDIA / CUDA | Passed (historical) | official suite references/similarity/train.py |
 | AMD / ROCm | Not applicable | ROCm is out of scope for this repository |
 | Ascend | Blocked | The full evaluation rerun on the pinned build exited while reading FashionMNIST because Tensor.ndimension was missing. An earlier device-side torch.cdist reproducer failed when it requested 102.4 GB of ACL workspace. Candidate commit 262357055e282b03cb80570a8b74dc3a8b34b217 uses matrix multiplication for Euclidean distances. The official script completed one FashionMNIST epoch, full test-set evaluation and checkpoint save on Ascend 910B3. With synchronous execution and backend_fallback=error, it exited with status 0 and reported 93.478% accuracy at threshold 0.33. Using that checkpoint, candidate f22015a061489625fe551161326456745aac3baa repeated the full test-set evaluation on one Ascend 910B3 with zero CPU fallback and reproduced 93.478% accuracy at threshold 0.33. |
 
-See `similarity:cuda` in [support/results.json](../support/results.json) (written by `python tools/run_upstream_tests.py`).
+See `similarity:cuda` in [support/results.json](../support/results.json) (Jittor commit unrecorded).
 
 <a id="depth"></a>
 

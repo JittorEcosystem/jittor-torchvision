@@ -7,7 +7,7 @@ in the test environment.
 python tools/run_host_tests.py           # pins, task/scope model, upstream example inventory (pytest)
 python -m build                          # build the sdist, then the wheel from the sdist
 python tools/check_package.py            # check the artifacts in dist/
-python tools/support_matrix.py --check   # pages and snapshot match support/
+python tools/support_matrix.py --check   # check task revisions, generated pages and snapshot
 python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 ```
 
@@ -20,5 +20,7 @@ CI also installs the wheel with `--no-deps` outside the checkout and uses `pytho
 check the full result of `jittor_torchvision.compatibility()`.
 
 Host contracts cover pins, packaging, task scope and the upstream example inventory.
-Device support requires a separate run. Record results on the [validation page](validation.en.md) following the
-[development guide](development.en.md).
+Device support requires a separate run. `--check` rejects a `bounded_pass` task if
+`framework_commit` is missing or differs from the current pin. “Passed (historical)”
+on the [validation page](validation.en.md) applies only to the earlier run.
+See the [development guide](development.en.md) for revalidation.

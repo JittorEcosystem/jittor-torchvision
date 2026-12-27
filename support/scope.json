@@ -26,7 +26,7 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "historical_pass",
           "run_id": "classification:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "scope": "official suite references/classification/train.py"
@@ -94,7 +94,7 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "historical_pass",
           "run_id": "detection:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "scope": "official suite references/detection/train.py"
@@ -128,7 +128,7 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "historical_pass",
           "run_id": "optical-flow:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "scope": "official suite references/optical_flow/train.py"
@@ -162,7 +162,7 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "historical_pass",
           "run_id": "segmentation:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "scope": "official suite references/segmentation/train.py"
@@ -196,7 +196,7 @@
           "status": "unverified"
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "historical_pass",
           "run_id": "similarity:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "scope": "official suite references/similarity/train.py"
