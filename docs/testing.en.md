@@ -78,12 +78,12 @@ historical passes.
 - Import unit test runs such as `smoke` with `--record-suite`. Keep the JSON and
   JUnit XML together. A suite run alone cannot establish a task pass.
 
-When importing official tests for a task, `--record` requires a nonempty list of
-executed test IDs in `nodes`. Each ID must be a nonblank string. The exit code
+For official task tests, `--record` requires `backend` to be `jittor` and `nodes` to
+list at least one executed test ID. Each ID must be a nonblank string. The exit code
 (`exit_code`) and the counts for `failed`, `errors` and `skipped` must all be zero.
 `--check` applies the same rules to `official_runs` linked to current and historical
-task passes. Standalone examples imported with `--record-example` need neither
-`nodes` nor pytest counts.
+task passes. Standalone examples imported with `--record-example` do not require
+`backend`, `nodes` or pytest counts.
 
 ## Packaging and support status
 

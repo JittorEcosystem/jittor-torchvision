@@ -10,7 +10,7 @@ Sections follow the order in the support table. Each section records device stat
 
 ## Upstream unit tests
 
-Recorded host: 106 passed, 0 skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, devices and example paths in evidence, the upstream snapshot, suite backends, test selections and node IDs, provenance and packaging. Device support requires a separate run.
+Recorded host: 112 passed, 0 skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, devices and example paths in evidence, the upstream snapshot, backends for suites and official task tests, test selections and node IDs, provenance and packaging. Device support requires a separate run.
 
 | Device | Result |
 | --- | --- |

@@ -43,13 +43,13 @@ LABELS = {
         "not_applicable": "不适用",
         "intro": "先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。当前和历史任务通过记录的设备与上游路径须匹配对应任务。新记录须注明实际使用的设备数。套件运行器在收集测试前核对 Jittor 和 compat 来源，只从本次 pytest 生成的 JUnit 报告读取节点。当前套件记录的 `backend` 必须为 `jittor`，套件名和测试路径须与 `support/upstream-suites.json` 一致。",
         "baseline": "当前集成固定使用 [%s %s](%s/tree/%s) 和 [Jittor %s](%s/tree/%s)。",
-        "legend": "通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示覆盖不完整或套件未通过。套件记录的 `nodes` 须为非空列表，每个测试 ID 都须是非空白字符串。套件通过要求至少执行一个适用节点，pytest 退出码为 0，且适用节点无失败、错误或跳过。当前和历史任务通过所引用的官方测试记录也必须满足这些条件。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
+        "legend": "通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示覆盖不完整或套件未通过。套件记录的 `nodes` 须为非空列表，每个测试 ID 都须是非空白字符串。套件通过要求至少执行一个适用节点，pytest 退出码为 0，且适用节点无失败、错误或跳过。当前和历史任务通过所引用的官方测试记录也必须满足这些条件，且 `backend` 必须为 `jittor`。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
         "testing": "验收与复现方法",
         "selected_nodes": "%d 个选定测试节点",
         "example_run": "官方示例记录",
         "official_run": "选定测试记录",
         "val_intro": "章节顺序与支持表一致。每节列出设备状态、验证范围、运行证据和阻塞原因。",
-        "host": "已记录 host：%d 项通过、%d 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、证据中的设备与示例路径、上游快照、套件后端、测试选择与节点 ID、来源检查与打包。设备支持需另行实测。",
+        "host": "已记录 host：%d 项通过、%d 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、证据中的设备与示例路径、上游快照、套件与官方测试记录的后端、测试选择与节点 ID、来源检查与打包。设备支持需另行实测。",
         "all_unverified": "全部配置未验证",
         "no_config": "尚未登记配置",
         "example": "上游示例",
@@ -80,13 +80,13 @@ LABELS = {
         "not_applicable": "Not applicable",
         "intro": "Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details. Evidence for current and historical task passes must match the claimed device and upstream example. New task records must give the number of devices used. The suite runner verifies Jittor and compat sources before collection and reads nodes only from the JUnit report produced by that pytest run. Current suite records require `jittor` as the `backend`. Suite names and test paths must match `support/upstream-suites.json`.",
         "baseline": "This integration pins [%s %s](%s/tree/%s) and [Jittor %s](%s/tree/%s).",
-        "legend": "Passed applies to the recorded scope. Historical passes preserve earlier results and do not establish support for the current Jittor commit. Partially verified indicates incomplete coverage or an unsuccessful suite run. Suite records require a nonempty list of test IDs in `nodes`, each a nonblank string. A suite passes when pytest runs at least one applicable test, exits with code 0 and reports no failures, errors or skips among applicable tests. The same conditions apply to official tests cited for current and historical task passes. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
+        "legend": "Passed applies to the recorded scope. Historical passes preserve earlier results and do not establish support for the current Jittor commit. Partially verified indicates incomplete coverage or an unsuccessful suite run. Suite records require a nonempty list of test IDs in `nodes`, each a nonblank string. A suite passes when pytest runs at least one applicable test, exits with code 0 and reports no failures, errors or skips among applicable tests. Official tests cited for current and historical task passes must meet the same conditions and specify `jittor` as the `backend`. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
         "testing": "Acceptance and reproduction",
         "selected_nodes": "Selected test nodes (%d)",
         "example_run": "Official example run",
         "official_run": "Selected test run",
         "val_intro": "Sections follow the order in the support table. Each section records device status, validation scope, run evidence and blockers.",
-        "host": "Recorded host: %d passed, %d skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, devices and example paths in evidence, the upstream snapshot, suite backends, test selections and node IDs, provenance and packaging. Device support requires a separate run.",
+        "host": "Recorded host: %d passed, %d skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, devices and example paths in evidence, the upstream snapshot, backends for suites and official task tests, test selections and node IDs, provenance and packaging. Device support requires a separate run.",
         "all_unverified": "All configurations unverified",
         "no_config": "No configuration registered",
         "example": "Upstream example",
@@ -197,6 +197,8 @@ def check_task_identity(record, case, device, lock, *, official):
 
 
 def check_official_task_evidence(record, run_id):
+    if record.get("backend") != "jittor":
+        raise ValueError("official task evidence backend must be jittor: " + run_id)
     for field in ("failed", "errors", "skipped"):
         if record.get(field):
             raise ValueError(f"official task evidence has {field}={record[field]}: {run_id}")
@@ -336,8 +338,6 @@ def save_task_run(case, device, results, group, data, compat, description):
 
 def record_case(path, case_id, device, hardware, scope, results, lock, compat):
     data = json.loads(path.read_text(encoding="utf-8"))
-    if data.get("backend") != "jittor":
-        raise ValueError("evidence backend must be jittor")
     case = next(c for c in scope["cases"] if c["id"] == case_id)
     check_task_identity(data, case, device, lock, official=True)
     if data.get("exit_code") != 0:

@@ -59,8 +59,8 @@ environment separate from these exports.
 
 Run the [suite](testing.en.md) in this environment. The runner checks both framework
 sources and manages the JUnit output path. Leave JUnit options out of `--pytest-arg`.
-In the suite JSON, `backend` identifies the framework (`jittor`) and `device` identifies
-the execution device (for example, `cpu`).
+Both suite records and official tests cited for task passes require `jittor` as
+the `backend`. The `device` field identifies the execution device (for example, `cpu`).
 The `nodes` field must list at least one executed test ID. Each ID must be a nonblank string.
 Even if pytest exits with code 0, a run cannot support a task pass if the JSON
 reports a nonzero count for `failed`, `errors` or `skipped`.

@@ -61,10 +61,11 @@ exit 1, 2 collected, 1 passed, 0 failed, 1 error, 0 skipped
 - 用 `--record-suite` 导入 `smoke` 等单测套件的运行记录，保留同次运行的 JSON 和 JUnit XML。
   仅凭套件运行无法证明任务通过。
 
-用 `--record` 为任务导入官方测试记录时，`nodes` 必须是非空列表，列出已执行的测试节点 ID。每个 ID 必须是字符串，不能为空或仅含空白字符。
+用 `--record` 为任务导入官方测试记录时，`backend` 必须为 `jittor`。
+`nodes` 必须是非空列表，列出已执行的测试节点 ID。每个 ID 必须是字符串，不能为空或仅含空白字符。
 `exit_code`、`failed`、`errors` 和 `skipped` 都必须为 0。
 `--check` 也会检查当前和历史通过任务引用的 `official_runs` 记录。
-用 `--record-example` 导入的独立示例无需提供 `nodes` 或 pytest 统计字段。
+用 `--record-example` 导入的独立示例无需提供 `backend`、`nodes` 或 pytest 统计字段。
 
 ## 打包与支持状态
 
