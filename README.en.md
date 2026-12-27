@@ -16,15 +16,15 @@ modifies no upstream code.
 | jittor-compat | 2.0.2 / `f0e862552` |
 | This adapter | 2.0.0.dev1 (development) |
 
-**114 host tests** pass, covering pins, task scope, unique task run IDs, evidence revisions,
+**118 host tests** pass, covering pins, task scope, unique task run IDs, evidence revisions,
 devices and example paths, the upstream snapshot, backends for suites and official task tests,
 test selections and node IDs, runtime sources, JUnit reports and pytest outcomes.
 [Packaging checks](docs/testing.en.md) verify both framework sources in the sdist
 and wheel and confirm that the installed wheel can read the full `compatibility.json`.
 `support/tasks.json` registers
 7 **official upstream examples at the pinned commit** (paths on the [support page](docs/support.en.md)). The
-[validation page](docs/validation.en.md) lists device status, Jittor commits and blockers
-by suite and task. New task records include the number of devices used. Earlier runs
+[validation page](docs/validation.en.md) lists device status, source commits for torchvision and Jittor,
+and blockers by suite and task. New task records include the number of devices used. Earlier runs
 without a count show “unrecorded”. Five CUDA passes have no recorded Jittor commit
 and are retained as historical results. See the [development guide](docs/development.en.md) for revalidation.
 
