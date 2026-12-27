@@ -34,6 +34,14 @@ If the new XML is missing or cannot be parsed, the runner reports an error and
 leaves both previous files intact. It saves complete reports for diagnosis even
 when pytest exits with a nonzero code.
 
+The runner’s final line shows the pytest exit code and counts for applicable nodes.
+Setup errors count toward `errors` in the JSON and appear separately from assertion
+failures. This example shows one passing test and one setup error.
+
+```text
+exit 1, 2 collected, 1 passed, 0 failed, 1 error, 0 skipped
+```
+
 Both `--record-suite` and `--check` validate current suite records. The JSON field
 `suite` must name a suite in `support/upstream-suites.json`. The `suites` mapping
 must contain only that suite and its exact list of paths in the declared order.

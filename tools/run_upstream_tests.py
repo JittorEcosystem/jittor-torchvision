@@ -217,8 +217,9 @@ def main(argv=None):
         **counts,
     }
     args.evidence.write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
-    print("exit %d, %d collected, %d passed, %d failed, %d skipped"
-          % (code, counts["collected"], counts["passed"], counts["failed"], counts["skipped"]))
+    error_label = "error" if counts["errors"] == 1 else "errors"
+    print(f"exit {code}, {counts['collected']} collected, {counts['passed']} passed, "
+          f"{counts['failed']} failed, {counts['errors']} {error_label}, {counts['skipped']} skipped")
     return code
 
 
