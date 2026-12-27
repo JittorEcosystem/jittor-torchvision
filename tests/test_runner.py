@@ -45,9 +45,11 @@ def suite(tmp_path, monkeypatch):
     return pin, site, tmp_path / "run.json"
 
 
-def test_pinned_suite(suite):
+def test_pinned_suite(suite, capfd):
     pin, _, evidence = suite
     assert runner.main(["--evidence", str(evidence)]) == 0
+    summary = capfd.readouterr().out.splitlines()[-1]
+    assert summary == "exit 0, 1 collected, 1 passed, 0 failed, 0 errors, 0 skipped"
     record = json.loads(evidence.read_text())
     assert record["passed"] == 1
     assert record["framework_commit"] == pin["commit"]
@@ -55,6 +57,20 @@ def test_pinned_suite(suite):
     assert sources["jittor"]["url"].endswith("/" + pin["commit"])
     assert sources["jittor"]["subdirectory"] is None
     assert sources["jittor-compat"] == dict(sources["jittor"], subdirectory="compat")
+
+
+def test_summary_reports_setup_error(suite, capfd):
+    _, _, evidence = suite
+    (runner.ROOT / "upstream/snapshot/test_probe.py").write_text(
+        "def setup_function(): raise RuntimeError('setup failed')\n"
+        "def test_probe(): pass\n"
+    )
+    assert runner.main(["--evidence", str(evidence)]) == 1
+    record = json.loads(evidence.read_text())
+    assert record["exit_code"] == record["errors"] == 1
+    assert record["failed"] == record["skipped"] == 0
+    summary = capfd.readouterr().out.splitlines()[-1]
+    assert summary == "exit 1, 1 collected, 0 passed, 0 failed, 1 error, 0 skipped"
 
 
 def test_suite_rerun_replaces_both_reports(suite, monkeypatch):

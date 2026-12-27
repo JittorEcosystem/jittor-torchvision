@@ -27,6 +27,13 @@ python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 传入 `--junitxml` 或 `--junit-xml`。如果本次 XML 缺失或无法解析，运行器报错，
 原有 JSON 和 XML 保持不变。即使 pytest 返回非零退出码，完整的报告仍会保存以供排查。
 
+运行器在终端末行显示 pytest 退出码和适用节点的统计。测试准备阶段的错误计入 JSON 的 `errors` 字段，
+与断言失败分开显示。例如，两个适用节点中一个通过、另一个在准备阶段出错时，末行如下。
+
+```text
+exit 1, 2 collected, 1 passed, 0 failed, 1 error, 0 skipped
+```
+
 `--record-suite` 和 `--check` 都会核对当前套件记录。JSON 中的 `suite` 必须是
 `support/upstream-suites.json` 声明的名称，`suites` 只能包含该套件，路径列表及顺序须完全一致。
 例如，`smoke` 选择的是 `test/test_architecture_ops.py`，不能把这次运行登记为 `models`。
