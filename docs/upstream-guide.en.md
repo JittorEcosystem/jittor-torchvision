@@ -8,8 +8,8 @@ Upstream: https://github.com/pytorch/vision @ `4260301135e34180d865426765487113f
   and entry point); `support/tasks.json` is the task view of that inventory;
 - `upstream/snapshot/` is a verbatim copy of the selected official tests and their
   licence, with each file's SHA-256 in `upstream/lock.json`;
-- `support/upstream-suites.json` records the runnable selections from that snapshot;
-  run them with `tools/run_upstream_tests.py`;
+- `support/upstream-suites.json` lists suite names and test paths in the snapshot.
+  Pass one of those names to `tools/run_upstream_tests.py` with `--suite`.
 - Failures are recorded as upstream defects here, never worked around.
 
 ## Check out the pinned source

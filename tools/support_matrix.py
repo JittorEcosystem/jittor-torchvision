@@ -41,7 +41,7 @@ LABELS = {
         "partial": "部分验证",
         "blocked": "阻塞",
         "not_applicable": "不适用",
-        "intro": "先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。套件运行器在收集测试前核对 Jittor 和 compat 来源，只从本次 pytest 生成的 JUnit 报告读取节点。",
+        "intro": "先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。套件运行器在收集测试前核对 Jittor 和 compat 来源，只从本次 pytest 生成的 JUnit 报告读取节点。当前套件记录中的名称和测试路径须与 `support/upstream-suites.json` 一致。",
         "baseline": "当前集成固定使用 [%s %s](%s/tree/%s) 和 [Jittor %s](%s/tree/%s)。",
         "legend": "通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示覆盖不完整或套件未通过。套件通过要求 pytest 退出码为 0，且适用节点无失败、错误或跳过。有 pytest 错误的官方测试记录不能作为任务通过的依据。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
         "testing": "验收与复现方法",
@@ -49,7 +49,7 @@ LABELS = {
         "example_run": "官方示例记录",
         "official_run": "选定测试记录",
         "val_intro": "章节顺序与支持表一致。每节列出设备状态、验证范围、运行证据和阻塞原因。",
-        "host": "已记录 host：%d 项通过、%d 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、上游快照、套件来源检查与打包。设备支持需另行实测。",
+        "host": "已记录 host：%d 项通过、%d 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、上游快照、套件选择、来源检查与打包。设备支持需另行实测。",
         "all_unverified": "全部配置未验证",
         "no_config": "尚未登记配置",
         "example": "上游示例",
@@ -78,7 +78,7 @@ LABELS = {
         "partial": "Partially verified",
         "blocked": "Blocked",
         "not_applicable": "Not applicable",
-        "intro": "Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details. The suite runner verifies Jittor and compat sources before collection and reads nodes only from the JUnit report produced by that pytest run.",
+        "intro": "Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details. The suite runner verifies Jittor and compat sources before collection and reads nodes only from the JUnit report produced by that pytest run. Current suite names and test paths must match `support/upstream-suites.json`.",
         "baseline": "This integration pins [%s %s](%s/tree/%s) and [Jittor %s](%s/tree/%s).",
         "legend": "Passed applies to the recorded scope. Historical passes preserve earlier results and do not establish support for the current Jittor commit. Partially verified indicates incomplete coverage or an unsuccessful suite run. A suite pass requires pytest exit code 0 and no failures, errors or skips among applicable nodes. Official test runs with pytest errors cannot support a task pass. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
         "testing": "Acceptance and reproduction",
@@ -86,7 +86,7 @@ LABELS = {
         "example_run": "Official example run",
         "official_run": "Selected test run",
         "val_intro": "Sections follow the order in the support table. Each section records device status, validation scope, run evidence and blockers.",
-        "host": "Recorded host: %d passed, %d skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, the upstream snapshot, suite provenance and packaging. Device support requires a separate run.",
+        "host": "Recorded host: %d passed, %d skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, the upstream snapshot, suite selections, provenance and packaging. Device support requires a separate run.",
         "all_unverified": "All configurations unverified",
         "no_config": "No configuration registered",
         "example": "Upstream example",
@@ -158,6 +158,18 @@ def check_framework(record, compat, run_id):
         raise ValueError("missing or mismatched framework_commit for " + run_id)
 
 
+def check_current_suite(record, compat, suites, run_id):
+    check_framework(record, compat, run_id)
+    name = record.get("suite")
+    declared = suites["suites"]
+    if not isinstance(name, str) or name not in declared:
+        raise ValueError("unknown suite: " + str(name))
+    if run_id != name + ":" + record["device"]:
+        raise ValueError("suite record key differs from suite or device: " + run_id)
+    if record.get("suites") != {name: declared[name]}:
+        raise ValueError("suite selection differs from support/upstream-suites.json: " + run_id)
+
+
 def check(scope, tasks, results, lock, compat, suites):
     if compat["upstream"]["commit"] != lock["commit"]:
         raise ValueError("compatibility.json and upstream/lock.json disagree on the commit")
@@ -192,7 +204,7 @@ def check(scope, tasks, results, lock, compat, suites):
             if not record.get("hardware"):
                 raise ValueError("suite record has no hardware identity: " + run_id)
             if group == "suites":
-                check_framework(record, compat, run_id)
+                check_current_suite(record, compat, suites, run_id)
                 continue
             commit = record.get("framework_commit")
             if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
@@ -228,7 +240,7 @@ def check(scope, tasks, results, lock, compat, suites):
     return by_id
 
 
-def record_suite(path, device, hardware, results, lock, compat):
+def record_suite(path, device, hardware, results, lock, compat, suites):
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("backend") != "jittor" or data.get("device") != device:
         raise ValueError("evidence backend/device differs from the claim")
@@ -241,7 +253,7 @@ def record_suite(path, device, hardware, results, lock, compat):
     if not data.get("nodes"):
         raise ValueError("evidence has no executed nodes")
     run_id = str(data.get("suite")) + ":" + device
-    check_framework(data, compat, run_id)
+    check_current_suite(data, compat, suites, run_id)
     runs = results.setdefault("suites", {})
     if run_id in runs:
         check_framework(runs[run_id], compat, run_id)
@@ -450,7 +462,7 @@ def main(argv=None):
     if args.record_suite:
         if not args.device:
             parser.error("--record-suite needs --device")
-        changed = record_suite(args.record_suite, args.device, args.hardware, results, lock, compat)
+        changed = record_suite(args.record_suite, args.device, args.hardware, results, lock, compat, suites)
     if args.record:
         if not (args.case and args.device):
             parser.error("--record needs --case and --device")
