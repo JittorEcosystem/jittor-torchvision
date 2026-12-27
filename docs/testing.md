@@ -34,6 +34,12 @@ python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 即使所有适用节点都通过，退出码非零或缺失时，该记录仍显示为“部分验证”。
 同一设备的当前套件记录须全部通过，支持表才会显示“通过”。
 
+## 任务通过证据
+
+用 `--record` 为任务导入官方测试记录时，即使 `exit_code` 为 0，只要 `errors` 非零，导入就会失败。
+`--check` 也会检查当前和历史通过任务引用的 `official_runs` 记录。
+用 `--record-example` 导入的独立示例无需提供 pytest 统计字段。
+
 ## 打包与支持状态
 
 打包检查将 sdist 根目录和 wheel 包内的 `compatibility.json` 与仓库根目录的原件逐字节比对。

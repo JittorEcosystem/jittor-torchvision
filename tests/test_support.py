@@ -118,6 +118,35 @@ def test_task_pass_tracks_framework_revision(tmp_path, group, import_run, commit
     assert runs[run_id] == record
 
 
+@pytest.mark.parametrize("stage", ["import", "bounded_pass", "historical_pass"])
+def test_official_task_rejects_pytest_errors(tmp_path, stage):
+    inputs = matrix.load()
+    scope, _, results, lock, compat, _ = inputs
+    case = scope["cases"][0]
+    case["backends"]["cpu"] = {"status": "unverified"}
+    record = {"backend": "jittor", "suite": "fixture", "device": "cpu", "hardware": "fixture",
+              "nodes": ["test"], "exit_code": 0, "failed": 0, "skipped": 0, "errors": 0,
+              "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"]}
+    path = tmp_path / "run.json"
+    args = (path, case["id"], "cpu", None, scope, results, lock, compat)
+    if stage == "import":
+        path.write_text(json.dumps(dict(record, errors=1)))
+        with pytest.raises(ValueError, match="errors"):
+            matrix.record_case(*args)
+        assert case["backends"]["cpu"] == {"status": "unverified"}
+        return
+
+    path.write_text(json.dumps(record))
+    matrix.record_case(*args)
+    claim = case["backends"]["cpu"]
+    assert claim["status"] == "bounded_pass"
+    claim["status"] = stage
+    matrix.check(*inputs)
+    results["official_runs"][claim["run_id"]]["errors"] = 1
+    with pytest.raises(ValueError, match="errors"):
+        matrix.check(*inputs)
+
+
 @pytest.mark.parametrize("commit", [None, "a" * 40], ids=["missing", "stale"])
 def test_current_suite_requires_pinned_framework(tmp_path, commit):
     inputs = matrix.load()
