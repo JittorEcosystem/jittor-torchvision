@@ -51,10 +51,12 @@ its current suite records pass.
 
 ## Task pass evidence
 
-When importing official tests for a task, `--record` rejects any nonzero count in
-`failed`, `errors` or `skipped`, even if `exit_code` is 0. `--check` applies the same rule to `official_runs` linked
-to current and historical task passes. Standalone examples imported with
-`--record-example` need no pytest counts.
+When importing official tests for a task, `--record` requires a nonempty list of
+executed test IDs in `nodes`. Each ID must be a nonblank string. The exit code
+(`exit_code`) and the counts for `failed`, `errors` and `skipped` must all be zero.
+`--check` applies the same rules to `official_runs` linked to current and historical
+task passes. Standalone examples imported with `--record-example` need neither
+`nodes` nor pytest counts.
 
 ## Packaging and support status
 
