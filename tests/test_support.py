@@ -167,6 +167,28 @@ def suite_record(lock, compat, suites, name="smoke"):
             "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"]}
 
 
+@pytest.mark.parametrize("backend", [None, "torch"], ids=["missing", "torch"])
+@pytest.mark.parametrize("exit_code", [0, 1], ids=["passing", "partial"])
+def test_current_suite_requires_jittor_backend(tmp_path, backend, exit_code):
+    inputs = matrix.load()
+    _, _, results, lock, compat, suites = inputs
+    record = suite_record(lock, compat, suites)
+    record["exit_code"] = exit_code
+    if backend is None:
+        del record["backend"]
+    else:
+        record["backend"] = backend
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(record))
+    results["suites"] = {}
+    with pytest.raises(ValueError, match="backend"):
+        matrix.record_suite(path, "cpu", None, results, lock, compat, suites)
+    assert not results["suites"]
+    results["suites"]["smoke:cpu"] = record
+    with pytest.raises(ValueError, match="backend"):
+        matrix.check(*inputs)
+
+
 @pytest.mark.parametrize("name,selection", [
     ("unknown", {"unknown": ["test/test_architecture_ops.py"]}),
     ("models", {"smoke": ["test/test_architecture_ops.py"]}),

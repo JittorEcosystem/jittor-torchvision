@@ -2,7 +2,7 @@
 
 [中文](support.md) · [English](support.en.md)
 
-先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。套件运行器在收集测试前核对 Jittor 和 compat 来源，只从本次 pytest 生成的 JUnit 报告读取节点。当前套件记录中的名称和测试路径须与 `support/upstream-suites.json` 一致。
+先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。套件运行器在收集测试前核对 Jittor 和 compat 来源，只从本次 pytest 生成的 JUnit 报告读取节点。当前套件记录的 `backend` 必须为 `jittor`，套件名和测试路径须与 `support/upstream-suites.json` 一致。
 
 当前集成固定使用 [torchvision v0.29.2](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) 和 [Jittor 2.0.2](https://github.com/uyzhang/jittor/tree/f0e8625527aa39b62280ba936ada1c791ac2158d)。
 

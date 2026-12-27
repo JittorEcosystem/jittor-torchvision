@@ -28,8 +28,8 @@ Compare the nodes with the matching `.junit.xml` file. If the runner produced no
 evidence, do not import the previous JSON as a rerun. Keep older records intact
 without backfilling sources.
 
-Use `<suite>:<device>` as the key for current suite records. When test paths
-change, rerun the affected suites. Keep historical selections as recorded.
+Each current suite record needs a `<suite>:<device>` key and `jittor` as its `backend`.
+When test paths change, rerun the affected suites. Keep historical selections as recorded.
 
 Rerun all previously passing suites and tasks on available hardware with the new
 framework commit. Verify that they still pass before merging the pin change.
@@ -37,7 +37,7 @@ framework commit. Verify that they still pass before merging the pin change.
 In `support/results.json`, move each earlier passing suite record unchanged from
 `suites` to `historical_suites` under a unique `<suite>:<device>@<full old Jittor SHA>`
 key. The pass and its commit stay visible even when the hardware is unavailable.
-After reviewing a rerun, set `JITTOR_DEVICE` to the tested backend and run
+After reviewing a rerun, set `JITTOR_DEVICE` to the recorded `device` and run
 `python tools/support_matrix.py --record-suite "$STATE/smoke.json" --device "$JITTOR_DEVICE"`.
 The import requires a matching `framework_commit` and refuses to overwrite another
 revision's record. After import, check the suite status on the [validation page](validation.en.md).

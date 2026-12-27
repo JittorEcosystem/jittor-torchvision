@@ -42,7 +42,8 @@ failures. This example shows one passing test and one setup error.
 exit 1, 2 collected, 1 passed, 0 failed, 1 error, 0 skipped
 ```
 
-Both `--record-suite` and `--check` validate current suite records. The JSON field
+Both `--record-suite` and `--check` require `backend` to be `jittor` in every current
+suite record, including partially verified runs. The JSON field
 `suite` must name a suite in `support/upstream-suites.json`. The `suites` mapping
 must contain only that suite and its exact list of paths in the declared order.
 For example, a `smoke` run selects `test/test_architecture_ops.py` and cannot
