@@ -48,7 +48,9 @@ revision's record. After import, check the suite status on the [validation page]
 Runs with errors or a nonzero exit remain partially verified and cannot be archived as passes.
 
 For unavailable hardware, mark the task as `historical_pass` in `support/scope.json`
-and keep its original `run_id` and scope. For each linked official test run, verify that
+and keep its original `run_id` and scope. Verify that the linked record matches the
+device and [upstream example path](testing.en.md#task-pass-evidence), even when
+several runs share a framework commit. For each linked official test run, verify that
 `nodes` lists at least one executed test and pytest exited with code 0. Check that
 applicable tests had no failures, errors or skips.
 Never infer a missing commit.

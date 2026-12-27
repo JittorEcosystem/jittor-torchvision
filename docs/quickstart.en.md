@@ -21,7 +21,9 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
    Before importing a suite, confirm that `backend` is `jittor` in the JSON and check the suite name
    and test paths against `support/upstream-suites.json`.
    Check that `nodes` is a nonempty list of test IDs, each a nonblank string.
-   For task evidence, also check that `exit_code`, `failed`, `errors` and `skipped` are all zero.
+   Keep suite runs separate from [task evidence](testing.en.md#task-pass-evidence).
+   Check the device and upstream path for each task. For official test runs, also
+   check that `exit_code`, `failed`, `errors` and `skipped` are all zero.
    Follow the [development guide](development.en.md)
    to record the Jittor commit, environment and result. Set `device_count` in the task JSON
    to the number of devices used.

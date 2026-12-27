@@ -65,8 +65,18 @@ its current suite records pass.
 Both `--record` and `--record-example` require a positive integer `device_count` in
 the task JSON. Count distinct devices used for computation from the run logs.
 If four cards were visible and two ran the task, use `"device_count": 2`.
-The suite runner does not count devices. Keep the original JSON and XML and add
-the verified count to a copy of the JSON for task import.
+The recorded `device` must match `--device`. Both imports and `--check` compare
+the evidence with the task’s `example` in `support/scope.json`, including for
+historical passes.
+
+- For `--record-example`, set `upstream_path` to the exact example path, such as
+  `references/classification`.
+- For `--record`, `suite` must name the example or an entry point inside its directory,
+  such as `references/classification/train.py`. Use the repository-relative path
+  without `.` or `..` components. If present, `suites` must have that path as its only
+  key and `upstream_path` must match the example.
+- Import unit test runs such as `smoke` with `--record-suite`. Keep the JSON and
+  JUnit XML together. A suite run alone cannot establish a task pass.
 
 When importing official tests for a task, `--record` requires a nonempty list of
 executed test IDs in `nodes`. Each ID must be a nonblank string. The exit code
