@@ -15,7 +15,8 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
    运行官方示例（任务与入口见[功能与芯片支持](support.md)）；
 4. 运行[上游测试](upstream-guide.md)，将本次生成的 JSON 与 JUnit XML 一起保存。
    导入套件前，确认 JSON 中的 `backend` 为 `jittor`，并按 `support/upstream-suites.json` 核对套件名和测试路径。
-   用官方测试验证任务时，确认 JSON 中的 `nodes` 至少列出一个已执行节点，且 `exit_code`、`failed`、`errors` 和 `skipped` 均为 0。
+   `nodes` 须为非空列表，每个测试 ID 都须是非空白字符串。
+   用官方测试验证任务时，还须确认 `exit_code`、`failed`、`errors` 和 `skipped` 均为 0。
    按[开发指南](development.md)记录 Jittor 提交、环境与结果，在任务 JSON 的 `device_count` 中填写实际使用的设备数。
 
 原因：transforms（resize/interpolate）、算子（NMS、roi_align）是被上层到处隐式依赖的兼容面。

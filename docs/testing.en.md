@@ -43,8 +43,10 @@ exit 1, 2 collected, 1 passed, 0 failed, 1 error, 0 skipped
 ```
 
 Both `--record-suite` and `--check` require `backend` to be `jittor` in every current
-suite record, including partially verified runs. The JSON field
-`suite` must name a suite in `support/upstream-suites.json`. The `suites` mapping
+suite record, including partially verified runs. In both current and historical suite
+records, `nodes` must be a nonempty list of test IDs, each a nonblank string.
+Even for one test, use `["test"]`, not `"test"`.
+In current records, `suite` must name a suite in `support/upstream-suites.json`. The `suites` mapping
 must contain only that suite and its exact list of paths in the declared order.
 For example, a `smoke` run selects `test/test_architecture_ops.py` and cannot
 be recorded as `models`.

@@ -61,7 +61,7 @@ Run the [suite](testing.en.md) in this environment. The runner checks both frame
 sources and manages the JUnit output path. Leave JUnit options out of `--pytest-arg`.
 In the suite JSON, `backend` identifies the framework (`jittor`) and `device` identifies
 the execution device (for example, `cpu`).
-Before citing the run for a task, check that `nodes` lists at least one executed test.
+The `nodes` field must list at least one executed test ID. Each ID must be a nonblank string.
 Even if pytest exits with code 0, a run cannot support a task pass if the JSON
 reports a nonzero count for `failed`, `errors` or `skipped`.
 For [example tasks](development.en.md), still verify the full Jittor commit

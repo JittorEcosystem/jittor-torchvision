@@ -20,7 +20,7 @@ Jittor 完整提交和设备数。导入任务证据时，`--record` 和 `--reco
 `support/results.json` 中无后缀的旧记录若缺少设备数，验证页显示“未记录”。请勿按型号或可见设备数补填。
 
 导入新套件证据前，核对[运行器](testing.md)写入的 `framework_sources` 中两项来源和
-`framework_commit`。将节点与同次生成的 `.junit.xml` 文件比对。若运行器未生成新证据，
+`framework_commit`。确认 `nodes` 为非空列表，逐一核对测试 ID 是否为非空白字符串并与同次生成的 `.junit.xml` 一致。若运行器未生成新证据，
 请勿把原有 JSON 当作本次结果导入。保留原始记录，勿为旧运行补填来源。
 
 当前套件记录以 `<套件>:<设备>` 为键，`backend` 必须为 `jittor`。测试路径变更后，重新运行受影响的套件。

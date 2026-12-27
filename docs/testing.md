@@ -35,8 +35,9 @@ exit 1, 2 collected, 1 passed, 0 failed, 1 error, 0 skipped
 ```
 
 `--record-suite` 和 `--check` 都要求当前套件记录的 `backend` 为 `jittor`，包括部分验证的记录。
-JSON 中的 `suite` 必须是
-`support/upstream-suites.json` 声明的名称，`suites` 只能包含该套件，路径列表及顺序须完全一致。
+当前和历史套件记录的 `nodes` 都必须是非空列表，每个测试 ID 都须是非空白字符串。
+即使只执行了一个测试，也须写成 `["test"]`，不能写成 `"test"`。
+当前记录的 `suite` 必须是 `support/upstream-suites.json` 声明的名称，`suites` 只能包含该套件，路径列表及顺序须完全一致。
 例如，`smoke` 选择的是 `test/test_architecture_ops.py`，不能把这次运行登记为 `models`。
 
 ## 套件通过条件
