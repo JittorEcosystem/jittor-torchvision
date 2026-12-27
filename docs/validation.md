@@ -10,7 +10,7 @@
 
 ## 上游单测
 
-已记录 host：28 项通过、0 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、上游快照、套件来源检查与打包。设备支持需另行实测。
+已记录 host：35 项通过、0 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、上游快照、套件来源检查与打包。设备支持需另行实测。
 
 | 设备 | 结果 |
 | --- | --- |
@@ -21,7 +21,7 @@
 
 **官方套件 / Ascend**
 
-- `smoke` · 通过 · 采集 2、通过 2、失败 0、跳过 0，硬件 Ascend 910B3 (probe)，torchvision `4260301135e3`，Jittor `f0e8625527aa39b62280ba936ada1c791ac2158d`
+- `smoke` · 通过 · 采集 2、通过 2、失败 0、错误 0、跳过 0，pytest 退出码 0，硬件 Ascend 910B3 (probe)，torchvision `4260301135e3`，Jittor `f0e8625527aa39b62280ba936ada1c791ac2158d`
 
 <a id="classification"></a>
 

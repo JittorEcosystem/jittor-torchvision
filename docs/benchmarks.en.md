@@ -10,7 +10,7 @@ and independently confirm the source revision in the native environment.
 Use the same upstream version and commit, input, dtype and seed. Report the steady-state
 median after warmup. Measure the native reference in an independent environment with
 the same configuration. Record the tested Jittor commit, chip model and device count.
-[Suite source checks](testing.en.md) cover only that pytest process. Verify framework
+[Suite source and outcome checks](testing.en.md) cover only that pytest process. Verify framework
 sources again in the benchmark processes. Measure latency and throughput
 separately on the current pin. The Jittor side must run without fallback and with
 outputs on the claimed device.

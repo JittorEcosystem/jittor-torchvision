@@ -58,5 +58,6 @@ import error or path mismatch before collecting evidence. Keep the native PyTorc
 environment separate from these exports.
 
 Run the [suite](testing.en.md) in this environment. The runner checks both framework
-sources. For [example tasks](development.en.md), still verify the full Jittor commit
+sources. Check the pytest exit code even if all applicable nodes passed.
+For [example tasks](development.en.md), still verify the full Jittor commit
 from the checkout or build record used for the run.

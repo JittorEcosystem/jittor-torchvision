@@ -27,7 +27,8 @@ Jittor 完整提交和设备数。导入任务证据时，`--record` 和 `--reco
 即使暂时缺少硬件，历史通过和原提交仍会显示。复验后，将 `JITTOR_DEVICE` 设为实测后端，使用
 `python tools/support_matrix.py --record-suite "$STATE/smoke.json" --device "$JITTOR_DEVICE"`
 导入已核对的当前套件记录。导入要求 `framework_commit` 匹配当前 pin，
-并拒绝覆盖其他提交的记录。
+并拒绝覆盖其他提交的记录。导入成功后仍需在[验证记录](validation.md)中核对套件状态。
+有错误或退出码非零的当前记录保留为“部分验证”，不能移入历史通过记录。
 
 任务缺少相应硬件时，在
 `support/scope.json` 中将对应任务标为 `historical_pass`，保留原 `run_id` 和验证范围。
