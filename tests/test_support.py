@@ -141,6 +141,40 @@ def test_current_suite_requires_pinned_framework(tmp_path, commit):
     assert results["suites"]["smoke:cpu"] == record
 
 
+@pytest.mark.parametrize("outcome,status", [
+    ({"exit_code": 0}, "bounded_pass"),
+    ({"exit_code": 0, "errors": 1, "passed": 0}, "partial"),
+    ({"exit_code": 2}, "partial"),
+    ({}, "partial"),
+    ({"exit_code": 0, "not_applicable": [{"node": "other", "reason": "requires CUDA"}]}, "bounded_pass"),
+    ({"exit_code": 1, "not_applicable": [{"node": "other", "reason": "requires CUDA"}]}, "partial"),
+    ({"exit_code": 0, "not_applicable": [{"node": "other"}]}, "partial"),
+])
+def test_current_suite_outcome(tmp_path, outcome, status):
+    inputs = matrix.load()
+    _, _, results, lock, compat, _ = inputs
+    record = {"backend": "jittor", "suite": "smoke", "device": "cpu", "hardware": "fixture",
+              "nodes": ["test"], "collected": 1, "passed": 1, "errors": 0,
+              "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"],
+              **outcome}
+    results["suites"] = {}
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps(record))
+    matrix.record_suite(path, "cpu", None, results, lock, compat)
+    matrix.check(*inputs)
+    assert results["suites"]["smoke:cpu"] == record
+    for lang in ("zh", "en"):
+        label = matrix.LABELS[lang][status]
+        row = next(line for line in matrix.support_page(*inputs, lang).splitlines() if "#unit-tests" in line)
+        assert f"[{label}](validation" in row.split("|")[2]
+        page = matrix.validation_page(*inputs, lang)
+        assert f"| CPU | {label} ·" in page
+        detail = next(line for line in page.splitlines() if "`smoke`" in line)
+        assert f"`smoke` · {label} ·" in detail
+        exit_label = "pytest 退出码" if lang == "zh" else "pytest exit code"
+        assert f"{exit_label} {record.get('exit_code', '—')}" in detail
+
+
 def test_suite_history_survives_repin_and_rerun(tmp_path):
     inputs = matrix.load()
     scope, _, results, lock, compat, _ = inputs

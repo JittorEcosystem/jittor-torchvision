@@ -35,7 +35,8 @@ key. The pass and its commit stay visible even when the hardware is unavailable.
 After reviewing a rerun, set `JITTOR_DEVICE` to the tested backend and run
 `python tools/support_matrix.py --record-suite "$STATE/smoke.json" --device "$JITTOR_DEVICE"`.
 The import requires a matching `framework_commit` and refuses to overwrite another
-revision's record.
+revision's record. After import, check the suite status on the [validation page](validation.en.md).
+Runs with errors or a nonzero exit remain partially verified and cannot be archived as passes.
 
 For unavailable hardware, mark the task as `historical_pass` in `support/scope.json`
 and keep its original `run_id` and scope. Never infer a missing commit.

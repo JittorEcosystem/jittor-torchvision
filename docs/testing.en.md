@@ -25,6 +25,15 @@ Use pip to install the integration wheel with dependencies in a clean environmen
 Local framework wheels and editable installs lack the required archive records
 even when their versions match.
 
+## Suite pass criteria
+
+Each run needs at least one applicable node, pytest `exit_code` 0 and no failures,
+errors or skips among applicable nodes. The runner lists `not_applicable` nodes
+separately. Each exclusion needs a reason and leaves the pytest exit code unchanged.
+A missing or nonzero exit code keeps the run partially verified even if every
+applicable node passed. The support table shows Passed for a device only when all
+its current suite records pass.
+
 ## Packaging and support status
 
 The package check compares `compatibility.json` at the sdist root and inside the

@@ -22,5 +22,5 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
 
 Why this repository exists: Transforms (resize, interpolate) and operators (NMS, roi_align) are the implicit surface everything above depends on.
 
-Check the Jittor commit for each suite on the [validation page](validation.en.md).
+Check each suite’s Jittor commit, error count and pytest exit code on the [validation page](validation.en.md).
 Historical passes apply only to the original runs.

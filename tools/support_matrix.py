@@ -43,7 +43,7 @@ LABELS = {
         "not_applicable": "不适用",
         "intro": "先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。新套件运行会在收集测试前核对 Jittor 和 compat 来源。",
         "baseline": "当前集成固定使用 [%s %s](%s/tree/%s) 和 [Jittor %s](%s/tree/%s)。",
-        "legend": "通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示只覆盖了部分范围。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
+        "legend": "通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示覆盖不完整或套件未通过。套件通过要求 pytest 退出码为 0，且适用节点无失败、错误或跳过。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。",
         "testing": "验收与复现方法",
         "selected_nodes": "%d 个选定测试节点",
         "example_run": "官方示例记录",
@@ -56,7 +56,7 @@ LABELS = {
         "entry": "入口",
         "evidence": "运行记录见 [support/results.json](../support/results.json) 中的 `%s`（Jittor 提交%s）。",
         "suites": "官方套件",
-        "suite_line": "- `%s` · %s · 采集 %d、通过 %d、失败 %d、跳过 %d，硬件 %s，torchvision `%s`，Jittor `%s`",
+        "suite_line": "- `%s` · %s · 采集 %d、通过 %d、失败 %d、错误 %d、跳过 %d，pytest 退出码 %s，硬件 %s，torchvision `%s`，Jittor `%s`",
         "suite_fail": "  失败节点：%s",
         "no_suite": "尚无官方套件记录",
         "runtime_patch": "  运行时：`%s`（固定的 2.0.2 构建加上所列提交的兼容修复）",
@@ -80,7 +80,7 @@ LABELS = {
         "not_applicable": "Not applicable",
         "intro": "Upstream unit tests come first, followed by official tasks. Tasks with a passing record appear first, followed by partially verified tasks. Task names link to examples at the pinned upstream commit. Device statuses link to validation details. New suite runs verify Jittor and compat sources before test collection.",
         "baseline": "This integration pins [%s %s](%s/tree/%s) and [Jittor %s](%s/tree/%s).",
-        "legend": "Passed applies to the recorded scope. Historical passes preserve earlier results and do not establish support for the current Jittor commit. Partially verified indicates incomplete coverage. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
+        "legend": "Passed applies to the recorded scope. Historical passes preserve earlier results and do not establish support for the current Jittor commit. Partially verified indicates incomplete coverage or an unsuccessful suite run. A suite pass requires pytest exit code 0 and no failures, errors or skips among applicable nodes. Blocked means validation could not finish under the current conditions. Unverified means no validation conclusion is recorded. Not applicable means the item is outside the validation scope for that device.",
         "testing": "Acceptance and reproduction",
         "selected_nodes": "Selected test nodes (%d)",
         "example_run": "Official example run",
@@ -93,7 +93,7 @@ LABELS = {
         "entry": "Entry",
         "evidence": "See `%s` in [support/results.json](../support/results.json) (Jittor commit %s).",
         "suites": "Official suites",
-        "suite_line": "- `%s` · %s · %d collected, %d passed, %d failed, %d skipped on %s, torchvision `%s`, Jittor `%s`",
+        "suite_line": "- `%s` · %s · %d collected, %d passed, %d failed, %d errors, %d skipped, pytest exit code %s on %s, torchvision `%s`, Jittor `%s`",
         "suite_fail": "  failing nodes: %s",
         "no_suite": "No official suite recorded yet",
         "runtime_patch": "  runtime: `%s` (the pinned 2.0.2 build plus the listed compatibility fixes)",
@@ -119,7 +119,8 @@ def suite_records(results, device, group="suites"):
 
 
 def suite_ok(record):
-    return (not record.get("failed") and not record.get("skipped") and record.get("nodes")
+    return (record.get("exit_code") == 0 and not record.get("errors")
+            and not record.get("failed") and not record.get("skipped") and record.get("nodes")
             and all(entry.get("reason") for entry in record.get("not_applicable", [])))
 
 
@@ -196,8 +197,7 @@ def check(scope, tasks, results, lock, compat, suites):
             commit = record.get("framework_commit")
             if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
                 raise ValueError("historical suite needs a full framework_commit: " + run_id)
-            if (record.get("backend") != "jittor" or record.get("exit_code") != 0
-                    or record.get("errors") or not suite_ok(record)):
+            if record.get("backend") != "jittor" or not suite_ok(record):
                 raise ValueError("historical suite needs a successful Jittor run: " + run_id)
     by_id = {}
     for case in scope["cases"] + scope.get("upstream_features", []):
@@ -389,7 +389,8 @@ def validation_page(scope, tasks, results, lock, compat, suites, language):
         for status, record in runs:
             lines.append(words["suite_line"] % (record.get("suite"), words[status], record.get("collected", 0),
                                                 record.get("passed", 0), record.get("failed", 0),
-                                                record.get("skipped", 0),
+                                                record.get("errors", 0), record.get("skipped", 0),
+                                                record.get("exit_code", "—"),
                                                 "%s%s" % (record.get("hardware"), " (" + str(record["hardware_source"]) + ")" if record.get("hardware_source") else ""),
                                                 record["upstream_commit"][:12], record["framework_commit"]))
             if record.get("runtime_patch"):

@@ -19,4 +19,4 @@
 | [深度估计](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/depth) | [未验证](validation.md#depth) | [阻塞](validation.md#depth) | [不适用](validation.md#depth) | [阻塞](validation.md#depth) |
 | [视频分类](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/video_classification) | [未验证](validation.md#video-classification) | [阻塞](validation.md#video-classification) | [不适用](validation.md#video-classification) | [阻塞](validation.md#video-classification) |
 
-通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示只覆盖了部分范围。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。
+通过指记录中的选定范围已通过。历史记录仅保留当时的结果，无法证明当前 Jittor 提交通过。部分验证表示覆盖不完整或套件未通过。套件通过要求 pytest 退出码为 0，且适用节点无失败、错误或跳过。阻塞表示当前条件下无法完成验收。未验证表示尚无验收结论。不适用表示该项不在此设备的验收范围内。

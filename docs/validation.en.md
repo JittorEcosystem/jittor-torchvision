@@ -10,7 +10,7 @@ Sections follow the order in the support table. Each section records device stat
 
 ## Upstream unit tests
 
-Recorded host: 28 passed, 0 skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, the upstream snapshot, suite provenance and packaging. Device support requires a separate run.
+Recorded host: 35 passed, 0 skipped (`python tools/run_host_tests.py`). Host checks cover pins, task scope, the upstream snapshot, suite provenance and packaging. Device support requires a separate run.
 
 | Device | Result |
 | --- | --- |
@@ -21,7 +21,7 @@ Recorded host: 28 passed, 0 skipped (`python tools/run_host_tests.py`). Host che
 
 **Official suites / Ascend**
 
-- `smoke` · Passed · 2 collected, 2 passed, 0 failed, 0 skipped on Ascend 910B3 (probe), torchvision `4260301135e3`, Jittor `f0e8625527aa39b62280ba936ada1c791ac2158d`
+- `smoke` · Passed · 2 collected, 2 passed, 0 failed, 0 errors, 0 skipped, pytest exit code 0 on Ascend 910B3 (probe), torchvision `4260301135e3`, Jittor `f0e8625527aa39b62280ba936ada1c791ac2158d`
 
 <a id="classification"></a>
 

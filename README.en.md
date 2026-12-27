@@ -16,8 +16,8 @@ modifies no upstream code.
 | jittor-compat | 2.0.2 / `f0e862552` |
 | This adapter | 2.0.0.dev1 (development) |
 
-**28 host tests** pass, covering pins, task scope, evidence revisions, the upstream snapshot
-and runtime source checks for suites.
+**35 host tests** pass, covering pins, task scope, evidence revisions, the upstream snapshot,
+suite runtime sources and pytest outcomes.
 [Packaging checks](docs/testing.en.md) verify both framework sources in the sdist
 and wheel and confirm that the installed wheel can read the full `compatibility.json`.
 `support/tasks.json` registers

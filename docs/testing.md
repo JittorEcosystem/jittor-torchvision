@@ -20,6 +20,13 @@ python tools/run_upstream_tests.py --suite smoke --evidence "$STATE/smoke.json"
 来源缺失或不符时，运行器报错并保留已有 JSON。请在干净环境中用 pip 安装集成 wheel
 及其依赖。仅有相同版本号的本地 wheel 或可编辑安装无法提供所需的归档记录。
 
+## 套件通过条件
+
+每次运行须有至少一个适用节点，pytest 的 `exit_code` 必须为 0，且适用节点无失败、错误或跳过。
+运行器单列 `not_applicable` 节点，每项都须注明理由。排除节点不会改变 pytest 的退出码。
+即使所有适用节点都通过，退出码非零或缺失时，该记录仍显示为“部分验证”。
+同一设备的当前套件记录须全部通过，支持表才会显示“通过”。
+
 ## 打包与支持状态
 
 打包检查将 sdist 根目录和 wheel 包内的 `compatibility.json` 与仓库根目录的原件逐字节比对。
