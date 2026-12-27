@@ -109,7 +109,7 @@
 | 设备 | 结果 | 验证范围与限制 |
 | --- | --- | --- |
 | CPU | 未验证 | 全部配置未验证 |
-| NVIDIA / CUDA | 阻塞 | RTX 4090 实测：references/depth/stereo/train.py 在建模处执行 torchvision.prototype.models.depth.stereo.__dict__[args.model]，而 torchvision 0.29.2 已移除 prototype 模块（安装包里没有 torchvision/prototype），该 reference 无法在本 pin 上运行；数据集（CREStereo/Sintel stereo）也需手动准备。 |
+| NVIDIA / CUDA | 阻塞 | 2026-12-27 在登录节点的 NVIDIA GeForce RTX 4090 上，用独立原生 PyTorch 2.11.0+cu128 / torchvision 0.26.0+cu128 复核固定上游提交 4260301135e34180d865426765487113f84e7707。`references/depth/stereo/train.py --help` 在第 11 行导入 torchvision.prototype.models.depth.stereo 时以 ModuleNotFoundError 退出（exit code 1）。对完整固定源码树做的 SHA-256 清单显示 torchvision/prototype 目录和跟踪文件均不存在，故执行在加载模型、数据、CUDA 算子和梯度之前停止。这是上游 reference 与固定 torchvision 源码不一致造成的阻塞，与 Jittor backend 无关，因此本轮没有可合法记录的 L2/L3 对拍、训练轨迹或稳态速度数据；CREStereo/Sintel 数据也仍需手动准备。 |
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | 在固定 Jittor 的 Ascend 环境运行固定上游的 references/depth/stereo/train.py --help，在导入 torchvision.prototype.models.depth.stereo 时触发 ModuleNotFoundError。固定上游提交 4260301135e34180d865426765487113f84e7707 的完整源码树中没有 torchvision/prototype，脚本在加载立体数据前停止。该提交的立体深度 README 指向最后保留 prototype 的提交 8b6ba92ce5c48d6db596f6d415a90c128bc5f77b。核对该历史提交的模块入口，确认它导出了 RAFT-Stereo 和 CREStereo。这两个模型在固定提交中缺少上游实现。 |
 
