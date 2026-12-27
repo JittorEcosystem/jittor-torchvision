@@ -58,4 +58,5 @@ PY
 套件与示例任务分开登记。按[开发指南](development.md)登记任务前，核对设备和上游示例路径，
 并从源码或构建记录核对 Jittor 完整提交。
 根据本次运行日志核对任务实际使用的设备数，写入任务 JSON 的 `device_count`。
+将本次运行的 `git -C "$VISION_DIR" rev-parse HEAD` 输出填入任务 JSON 的 `upstream_commit`。
 登记任务时，官方测试与独立示例须使用不同的运行 ID。

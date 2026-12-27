@@ -69,6 +69,11 @@ The recorded `device` must match `--device`. Both imports and `--check` compare
 the evidence with the task’s `example` in `support/scope.json`, including for
 historical passes.
 
+Both imports require the full torchvision commit used for the run in `upstream_commit`.
+It must match `commit` in `upstream/lock.json`. Both `--check` and page generation
+verify this for every `bounded_pass` task. For a `historical_pass`, the validation
+page shows the original commit or “unrecorded” if missing.
+
 - For `--record-example`, set `upstream_path` to the exact example path, such as
   `references/classification`.
 - For `--record`, `suite` must name the example or an entry point inside its directory,

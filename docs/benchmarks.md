@@ -11,7 +11,7 @@
 [套件运行器](testing.md)生成的 JSON 和 JUnit XML 只记录该次 pytest 运行。
 引用 Jittor 套件结果时，确认 `backend` 为 `jittor`，并注明 JSON 中的套件名和选定测试路径。
 确认 `nodes` 为非空列表，每个测试 ID 都是非空白字符串。
-套件结果单独登记。引用[任务证据](testing.md#任务通过证据)前，核对设备与上游示例路径。
+套件结果单独登记。引用[任务证据](testing.md#任务通过证据)前，核对设备、上游示例路径及两侧实测的 `upstream_commit`。
 确认所引用的 `run_id` 只出现在 `official_runs` 或 `example_runs` 其中一组中。
 若任务使用官方测试记录，还须确认 `backend` 为 `jittor`，pytest 退出码为 0，且适用节点无失败、错误或跳过。
 测速进程需单独核对框架来源。当前提交的延迟和吞吐量需单独实测。

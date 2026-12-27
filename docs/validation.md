@@ -10,7 +10,7 @@
 
 ## 上游单测
 
-已记录 host：114 项通过、0 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、任务运行 ID 唯一性、证据中的设备与示例路径、上游快照、套件与官方测试记录的后端、测试选择与节点 ID、来源检查与打包。设备支持需另行实测。
+已记录 host：118 项通过、0 项跳过（`python tools/run_host_tests.py`）。主机契约覆盖 pin、任务范围、任务运行 ID 唯一性、证据中的源码提交、设备与示例路径、上游快照、套件与官方测试记录的后端、测试选择与节点 ID、来源检查与打包。设备支持需另行实测。
 
 | 设备 | 结果 |
 | --- | --- |
@@ -36,9 +36,9 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 通过 | official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0) |
 
-运行记录见 [support/results.json](../support/results.json) 中的 `classification:cuda`（Jittor 提交未记录，设备数 未记录）。
+运行记录见 [support/results.json](../support/results.json) 中的 `classification:cuda`（torchvision `4260301135e34180d865426765487113f84e7707`，Jittor 提交未记录，设备数 未记录）。
 
-运行记录见 [support/results.json](../support/results.json) 中的 `example:classification:ascend`（Jittor 提交`f0e8625527aa39b62280ba936ada1c791ac2158d`，设备数 未记录）。
+运行记录见 [support/results.json](../support/results.json) 中的 `example:classification:ascend`（torchvision `4260301135e34180d865426765487113f84e7707`，Jittor 提交`f0e8625527aa39b62280ba936ada1c791ac2158d`，设备数 未记录）。
 
 <a id="detection"></a>
 
@@ -53,7 +53,7 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | 固定版本运行官方检测脚本时，Faster R-CNN 的 RPN 匹配器因缺少 torch._assert 退出。候选 f22015a061489625fe551161326456745aac3baa 使用真实 torchvision、Faster R-CNN ResNet-50 FPN v2 和同一份合成 COCO 数据，在单张 Ascend 910B3 上同步完成一轮训练、COCO 评估和 checkpoint 保存，CPU 回退为零，退出码为 0。合成验证集的 bbox AP 为 0。 |
 
-运行记录见 [support/results.json](../support/results.json) 中的 `detection:cuda`（Jittor 提交未记录，设备数 未记录）。
+运行记录见 [support/results.json](../support/results.json) 中的 `detection:cuda`（torchvision `4260301135e34180d865426765487113f84e7707`，Jittor 提交未记录，设备数 未记录）。
 
 <a id="optical-flow"></a>
 
@@ -68,7 +68,7 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | 固定 Jittor 版本运行官方 RAFT-Small 脚本时，在 KittiFlow 读取第一批 16 位光流 PNG 时因 torchvision 图像扩展不可用退出。候选 f22015a061489625fe551161326456745aac3baa 使用真实 torchvision 和同样两份合成 KITTI 样本，在单张 Ascend 910B3 上完成一轮训练，CPU 回退为零，退出码为 0。样本 RGB 通道顺序已与原生 torchvision 解码对拍。 |
 
-运行记录见 [support/results.json](../support/results.json) 中的 `optical-flow:cuda`（Jittor 提交未记录，设备数 未记录）。
+运行记录见 [support/results.json](../support/results.json) 中的 `optical-flow:cuda`（torchvision `4260301135e34180d865426765487113f84e7707`，Jittor 提交未记录，设备数 未记录）。
 
 <a id="segmentation"></a>
 
@@ -83,7 +83,7 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | 固定 Jittor 版本运行官方分割脚本时，数据增强调用 torch.randint(size=...) 失败，退出码为 1。候选 f22015a061489625fe551161326456745aac3baa 使用真实 torchvision、DeepLabV3 ResNet-50 和同一份合成 COCO 数据，在单张 Ascend 910B3 上完成一轮训练及验证，CPU 回退为零，退出码为 0。从同一候选构建 wheel 并隔离安装后，使用独立编译缓存复跑也完成训练和验证，CPU 回退为零。验证集缺少多个类别，报告的平均 IoU 为 NaN。 |
 
-运行记录见 [support/results.json](../support/results.json) 中的 `segmentation:cuda`（Jittor 提交未记录，设备数 未记录）。
+运行记录见 [support/results.json](../support/results.json) 中的 `segmentation:cuda`（torchvision `4260301135e34180d865426765487113f84e7707`，Jittor 提交未记录，设备数 未记录）。
 
 <a id="similarity"></a>
 
@@ -98,7 +98,7 @@
 | AMD / ROCm | 不适用 | ROCm 不在本仓范围内 |
 | Ascend | 阻塞 | 固定 Jittor 版本在全量评估复跑中读取 FashionMNIST 时因缺少 Tensor.ndimension 退出。此前设备端 torch.cdist 复现因申请 102.4 GB ACL workspace 失败。候选提交 262357055e282b03cb80570a8b74dc3a8b34b217 改用矩阵乘法计算欧氏距离，官方脚本在 Ascend 910B3 完成一轮 FashionMNIST 训练、全量测试集评估及 checkpoint 保存。运行使用 backend_fallback=error 和同步执行，退出码为 0，准确率 93.478%，阈值 0.33。使用该 checkpoint，候选 f22015a061489625fe551161326456745aac3baa 在单张 Ascend 910B3 上以零回退复跑了全量测试集评估，准确率仍为 93.478%，阈值为 0.33。 |
 
-运行记录见 [support/results.json](../support/results.json) 中的 `similarity:cuda`（Jittor 提交未记录，设备数 未记录）。
+运行记录见 [support/results.json](../support/results.json) 中的 `similarity:cuda`（torchvision `4260301135e34180d865426765487113f84e7707`，Jittor 提交未记录，设备数 未记录）。
 
 <a id="depth"></a>
 

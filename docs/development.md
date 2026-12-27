@@ -14,7 +14,8 @@
 
 [核对导入来源](upstream-guide.md)后，在固定的上游源码和权重上实测，记录实际使用的
 Jittor 完整提交和设备数。导入任务证据时，`--record` 和 `--record-example` 都要求
-`framework_commit` 与 `compatibility.json` 的 `framework_source.commit` 一致。
+`framework_commit` 与 `compatibility.json` 的 `framework_source.commit` 一致，
+`upstream_commit` 与 `upstream/lock.json` 的 `commit` 一致。
 两种导入方式都要求提供正整数 `device_count`。新的任务运行 ID 以 `@提交` 结尾。
 `--check` 会复核所有带该后缀的记录，包括复验前的记录。
 `support/results.json` 中无后缀的旧记录若缺少设备数，验证页显示“未记录”。请勿按型号或可见设备数补填。

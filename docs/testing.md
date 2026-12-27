@@ -54,6 +54,10 @@ exit 1, 2 collected, 1 passed, 0 failed, 1 error, 0 skipped
 记录中的 `device` 须与 `--device` 一致。两种导入方式和 `--check` 都会按 `support/scope.json`
 中的 `example` 核对上游路径。历史通过记录也须匹配对应的设备和示例。
 
+两种导入方式都要求 `upstream_commit` 填写本次运行的 torchvision 完整提交，且须与
+`upstream/lock.json` 的 `commit` 一致。`--check` 和页面生成会复核所有 `bounded_pass` 任务。
+验证页按原记录显示 `historical_pass` 任务的提交，缺失时显示“未记录”。
+
 - 用 `--record-example` 导入时，`upstream_path` 须与示例路径完全一致，如 `references/classification`。
 - 用 `--record` 导入时，`suite` 须为示例路径或示例目录内的入口，如 `references/classification/train.py`。
   填写相对上游仓库根目录的路径，不含 `.` 或 `..` 路径段。若提供 `suites`，其唯一的键须与 `suite` 一致。

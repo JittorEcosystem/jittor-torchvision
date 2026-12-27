@@ -19,7 +19,8 @@
 [Verify the import path](upstream-guide.en.md), run the pinned checkout with the
 selected weights and record the full Jittor commit used and the device count.
 Both `--record` and `--record-example` require `framework_commit` to match
-`framework_source.commit` in `compatibility.json`. Both also require a positive integer
+`framework_source.commit` in `compatibility.json` and `upstream_commit` to match
+`commit` in `upstream/lock.json`. Both also require a positive integer
 `device_count`. New task run IDs end in `@commit`. The `--check` command verifies counts on
 all such records, even after a later run replaces them. Keep older entries without a suffix
 in `support/results.json`. Missing counts display as “unrecorded”. Never infer them
