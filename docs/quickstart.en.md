@@ -23,7 +23,8 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
    Before using official tests as task evidence, check that the JSON lists at least one executed test
    in `nodes` and that `exit_code`, `failed`, `errors` and `skipped` are all zero.
    Follow the [development guide](development.en.md)
-   to record the Jittor commit, environment, device count and result.
+   to record the Jittor commit, environment and result. Set `device_count` in the task JSON
+   to the number of devices used.
 
 Why this repository exists: Transforms (resize, interpolate) and operators (NMS, roi_align) are the implicit surface everything above depends on.
 

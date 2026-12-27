@@ -16,15 +16,16 @@ modifies no upstream code.
 | jittor-compat | 2.0.2 / `f0e862552` |
 | This adapter | 2.0.0.dev1 (development) |
 
-**72 host tests** pass, covering pins, task scope, evidence revisions, the upstream snapshot,
+**86 host tests** pass, covering pins, task scope, evidence revisions, the upstream snapshot,
 suite backends and selections, runtime sources, JUnit reports and pytest outcomes.
 [Packaging checks](docs/testing.en.md) verify both framework sources in the sdist
 and wheel and confirm that the installed wheel can read the full `compatibility.json`.
 `support/tasks.json` registers
 7 **official upstream examples at the pinned commit** (paths on the [support page](docs/support.en.md)). The
 [validation page](docs/validation.en.md) lists device status, Jittor commits and blockers
-by suite and task. Five CUDA passes have no recorded Jittor commit and are retained as historical
-results. See the [development guide](docs/development.en.md) for revalidation.
+by suite and task. New task records include the number of devices used. Earlier runs
+without a count show “unrecorded”. Five CUDA passes have no recorded Jittor commit
+and are retained as historical results. See the [development guide](docs/development.en.md) for revalidation.
 
 ## Getting started
 

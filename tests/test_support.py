@@ -105,12 +105,14 @@ def test_task_pass_tracks_framework_revision(tmp_path, group, import_run, commit
         label = matrix.LABELS[lang]["historical_pass"]
         assert f"[{label}](validation" in matrix.support_page(*inputs, lang)
         line = next(line for line in matrix.validation_page(*inputs, lang).splitlines() if run_id in line)
-        assert (commit or matrix.LABELS[lang]["unknown_commit"]) in line
+        revision = f"`{commit}`" if commit else matrix.LABELS[lang]["unrecorded"]
+        assert ("Jittor 提交" if lang == "zh" else "Jittor commit ") + revision in line
+        assert ("设备数 未记录" if lang == "zh" else "device count unrecorded") in line
     path.write_text(json.dumps(record))
     with pytest.raises(ValueError, match="framework_commit"):
         import_run(*args)
 
-    current = dict(record, framework_commit=compat["framework_source"]["commit"])
+    current = dict(record, framework_commit=compat["framework_source"]["commit"], device_count=2)
     path.write_text(json.dumps(current))
     import_run(*args)
     matrix.check(*inputs)
@@ -118,6 +120,46 @@ def test_task_pass_tracks_framework_revision(tmp_path, group, import_run, commit
     assert claim["status"] == "bounded_pass"
     assert runs[claim["run_id"]] == current
     assert runs[run_id] == record
+    for lang in ("zh", "en"):
+        page = matrix.validation_page(*inputs, lang)
+        line = next(line for line in page.splitlines() if claim["run_id"] in line)
+        assert ("设备数 2" if lang == "zh" else "device count 2") in line
+
+
+@pytest.mark.parametrize("group,import_run", [
+    ("official_runs", matrix.record_case),
+    ("example_runs", matrix.record_example),
+])
+@pytest.mark.parametrize("fields", [
+    {}, {"device_count": None}, {"device_count": 0}, {"device_count": -1},
+    {"device_count": True}, {"device_count": 1.0}, {"device_count": "2"},
+], ids=["missing", "null", "zero", "negative", "bool", "float", "string"])
+def test_task_device_count(tmp_path, group, import_run, fields):
+    inputs = matrix.load()
+    scope, _, results, lock, compat, _ = inputs
+    case = scope["cases"][0]
+    case["backends"]["cpu"] = {"status": "unverified"}
+    record = {"kind": "example", "backend": "jittor", "device": "cpu", "hardware": "fixture",
+              "exit_code": 0, "upstream_commit": lock["commit"],
+              "framework_commit": compat["framework_source"]["commit"], **fields}
+    if group == "official_runs":
+        record["nodes"] = ["test"]
+    path = tmp_path / "run.json"
+    args = (path, case["id"], "cpu", None, scope, results, lock, compat)
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="device_count"):
+        import_run(*args)
+    assert case["backends"]["cpu"] == {"status": "unverified"}
+
+    path.write_text(json.dumps(dict(record, device_count=1)))
+    import_run(*args)
+    matrix.check(*inputs)
+    claim = case["backends"]["cpu"]
+    results[group][claim["run_id"]] = record
+    for status in ("bounded_pass", "historical_pass"):
+        claim["status"] = status
+        with pytest.raises(ValueError, match="device_count"):
+            matrix.check(*inputs)
 
 
 @pytest.mark.parametrize("stage", ["import", "bounded_pass", "historical_pass"])
@@ -134,7 +176,7 @@ def test_official_task_rejects_invalid_evidence(tmp_path, stage, field, value):
     case = scope["cases"][0]
     case["backends"]["cpu"] = {"status": "unverified"}
     record = {"backend": "jittor", "suite": "fixture", "device": "cpu", "hardware": "fixture",
-              "nodes": ["test"], "exit_code": 0, "failed": 0, "skipped": 0, "errors": 0,
+              "device_count": 1, "nodes": ["test"], "exit_code": 0, "failed": 0, "skipped": 0, "errors": 0,
               "upstream_commit": lock["commit"], "framework_commit": compat["framework_source"]["commit"]}
     path = tmp_path / "run.json"
     args = (path, case["id"], "cpu", None, scope, results, lock, compat)

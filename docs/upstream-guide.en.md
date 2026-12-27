@@ -65,4 +65,5 @@ Before citing the run for a task, check that `nodes` lists at least one executed
 Even if pytest exits with code 0, a run cannot support a task pass if the JSON
 reports a nonzero count for `failed`, `errors` or `skipped`.
 For [example tasks](development.en.md), still verify the full Jittor commit
-from the checkout or build record used for the run.
+from the checkout or build record used for the run. Check the run logs for the
+number of devices used and enter it as `device_count` in the task JSON.

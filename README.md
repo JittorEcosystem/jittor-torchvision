@@ -14,10 +14,11 @@
 | jittor-compat | 2.0.2 / `f0e862552` |
 | 本 adapter | 2.0.0.dev1 （开发版） |
 
-已通过 **72 项 host 测试**（pin 自洽、任务范围、证据提交、上游快照、套件后端、测试选择与运行时来源、JUnit 报告与 pytest 结果判定）。
+已通过 **86 项 host 测试**（pin 自洽、任务范围、证据提交、上游快照、套件后端、测试选择与运行时来源、JUnit 报告与 pytest 结果判定）。
 [打包检查](docs/testing.md)核对 sdist 和 wheel 中两项框架依赖的来源，并确认安装后的 wheel 能读取完整的 `compatibility.json`。
 `support/tasks.json` 登记了 7 个**上游固定提交的官方示例**（路径见
 [功能与芯片支持](docs/support.md)）。[验证记录](docs/validation.md)按套件和任务列出设备状态、Jittor 提交和阻塞原因。
+新任务记录须注明实际使用的设备数，旧记录缺少该字段时显示“未记录”。
 五条 CUDA 通过记录缺少 Jittor 提交，仅作为历史结果保留。复验流程见[开发与维护](docs/development.md)。
 
 ## 开始使用

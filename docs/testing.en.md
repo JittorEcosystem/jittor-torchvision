@@ -60,6 +60,12 @@ its current suite records pass.
 
 ## Task pass evidence
 
+Both `--record` and `--record-example` require a positive integer `device_count` in
+the task JSON. Count distinct devices used for computation from the run logs.
+If four cards were visible and two ran the task, use `"device_count": 2`.
+The suite runner does not count devices. Keep the original JSON and XML and add
+the verified count to a copy of the JSON for task import.
+
 When importing official tests for a task, `--record` requires a nonempty list of
 executed test IDs in `nodes`. Each ID must be a nonblank string. The exit code
 (`exit_code`) and the counts for `failed`, `errors` and `skipped` must all be zero.
