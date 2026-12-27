@@ -165,6 +165,8 @@ def test_task_device_count(tmp_path, group, import_run, fields):
 
 @pytest.mark.parametrize("stage", ["import", "bounded_pass", "historical_pass"])
 @pytest.mark.parametrize("field,value", [
+    pytest.param("backend", None, id="missing-backend"),
+    pytest.param("backend", "torch", id="wrong-backend"),
     ("failed", 1), ("errors", 1), ("skipped", 1),
     pytest.param("nodes", None, id="missing-nodes"),
     pytest.param("nodes", [], id="empty-nodes"),

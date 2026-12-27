@@ -51,8 +51,8 @@ For unavailable hardware, mark the task as `historical_pass` in `support/scope.j
 and keep its original `run_id` and scope. Verify that the linked record matches the
 device and [upstream example path](testing.en.md#task-pass-evidence), even when
 several runs share a framework commit. For each linked official test run, verify that
-`nodes` lists at least one executed test and pytest exited with code 0. Check that
-applicable tests had no failures, errors or skips.
+`backend` is `jittor` and `nodes` lists at least one executed test. Check that pytest
+exited with code 0 and applicable tests had no failures, errors or skips.
 Never infer a missing commit.
 Importing a successful rerun can move a historical pass directly to `bounded_pass`.
 Regenerate both languages with `python tools/support_matrix.py`, then run

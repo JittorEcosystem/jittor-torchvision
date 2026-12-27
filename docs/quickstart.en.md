@@ -23,7 +23,8 @@ python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
    Check that `nodes` is a nonempty list of test IDs, each a nonblank string.
    Keep suite runs separate from [task evidence](testing.en.md#task-pass-evidence).
    Check the device and upstream path for each task. For official test runs, also
-   check that `exit_code`, `failed`, `errors` and `skipped` are all zero.
+   check that `backend` is `jittor` and that `exit_code`, `failed`, `errors` and
+   `skipped` are all zero.
    Follow the [development guide](development.en.md)
    to record the Jittor commit, environment and result. Set `device_count` in the task JSON
    to the number of devices used.
