@@ -61,8 +61,8 @@
         "cuda": {
           "status": "blocked",
           "scope": {
-            "zh": "RTX 4090 实测：references/depth/stereo/train.py 在建模处执行 torchvision.prototype.models.depth.stereo.__dict__[args.model]，而 torchvision 0.29.2 已移除 prototype 模块（安装包里没有 torchvision/prototype），该 reference 无法在本 pin 上运行；数据集（CREStereo/Sintel stereo）也需手动准备。",
-            "en": "Measured on an RTX 4090: references/depth/stereo/train.py builds the model from torchvision.prototype.models.depth.stereo.__dict__[args.model], but torchvision 0.29.2 no longer ships the prototype module (there is no torchvision/prototype in the installed package), so the reference cannot run at this pin; its datasets (CREStereo/Sintel stereo) also need manual provisioning."
+            "zh": "2026-12-27 在登录节点的 NVIDIA GeForce RTX 4090 上，用独立原生 PyTorch 2.11.0+cu128 / torchvision 0.26.0+cu128 复核固定上游提交 4260301135e34180d865426765487113f84e7707。`references/depth/stereo/train.py --help` 在第 11 行导入 torchvision.prototype.models.depth.stereo 时以 ModuleNotFoundError 退出（exit code 1）。对完整固定源码树做的 SHA-256 清单显示 torchvision/prototype 目录和跟踪文件均不存在，故执行在加载模型、数据、CUDA 算子和梯度之前停止。这是上游 reference 与固定 torchvision 源码不一致造成的阻塞，与 Jittor backend 无关，因此本轮没有可合法记录的 L2/L3 对拍、训练轨迹或稳态速度数据；CREStereo/Sintel 数据也仍需手动准备。",
+            "en": "On 2026-12-27, an independent native PyTorch 2.11.0+cu128 / torchvision 0.26.0+cu128 run on an NVIDIA GeForce RTX 4090 rechecked the pinned upstream commit 4260301135e34180d865426765487113f84e7707. `references/depth/stereo/train.py --help` exits with code 1 at line 11 while importing torchvision.prototype.models.depth.stereo, raising ModuleNotFoundError. A SHA-256 inventory of the complete pinned source tree contains neither a torchvision/prototype directory nor tracked files below it, so execution stops before the model, data, CUDA operators, or gradients are reached. This is an upstream reference/source mismatch and is independent of the Jittor backend. No valid L2/L3 parity, training trajectory, or steady-state timing can therefore be recorded in this round. CREStereo/Sintel data also still require manual provisioning."
           }
         },
         "rocm": {
