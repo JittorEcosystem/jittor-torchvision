@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "recorded_date": "2026-11-18",
+  "recorded_date": "2026-12-27",
   "package": "jittor-torchvision",
   "module": "jittor_torchvision",
   "version": "2.0.0.dev1",
   "framework_source": {
-    "repository": "https://github.com/uyzhang/jittor",
-    "commit": "f0e8625527aa39b62280ba936ada1c791ac2158d",
-    "version": "2.0.2",
+    "repository": "https://github.com/Jittor/jittor",
+    "commit": "891c51320fe960ab6b63730878b4bcf42f0e8e3c",
+    "version": "2.0.0",
     "required_capability": "backend_compute_stream_acquire",
     "upstream_repository": "https://github.com/Jittor/jittor",
-    "integration_branch": "task/compat-ascend-2.0.2"
+    "integration_branch": "master"
   },
   "upstream": {
     "package": "torchvision",
@@ -21,8 +21,8 @@
   "entry_point": "jittor_torchvision",
   "validation": {
     "host": "pins, task/scope model, upstream example inventory and packaging",
-    "ascend": "unverified in this checkout: needs the pinned upstream checkout on a device",
-    "cuda": "unverified in this checkout",
+    "ascend": "historical smoke pass remains tied to Jittor f0e8625527aa39b62280ba936ada1c791ac2158d",
+    "cuda": "official smoke suite passed on one NVIDIA GeForce RTX 4090 with zero backend fallbacks",
     "rocm": "unsupported"
   }
 }

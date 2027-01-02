@@ -8,7 +8,7 @@ python tools/run_host_tests.py           # pins, task/scope model, upstream exam
 python -m build                          # build the sdist, then the wheel from the sdist
 python tools/check_package.py            # check the artifacts in dist/
 python tools/support_matrix.py --check   # check suite and task revisions, generated pages and snapshot
-JT_BACKEND_FALLBACK=error python tools/run_upstream_tests.py --suite smoke --device cpu --evidence "$STATE/smoke.json"
+JT_USE_CUDA=0 JT_BACKEND_FALLBACK=error python tools/run_upstream_tests.py --suite smoke --device cpu --evidence "$STATE/smoke.json"
 ```
 
 For a CUDA run, select one GPU in your environment and use a separate report.

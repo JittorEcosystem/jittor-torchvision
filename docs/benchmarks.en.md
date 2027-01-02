@@ -27,8 +27,9 @@ separately on the current pin. The Jittor side must run without fallback and wit
 outputs on the claimed device.
 
 | Task | Workload | Jittor median | Native median | Ratio |
-|---|---|---|---|---|
-| pending | pending | — | — | — |
+| MaxViT window | 1×3×224×224 FP32 partition/reconstruct | 34.69 µs CUDA / 299.83 µs CPU | 56.74 µs CUDA / 245.13 µs CPU | 0.611× CUDA / 1.223× CPU |
+| MaxViT grid | 1×3×224×224 FP32 partition/swap/reconstruct | 53.31 µs CUDA / 297.71 µs CPU | 65.83 µs CUDA / 161.22 µs CPU | 0.810× CUDA / 1.847× CPU |
+| MaxViT SGD step | four FP32 forward/backward updates | 391.08 µs CUDA / 787.82 µs CPU | 388.21 µs CUDA / 679.66 µs CPU | 1.007× CUDA / 1.159× CPU |
 
 The workloads are the official upstream examples in `support/tasks.json`, run inside an
 upstream checkout as their own documentation says (links on the
@@ -36,3 +37,6 @@ upstream checkout as their own documentation says (links on the
 seed and workload sizes on both sides; only back-to-back pairs in the same window are
 comparable (machine load swings). Cold start (first compilation) is excluded from steady
 state.
+
+
+Measured on Jittor/jittor `891c51320fe960ab6b63730878b4bcf42f0e8e3c` and native PyTorch 2.11.0+cu128 on one RTX 4090 and AMD EPYC 7543 allocation. FP32, TF32 disabled, strict kernel math, zero Jittor fallback. All 38 fixture, forward, loss, gradient and updated-weight arrays were byte-identical. Cold first-call times were excluded from steady medians.

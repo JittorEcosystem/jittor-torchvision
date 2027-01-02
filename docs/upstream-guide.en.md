@@ -57,6 +57,9 @@ Continue in the same shell only if the check succeeds. If it fails, resolve the
 import error or path mismatch before collecting evidence. Keep the native PyTorch
 environment separate from these exports.
 
+At this Jittor commit, the suite report may read `versions.torchvision` from the
+shim’s distribution metadata (`0.26.0`). Check the file path above and the checkout
+commit to identify the code that ran.
 For MaxViT smoke, select `--device cpu` or `--device cuda` explicitly.
 
 Run the [suite](testing.en.md) in this environment. The runner checks both framework

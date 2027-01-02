@@ -19,10 +19,14 @@
 Jittor 侧要求零 fallback 且输出张量确实在目标设备上。
 
 | 任务 | 工作负载 | Jittor 中位数 | 原生中位数 | 比值 |
-|---|---|---|---|---|
-| 待记录 | 待记录 | — | — | — |
+| MaxViT window | 1×3×224×224 FP32 分窗与重建 | CUDA 34.69 µs / CPU 299.83 µs | CUDA 56.74 µs / CPU 245.13 µs | CUDA 0.611× / CPU 1.223× |
+| MaxViT grid | 1×3×224×224 FP32 分窗、交换与重建 | CUDA 53.31 µs / CPU 297.71 µs | CUDA 65.83 µs / CPU 161.22 µs | CUDA 0.810× / CPU 1.847× |
+| MaxViT SGD step | 四次 FP32 前向、反向和更新 | CUDA 391.08 µs / CPU 787.82 µs | CUDA 388.21 µs / CPU 679.66 µs | CUDA 1.007× / CPU 1.159× |
 
 工作负载就是 `support/tasks.json` 里的上游官方示例；在上游 checkout 内按示例自身文档
 运行（链接见[功能与芯片支持](support.md)）。调用方负责在两侧固定上游版本、设备、dtype、
 seed 与输入规模；只有同窗口的背靠背配对可以比较（机器负载会波动）。冷启动（首次编译）
 不计入稳态。
+
+
+测量使用 Jittor/jittor `891c51320fe960ab6b63730878b4bcf42f0e8e3c` 与原生 PyTorch 2.11.0+cu128，在一张 RTX 4090 和 AMD EPYC 7543 分配上完成。FP32、关闭 TF32、严格 kernel 数学模式、Jittor 零回退。38 个输入、前向、loss、梯度和更新权重数组逐字节一致。稳态中位数排除了首次调用编译时间。

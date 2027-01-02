@@ -247,8 +247,8 @@
       "compat_note": "measured with the Jittor/jittor#18190 compat changes; single-process mode (the reference hung in the NCCL watchdog otherwise); synthetic KITTI-format 384x512 image pairs and flow fields because the official KITTI flow package downloads at ~130KB/s here"
     }
   },
-  "suites": {
-    "smoke:ascend": {
+  "historical_suites": {
+    "smoke:ascend@f0e8625527aa39b62280ba936ada1c791ac2158d": {
       "schema_version": 1,
       "backend": "jittor",
       "device": "ascend",
@@ -335,6 +335,136 @@
       "exit_code": 0,
       "recorded_at": "2026-11-19T12:51:26.112196+00:00",
       "scope": "official references/classification/train.py: one epoch on a 2-class ImageFolder plus validation (Acc@1 50.0, Acc@5 100.0)"
+    }
+  },
+  "suites": {
+    "smoke:cpu": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "AMD EPYC 9554 64-Core Processor",
+      "hardware_source": "probe",
+      "hardware_probe": "Model name:                              AMD EPYC 9554 64-Core Processor",
+      "framework_commit": "891c51320fe960ab6b63730878b4bcf42f0e8e3c",
+      "framework_sources": {
+        "jittor": {
+          "url": "https://codeload.github.com/Jittor/jittor/tar.gz/891c51320fe960ab6b63730878b4bcf42f0e8e3c",
+          "subdirectory": null
+        },
+        "jittor-compat": {
+          "url": "https://codeload.github.com/Jittor/jittor/tar.gz/891c51320fe960ab6b63730878b4bcf42f0e8e3c",
+          "subdirectory": "compat"
+        }
+      },
+      "versions": {
+        "jittor": "2.0.0",
+        "jittor-compat": "2.0.0",
+        "torchvision": "0.26.0"
+      },
+      "framework_repository": "https://github.com/Jittor/jittor",
+      "integration_branch": "master",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "test/test_architecture_ops.py"
+        ]
+      },
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-p",
+        "run_upstream_tests",
+        "--junitxml",
+        "$STATE/smoke-cpu.json.junit.xml",
+        "test/test_architecture_ops.py"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "upstream.snapshot.test.test_architecture_ops.MaxvitTester::test_maxvit_grid_partition",
+        "upstream.snapshot.test.test_architecture_ops.MaxvitTester::test_maxvit_window_partition"
+      ],
+      "failed_nodes": [],
+      "skipped_nodes": [],
+      "not_applicable": [],
+      "platform_skip_override": [],
+      "upstream_commit": "4260301135e34180d865426765487113f84e7707",
+      "upstream_version": "v0.29.2",
+      "recorded_at": "2026-12-27T14:31:59.289666+00:00",
+      "collected": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "not_applicable_count": 0,
+      "device_count": 1
+    },
+    "smoke:cuda": {
+      "schema_version": 1,
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "hardware_source": "probe",
+      "hardware_probe": "NVIDIA GeForce RTX 4090",
+      "framework_commit": "891c51320fe960ab6b63730878b4bcf42f0e8e3c",
+      "framework_sources": {
+        "jittor": {
+          "url": "https://codeload.github.com/Jittor/jittor/tar.gz/891c51320fe960ab6b63730878b4bcf42f0e8e3c",
+          "subdirectory": null
+        },
+        "jittor-compat": {
+          "url": "https://codeload.github.com/Jittor/jittor/tar.gz/891c51320fe960ab6b63730878b4bcf42f0e8e3c",
+          "subdirectory": "compat"
+        }
+      },
+      "versions": {
+        "jittor": "2.0.0",
+        "jittor-compat": "2.0.0",
+        "torchvision": "0.26.0"
+      },
+      "framework_repository": "https://github.com/Jittor/jittor",
+      "integration_branch": "master",
+      "suite": "smoke",
+      "suites": {
+        "smoke": [
+          "test/test_architecture_ops.py"
+        ]
+      },
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-p",
+        "run_upstream_tests",
+        "--junitxml",
+        "$STATE/smoke-cuda.json.junit.xml",
+        "test/test_architecture_ops.py"
+      ],
+      "exit_code": 0,
+      "nodes": [
+        "upstream.snapshot.test.test_architecture_ops.MaxvitTester::test_maxvit_grid_partition",
+        "upstream.snapshot.test.test_architecture_ops.MaxvitTester::test_maxvit_window_partition"
+      ],
+      "failed_nodes": [],
+      "skipped_nodes": [],
+      "not_applicable": [],
+      "platform_skip_override": [],
+      "upstream_commit": "4260301135e34180d865426765487113f84e7707",
+      "upstream_version": "v0.29.2",
+      "recorded_at": "2026-12-27T14:32:03.515304+00:00",
+      "collected": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "not_applicable_count": 0,
+      "device_count": 1
     }
   }
 }

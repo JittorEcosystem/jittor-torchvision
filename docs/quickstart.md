@@ -6,8 +6,8 @@
 python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
 ```
 
-1. 安装 wheel 时，pip 从 [uyzhang/jittor](https://github.com/uyzhang/jittor) 的同一提交
-   `f0e8625527aa39b62280ba936ada1c791ac2158d` 安装 `jittor` 和 `jittor-compat`（均为 `2.0.2`）。
+1. 安装 wheel 时，pip 从 [Jittor/jittor](https://github.com/Jittor/jittor) 的同一提交
+   `891c51320fe960ab6b63730878b4bcf42f0e8e3c` 安装 `jittor` 和 `jittor-compat`（均为 `2.0.0`）。
    收集套件证据时，请在干净环境中安装集成 wheel 并让 pip 解析依赖，保留[来源记录](testing.md)。
    设置 `JITTOR_TORCH_SHIM=1` 启用 `jittor.compat`。
 2. 按[上游指南](upstream-guide.md)检出 `4260301135e34180d865426765487113f84e7707`，确认 Python 从该目录导入 `torchvision`。

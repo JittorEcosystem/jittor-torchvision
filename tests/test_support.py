@@ -436,7 +436,7 @@ def test_current_suite_outcome(tmp_path, outcome, status):
     _, _, results, lock, compat, suites = inputs
     record = suite_record(lock, compat, suites)
     del record["exit_code"]
-    record.update({"collected": 1, "passed": 1, "errors": 0, **outcome})
+    record.update({"collected": 1, "passed": 1, "errors": 0, "device_count": 1, **outcome})
     results["suites"] = {}
     path = tmp_path / "run.json"
     path.write_text(json.dumps(record))
@@ -451,6 +451,7 @@ def test_current_suite_outcome(tmp_path, outcome, status):
         assert f"| CPU | {label} ·" in page
         detail = next(line for line in page.splitlines() if "`smoke`" in line)
         assert f"`smoke` · {label} ·" in detail
+        assert ("设备数 1" if lang == "zh" else "device count 1") in detail
         exit_label = "pytest 退出码" if lang == "zh" else "pytest exit code"
         assert f"{exit_label} {record.get('exit_code', '—')}" in detail
 

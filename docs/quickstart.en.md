@@ -6,9 +6,9 @@ If you installed the integration wheel, inspect its declared versions from outsi
 python -I -c 'import jittor_torchvision as tv; print(tv.compatibility())'
 ```
 
-1. When installing the wheel, pip takes both `jittor` and `jittor-compat` (version `2.0.2`)
-   from [uyzhang/jittor](https://github.com/uyzhang/jittor) at
-   `f0e8625527aa39b62280ba936ada1c791ac2158d`. For [suite evidence](testing.en.md), install the
+1. When installing the wheel, pip takes both `jittor` and `jittor-compat` (version `2.0.0`)
+   from [Jittor/jittor](https://github.com/Jittor/jittor) at
+   `891c51320fe960ab6b63730878b4bcf42f0e8e3c`. For [suite evidence](testing.en.md), install the
    integration wheel with dependencies in a clean environment so pip records both sources.
    Set `JITTOR_TORCH_SHIM=1` to enable `jittor.compat`.
 2. Follow the [upstream guide](upstream-guide.en.md) to check out

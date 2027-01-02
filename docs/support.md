@@ -4,14 +4,14 @@
 
 先列出上游单测，再列出官方任务。有通过记录的任务排在前面，其次是部分验证的任务。任务名链接到固定提交的上游示例，设备状态链接到验证记录。当前和历史任务通过记录的设备与上游路径须匹配对应任务。选定测试记录和官方示例记录不能共用同一个运行 ID。新记录须注明实际使用的设备数。套件运行器在收集测试前核对 Jittor 和 compat 来源，只从本次 pytest 生成的 JUnit 报告读取节点。当前套件记录的 `backend` 必须为 `jittor`，套件名和测试路径须与 `support/upstream-suites.json` 一致。
 
-当前集成固定使用 [torchvision v0.29.2](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) 和 [Jittor 2.0.2](https://github.com/uyzhang/jittor/tree/f0e8625527aa39b62280ba936ada1c791ac2158d)。
+当前集成固定使用 [torchvision v0.29.2](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) 和 [Jittor 2.0.0](https://github.com/Jittor/jittor/tree/891c51320fe960ab6b63730878b4bcf42f0e8e3c)。
 
 [验证记录](validation.md) · [验收与复现方法](testing.md)
 
 | 项目 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 | --- | --- | --- | --- | --- |
-| [上游单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [通过](validation.md#unit-tests) · Jittor `f0e8625527aa`<br>2 个选定测试节点 |
-| [图像分类](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification) | [未验证](validation.md#classification) | [通过（历史记录）](validation.md#classification)<br>选定测试记录 | [不适用](validation.md#classification) | [通过](validation.md#classification)<br>官方示例记录 |
+| [上游单测](testing.md) | [通过](validation.md#unit-tests) · Jittor `891c51320fe9`<br>2 个选定测试节点 | [通过](validation.md#unit-tests) · Jittor `891c51320fe9`<br>2 个选定测试节点 | [未验证](validation.md#unit-tests) | [通过（历史记录）](validation.md#unit-tests) · Jittor `f0e8625527aa`<br>2 个选定测试节点 |
+| [图像分类](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/classification) | [未验证](validation.md#classification) | [通过（历史记录）](validation.md#classification)<br>选定测试记录 | [不适用](validation.md#classification) | [通过（历史记录）](validation.md#classification)<br>官方示例记录 |
 | [目标检测](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/detection) | [未验证](validation.md#detection) | [通过（历史记录）](validation.md#detection)<br>选定测试记录 | [不适用](validation.md#detection) | [阻塞](validation.md#detection) |
 | [光流](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/optical_flow) | [未验证](validation.md#optical-flow) | [通过（历史记录）](validation.md#optical-flow)<br>选定测试记录 | [不适用](validation.md#optical-flow) | [阻塞](validation.md#optical-flow) |
 | [语义分割](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707/references/segmentation) | [未验证](validation.md#segmentation) | [通过（历史记录）](validation.md#segmentation)<br>选定测试记录 | [不适用](validation.md#segmentation) | [阻塞](validation.md#segmentation) |
